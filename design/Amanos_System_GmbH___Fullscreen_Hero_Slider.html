@@ -1,0 +1,768 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amanos System GmbH — Outdoor- &amp; Architektursysteme aus Aluminium</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="209ca86c3c77e4ea===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B51A22',
+        'light-primary': '#040911',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A2129',
+        'light-on-primary-container': '#C0C7D2',
+        'light-secondary': '#B51A22',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D83637',
+        'light-on-secondary-container': '#FFFFFF',
+        'light-tertiary': '#100702',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#2A1E13',
+        'light-on-tertiary-container': '#D8C3B2',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E1E2E7',
+        'light-on-surface-variant': '#44474B',
+        'light-outline': '#75777C',
+        'light-outline-variant': '#C5C6CB',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#C0C7D2',
+        'dark-primary': '#C0C7D2',
+        'dark-on-primary': '#2A3139',
+        'dark-primary-container': '#1A2129',
+        'dark-on-primary-container': '#C0C7D2',
+        'dark-secondary': '#FFB3AD',
+        'dark-on-secondary': '#68000A',
+        'dark-secondary-container': '#A00216',
+        'dark-on-secondary-container': '#FFA9A2',
+        'dark-tertiary': '#D8C3B2',
+        'dark-on-tertiary': '#3B2E22',
+        'dark-tertiary-container': '#2A1E13',
+        'dark-on-tertiary-container': '#D8C3B2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#44474B',
+        'dark-on-surface-variant': '#C5C6CB',
+        'dark-outline': '#8F9195',
+        'dark-outline-variant': '#44474B',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#585F68',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Sintony"', 'sans-serif'],
+        'headline': ['"Sintony"', 'sans-serif'],
+        'title': ['"Sintony"', 'sans-serif'],
+        'body': ['"Sintony"', 'sans-serif'],
+        'label': ['"Sintony"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Sintony:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Overlay Navigation Bar -->
+    <header class="absolute top-0 left-0 right-0 z-40 border-b border-light-on-primary/15 bg-gradient-to-b from-light-primary/65 to-light-primary/10 backdrop-blur-[2px]">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="flex items-center shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBENvZ6q5z_5uFiNGpKMSolR8yXptGaY45zFkEUhnV_fK9fOgYK5iVfTKHk5-xhNDWbaiTVWI1-G6Nf6r7F9SgJrVE0f6ElcM-oORJVac51w4NzKeosMrbDYtoIy81l9jAEcTNzfrzvLzdtOXngbmtQEENVcUMfokXnDrD8CvJO_-Uqlz7O7ta87Ajj5uBAq8btgUjNoDvMmIht__KLtF3ThBC9CFPgfjFVvT9RPAOCkzmYj_0" alt="Amanos System GmbH" class="h-9 w-auto object-contain brightness-0 invert" data-stitch-original-src="1d9fce9e85e19fce===../../images/amanos-logo.png">
+        </a>
+
+        <nav aria-label="Hauptmenü" class="hidden lg:flex items-center gap-gutter-xl">
+          <!-- Outdoor-Systeme Dropdown -->
+          <div class="relative group nav-dropdown">
+            <button type="button" aria-expanded="false" aria-haspopup="true" class="nav-dropdown-trigger inline-flex items-center gap-1 whitespace-nowrap uppercase tracking-wider font-label text-label-lg text-light-on-primary hover:text-light-inverse-on-surface transition-colors duration-state-change py-2">
+              <span>Outdoor-Systeme</span>
+              <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:rotate-180" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="nav-dropdown-menu invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute left-0 top-full pt-2 w-72 z-50">
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant border-t-2 border-t-light-secondary rounded-md shadow-xl p-2 flex flex-col">
+                <a href="#outdoor" class="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item">
+                  <span class="font-label text-label-md text-light-on-surface group-hover/item:text-light-secondary">Tornado Bioklimatik Pergola</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Um 90° drehbare Motor-Alulamellen</span>
+                </a>
+                <a href="#outdoor" class="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item">
+                  <span class="font-label text-label-md text-light-on-surface group-hover/item:text-light-secondary">Amber Veranda-Systeme</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Glasdach-Veranda mit LED-Beleuchtung</span>
+                </a>
+                <a href="#outdoor" class="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item">
+                  <span class="font-label text-label-md text-light-on-surface group-hover/item:text-light-secondary">Zircon Cube Veranda</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Minimalistische Flachdach-Architektur</span>
+                </a>
+                <a href="#outdoor" class="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item">
+                  <span class="font-label text-label-md text-light-on-surface group-hover/item:text-light-secondary">Lapis Schiebeglasdach</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Elektrisch öffnendes Isolierglasdach</span>
+                </a>
+                <a href="#outdoor" class="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item">
+                  <span class="font-label text-label-md text-light-on-surface group-hover/item:text-light-secondary">Solar Veranda &amp; Carport</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Integrierte Photovoltaik-Lösungen</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Architektursysteme Dropdown -->
+          <div class="relative group nav-dropdown">
+            <button type="button" aria-expanded="false" aria-haspopup="true" class="nav-dropdown-trigger inline-flex items-center gap-1 whitespace-nowrap uppercase tracking-wider font-label text-label-lg text-light-on-primary hover:text-light-inverse-on-surface transition-colors duration-state-change py-2">
+              <span>Architektursysteme</span>
+              <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:rotate-180" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="nav-dropdown-menu invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute left-0 top-full pt-2 w-72 z-50">
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant border-t-2 border-t-light-secondary rounded-md shadow-xl p-2 flex flex-col">
+                <a href="#mimari" class="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item">
+                  <span class="font-label text-label-md text-light-on-surface group-hover/item:text-light-secondary">Artos Schiebesysteme</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Hebe-Schiebeanlagen bis 400 kg Flügelgewicht</span>
+                </a>
+                <a href="#mimari" class="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item">
+                  <span class="font-label text-label-md text-light-on-surface group-hover/item:text-light-secondary">Nepal Faltanlagen</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Vollständig öffnende Falt-Schiebetüren</span>
+                </a>
+                <a href="#mimari" class="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item">
+                  <span class="font-label text-label-md text-light-on-surface group-hover/item:text-light-secondary">Logan Vertikal-Schiebefenster</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Motorisierter Windschutz per Knopfdruck</span>
+                </a>
+                <a href="#mimari" class="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item">
+                  <span class="font-label text-label-md text-light-on-surface group-hover/item:text-light-secondary">Hekla Tür- &amp; Fenstersysteme</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Hochwärmegedämmte Aluminiumprofile</span>
+                </a>
+                <a href="#mimari" class="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item">
+                  <span class="font-label text-label-md text-light-on-surface group-hover/item:text-light-secondary">Ural, Bromo, Ida &amp; Toros</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Ergänzende Architekturserien</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Referenzen -->
+          <a href="#referanslar" class="whitespace-nowrap uppercase tracking-wider font-label text-label-lg text-light-on-primary hover:text-light-inverse-on-surface transition-colors duration-state-change py-2">Referenzen</a>
+
+          <!-- Unternehmen Dropdown -->
+          <div class="relative group nav-dropdown">
+            <button type="button" aria-expanded="false" aria-haspopup="true" class="nav-dropdown-trigger inline-flex items-center gap-1 whitespace-nowrap uppercase tracking-wider font-label text-label-lg text-light-on-primary hover:text-light-inverse-on-surface transition-colors duration-state-change py-2">
+              <span>Unternehmen</span>
+              <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:rotate-180" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="nav-dropdown-menu invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute right-0 top-full pt-2 w-64 z-50">
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant border-t-2 border-t-light-secondary rounded-md shadow-xl p-2 flex flex-col">
+                <a href="#avantajlar" class="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item">
+                  <span class="font-label text-label-md text-light-on-surface group-hover/item:text-light-secondary">Amanos System Qualität</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Schlüsselfertig vom Aufmaß bis zur Montage</span>
+                </a>
+                <a href="#sektorler" class="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item">
+                  <span class="font-label text-label-md text-light-on-surface group-hover/item:text-light-secondary">Einsatzbereiche</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Villen, Gastronomie, Hotels &amp; Objektbau</span>
+                </a>
+                <a href="#iletisim" class="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item">
+                  <span class="font-label text-label-md text-light-on-surface group-hover/item:text-light-secondary">Showroom &amp; Fachberatung</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Persönliche Beratung und Aufmaßtermin</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <div class="flex items-center shrink-0">
+          <a href="#iletisim" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-5 py-3 rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container whitespace-nowrap">
+            <span data-design-text-token="label-lg">Kontakt</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Fullscreen Hero Slider -->
+      <section aria-label="Ausgewählte Systeme" class="relative bg-light-primary-container overflow-hidden min-h-screen min-h-[760px] flex flex-col justify-end">
+
+        <!-- Slides Container -->
+        <div id="hero-slides" class="absolute inset-0">
+          <!-- Slide 1 (Active) -->
+          <div class="hero-slide absolute inset-0 transition-opacity duration-surface-enter opacity-100 z-10" data-slide="0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkQbUTyNfddLgptGYnsX5SjZ5SIZr0AOWrPVoQupV9oILityXs1UrsNsmaEMLwK8LhvERLu8FTtFK-2slzSOa3bt8PeH8EdEg4XvNNWPpjeQKrYGbq1sgmtTnsHsfxOq9O-xWpn6f6zdgCMze3ULTViqskG4NkvCJbhToVqhZwe-E2V12uaKHV5ZeEtc80h4vOtruZ-QsBuNCXGM13Uh9QuqLWWXB5pAek1XbLbcicqeu-tRtZfbnWeIPYX6k" alt="Tornado Bioklimatik Pergola auf einer modernen Villenterrasse" class="w-full h-full object-cover" data-stitch-original-src="0981ea6765282f5a===../../images/hero_outdoor_veranda.jpg">
+            <div class="absolute inset-0 bg-gradient-to-b from-light-primary/70 via-light-primary/40 to-light-primary/95"></div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="hero-slide absolute inset-0 transition-opacity duration-surface-enter opacity-0 z-0 pointer-events-none" data-slide="1">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDF7gPEnwfG8aetFYC0cWvC7pc9TEghcirvTlSTEnfNmogTWf0WxHyFq-P6JXNbksZAWZP0e3u7ceAoFit4k1096sw8gCdgOphecgWfITvmIyZls61Ywy5eTNOtB5gt7_UeSMtzLl665rf1A3ixdgFkPonU24yUKBCtfXu-InuVGiCD3oh-XFeewGAD-TIDBPdlpEZ_QpaJd--CqBy10g_zsY-BnEcYmlQ96RbuVz-rVywOWFO36mFBbsWSkfvmNA" alt="Amber und Zircon Glasdach-Verandasysteme" class="w-full h-full object-cover" data-stitch-original-src="972a9cabed61a7c7===../../images/outdoor_amber_veranda.jpg">
+            <div class="absolute inset-0 bg-gradient-to-b from-light-primary/70 via-light-primary/40 to-light-primary/95"></div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="hero-slide absolute inset-0 transition-opacity duration-surface-enter opacity-0 z-0 pointer-events-none" data-slide="2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVlF2QUM8EYBKp4WKahEHvTt4VCY_-92bB3Ng501CP9bFBG9q0Ys_FNqz8yVrg816h7xBZNhMhEp3NmDhCPG1FyhQa5c6cDummjaHO3AMLeNCa-ZRKja5uDpP5pHBYsgS6PAVsRbwkXUlqvNtWF7G02-kZRCLyIUKn3BACkZnLw8iTMqbwpSBo37_cn64pVXDX_85seEigaC9MtMADObmffNgykI2mehW7Di-3MVlq9S_KOHxdfOXIefaO1xCW" alt="Artos Schiebesysteme und Logan Vertikalverglasung" class="w-full h-full object-cover" data-stitch-original-src="120b69b7ac9779d6===../../images/mimari_artos_sliding.jpg">
+            <div class="absolute inset-0 bg-gradient-to-b from-light-primary/70 via-light-primary/40 to-light-primary/95"></div>
+          </div>
+        </div>
+
+        <!-- Slide Content Overlay -->
+        <div class="relative z-20 max-w-7xl mx-auto w-full px-page-margin pb-section pt-36">
+          <div class="max-w-2xl flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span id="hero-eyebrow" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-sm uppercase tracking-wider">
+                <span data-design-text-token="label-sm">TORNADO BIOKLIMATIK PERGOLA</span>
+              </span>
+            </div>
+
+            <h1 id="hero-title" class="font-display text-display-md-mobile lg:text-display-md text-light-on-primary text-balance" data-design-text-token="display-md">
+              Ganzjähriger Wohnkomfort im Freien und zeitlose Architektur
+            </h1>
+
+            <p id="hero-desc" class="font-body text-body-lg text-light-inverse-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
+              Um 90° drehbare, motorisierte Aluminiumlamellen für klimatisierte Lebensräume in Villen, Cafés und Restaurants.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+              <a href="#outdoor" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container">
+                <span data-design-text-token="label-lg">Details</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Slider Controls Bar -->
+          <div class="mt-gutter-xl pt-gutter-lg border-t border-light-on-primary-container/25 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm" role="tablist" aria-label="Folienauswahl">
+              <button type="button" class="hero-dot h-1.5 w-12 rounded-full bg-light-secondary transition-colors duration-state-change" data-index="0" aria-label="Folie 1: Tornado Bioklimatik Pergola"></button>
+              <button type="button" class="hero-dot h-1.5 w-8 rounded-full bg-light-on-primary-container/40 hover:bg-light-on-primary transition-colors duration-state-change" data-index="1" aria-label="Folie 2: Amber und Zircon Veranda"></button>
+              <button type="button" class="hero-dot h-1.5 w-8 rounded-full bg-light-on-primary-container/40 hover:bg-light-on-primary transition-colors duration-state-change" data-index="2" aria-label="Folie 3: Artos Schiebe- und Logan Vertikalsysteme"></button>
+              <span id="hero-counter" class="ml-2 font-mono text-mono-sm text-light-inverse-on-surface tabular-nums" data-design-text-token="mono-sm">01 / 03</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <button id="hero-prev" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Vorherige Folie" class="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-transparent bg-transparent text-light-on-primary transition-colors duration-state-change hover:text-light-inverse-on-surface">
+                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <button id="hero-next" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Nächste Folie" class="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-transparent bg-transparent text-light-on-primary transition-colors duration-state-change hover:text-light-inverse-on-surface">
+                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sector Solutions Strip -->
+      <section id="sektorler" class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs border-l-2 border-light-secondary pl-gutter-md">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Villen &amp; Einfamilienhäuser</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Verwandeln Sie Ihre Terrasse in einen ganzjährig nutzbaren Wintergarten und Wohnraum.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs border-l-2 border-light-secondary pl-gutter-md">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Cafés &amp; Restaurants</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sichern Sie Ihre Sitzplatzkapazität das ganze Jahr über mit Öffnungsdächern und Vertikalverglasung.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs border-l-2 border-light-secondary pl-gutter-md">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Hotels &amp; Gewerbeprojekte</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Repräsentative Outdoor-Lounges, Solar-Carports und architektonische Fassadenlösungen.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs border-l-2 border-light-secondary pl-gutter-md">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Architekten &amp; Bauträger</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Statische Details nach deutschen EN-Normen, schnelle Kalkulation und termingerechte Lieferung.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: OUTDOOR-SYSTEME -->
+      <section id="outdoor" class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary" data-design-text-token="label-sm">LEBENSRÄUME IM FREIEN</span>
+            <h2 class="font-headline text-headline-md lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Outdoor-Systeme</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Automatisierter Schutz vor Regen, Wind und Sonne – durchdachte Outdoor-Lösungen, die den Wert von Wohn- und Gewerbeimmobilien nachhaltig steigern.
+            </p>
+          </div>
+          <a href="#iletisim" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:underline shrink-0">
+            <span data-design-text-token="label-lg">Outdoor-Angebot anfordern</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- TORNADO -->
+          <a href="#iletisim" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative overflow-hidden rounded-md border border-light-outline-variant bg-light-primary-container aspect-[4/3] flex flex-col justify-end p-gutter-lg transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBl2bHFdss4enCfbfYOVKfB5rFpQmw7KvqttzvRh9wfMDwe68KFtDgpvkD6e14xTCJIceZPXWjBBYOMPwNkAg99W7Pnj8hZyvjhhZ0P0-uihFPcu-P-xn82eCHSrsnEsyzC2L2-N0-xNsPm0GRHQDv1W3kwyLKt0eTdzOWkNBSHHzvSaqLOPl9LG5y5u5cm1fAHgvi2df6yM7yjxS5cZTXOb9c8xMADuDtwA2xFqN7j_GOkbSD6dIVCOLdLGp7yycf4" alt="Tornado Bioklimatik Pergola System" class="absolute inset-0 w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="6174413c4d23eb06===../../images/outdoor_tornado_pergola.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/80 to-light-primary/15"></div>
+            <div class="relative z-10 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-inverse-on-surface" data-design-text-token="label-sm">BIOKLIMATIK PERGOLA</span>
+              <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">TORNADO SERIE</h3>
+              <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Vollständige Klimakontrolle durch um 90° drehbare und einziehbare Aluminium-Motorlamellen.</p>
+            </div>
+          </a>
+
+          <!-- AMBER -->
+          <a href="#iletisim" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative overflow-hidden rounded-md border border-light-outline-variant bg-light-primary-container aspect-[4/3] flex flex-col justify-end p-gutter-lg transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDF7gPEnwfG8aetFYC0cWvC7pc9TEghcirvTlSTEnfNmogTWf0WxHyFq-P6JXNbksZAWZP0e3u7ceAoFit4k1096sw8gCdgOphecgWfITvmIyZls61Ywy5eTNOtB5gt7_UeSMtzLl665rf1A3ixdgFkPonU24yUKBCtfXu-InuVGiCD3oh-XFeewGAD-TIDBPdlpEZ_QpaJd--CqBy10g_zsY-BnEcYmlQ96RbuVz-rVywOWFO36mFBbsWSkfvmNA" alt="Amber Veranda-System" class="absolute inset-0 w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="972a9cabed61a7c7===../../images/outdoor_amber_veranda.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/80 to-light-primary/15"></div>
+            <div class="relative z-10 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-inverse-on-surface" data-design-text-token="label-sm">GLAS- &amp; POLYCARBONAT-VERANDA</span>
+              <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">AMBER SERIE</h3>
+              <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Modernes Verandasystem mit 4,5 – 6 m Spannweite und integrierter LED-Beleuchtung.</p>
+            </div>
+          </a>
+
+          <!-- ZIRCON -->
+          <a href="#iletisim" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative overflow-hidden rounded-md border border-light-outline-variant bg-light-primary-container aspect-[4/3] flex flex-col justify-end p-gutter-lg transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCIlSfhCr9gC1tYccBK59rS4WKOK04hMHiPEnLG_GqzYrau0vOCVxvjjYbs2v1QDLxIo5nQtcx6VDzE6LjdGvbSV4iecrqsieISbKd6cFfxrRF77YuYZIgAMSqC7bxT4T1hK3CLVIz0UZlkL5R3K19hjSuKZZuz1Kdg11L0-ajNhGyrXz3V2O6MP4CxflEpdag_gE60r_namfc6GhrkHHXkksGcI5TUoY_Iy0usomZyyXfEqu-w90ZhO3gujA" alt="Zircon Cube Veranda-System" class="absolute inset-0 w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="7a015b128801c19f===../../images/outdoor_zircon_cube.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/80 to-light-primary/15"></div>
+            <div class="relative z-10 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-inverse-on-surface" data-design-text-token="label-sm">CUBE VERANDA &amp; WINTERGARTEN</span>
+              <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">ZIRCON SERIE</h3>
+              <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Minimalistische Premium-Kubusveranda mit verdeckter Dachneigung und gerader Optik.</p>
+            </div>
+          </a>
+
+          <!-- LAPIS -->
+          <a href="#iletisim" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative overflow-hidden rounded-md border border-light-outline-variant bg-light-primary-container aspect-[4/3] flex flex-col justify-end p-gutter-lg transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6_coGGlTgeGhGw4imvgnTj0pd15zDjVW9R-SHhzYhIH_H4Xg3WTweuqIYazC2yGkv2DEWP50noSFHc-Q0P4a3fzWJG2AJGGE1LsblQsKXB1iSg7eXcxdyl-OQ2HLnixHkwowsJ4biFAwlEAWeXbfzA1TeQdsZoH32mGbWuZCkhQlq5yYUwpR9cbEw6dWfaHpuqxLV8BhRxotlrgo5gQ61Kx6hcqWRDlLdm2Q_fRLUK1fKhsaYtboaMEgO8MDIYtA" alt="Lapis Schiebeglasdach" class="absolute inset-0 w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="20e822cc8bdc98b0===../../images/outdoor_lapis_skylight.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/80 to-light-primary/15"></div>
+            <div class="relative z-10 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-inverse-on-surface" data-design-text-token="label-sm">SCHIEBEGLASDACH</span>
+              <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">LAPIS SERIE</h3>
+              <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Öffnen Sie den Himmel mit dem ferngesteuerten 2-, 3- oder 4-teiligen Isolierglasdach.</p>
+            </div>
+          </a>
+
+          <!-- SOLAR VERANDA -->
+          <a href="#iletisim" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative overflow-hidden rounded-md border border-light-outline-variant bg-light-primary-container aspect-[4/3] flex flex-col justify-end p-gutter-lg transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfNlUc2LdM60QDxXvEmI5VquB3T5JSQtfTDHlnfWZ8pEVOxALCLOpqsua258boCrdBB__LvRvTgmeJT26IgRKLj0OGxxwzaJzBFO9tqKgJPNHkjkPGagnWJxuz4kAfkG9JHtFoFXp6r1eaKW-A6HcjRHpfJlOTOTL9m0WAgfXBIVm51NVn3nZX_eapBvO6PuD_atMA5R_2YWJk8WqbBspeLPOSoBABt7Te2iD-goV6JfWvrtBqKg8zSCI7cJCAWg" alt="Solar Veranda System" class="absolute inset-0 w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="fa2d9ca0b6a47076===../../images/outdoor_solar_veranda.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/80 to-light-primary/15"></div>
+            <div class="relative z-10 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-inverse-on-surface" data-design-text-token="label-sm">ENERGIEERZEUGENDE VERANDA</span>
+              <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">SOLAR VERANDA</h3>
+              <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Intelligente Veranda mit integrierten Solar-Glasmodulen und vollständig verdeckter Kabelführung.</p>
+            </div>
+          </a>
+
+          <!-- SOLAR CARPORT -->
+          <a href="#iletisim" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative overflow-hidden rounded-md border border-light-outline-variant bg-light-primary-container aspect-[4/3] flex flex-col justify-end p-gutter-lg transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgo5ZtPZ_qX2NsmyDvA0F7G4LLrybWIj3c_hhpMOQ2-tVqNZMfgvQIF1JvzR3O6ILf8sL47ucUNS0mF0KRwT3Y-oK8kbPhRljhNguiCjEcg6vejPtSnElAbp6EBBpXeQATawrdu6lfgDHwb3px-p2N_DJrpzA1gwGPkBj9JHiay_c5jSgAFgL35WQG-hzzVAzT3nmONMsPNCzlqSENLcX6cf0fG6QuqnRSVoEb26sTAfByVhrv3w-BpUwFMVY5Kw" alt="Solar Carport System" class="absolute inset-0 w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="08d650284bf92f39===../../images/outdoor_solar_carport.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/80 to-light-primary/15"></div>
+            <div class="relative z-10 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-inverse-on-surface" data-design-text-token="label-sm">SOLAR-CARPORT-SYSTEM</span>
+              <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">SOLAR CARPORT</h3>
+              <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Moderne Überdachung, die eigene Stromerzeugung und Wallbox-Laden für E-Fahrzeuge vereint.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section 2: ARCHITEKTURSYSTEME -->
+      <section id="mimari" class="bg-light-surface-container-low border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin py-section">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs max-w-2xl">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary" data-design-text-token="label-sm">HOHE WÄRMEDÄMMUNG &amp; ÄSTHETIK</span>
+              <h2 class="font-headline text-headline-md lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Architektursysteme</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Tür-, Fenster-, Schiebe- und Fassadensysteme mit maximaler Transparenz, schlanken Profilansichten und herausragender Wärme- und Schalldämmung.
+              </p>
+            </div>
+            <a href="#iletisim" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:underline shrink-0">
+              <span data-design-text-token="label-lg">Katalog &amp; Preis anfordern</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- Top 4 Visual Architectural Series -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+            <a href="#iletisim" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative overflow-hidden rounded-md border border-light-outline-variant bg-light-primary-container aspect-[4/3] flex flex-col justify-end p-gutter-md transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVlF2QUM8EYBKp4WKahEHvTt4VCY_-92bB3Ng501CP9bFBG9q0Ys_FNqz8yVrg816h7xBZNhMhEp3NmDhCPG1FyhQa5c6cDummjaHO3AMLeNCa-ZRKja5uDpP5pHBYsgS6PAVsRbwkXUlqvNtWF7G02-kZRCLyIUKn3BACkZnLw8iTMqbwpSBo37_cn64pVXDX_85seEigaC9MtMADObmffNgykI2mehW7Di-3MVlq9S_KOHxdfOXIefaO1xCW" alt="Artos Schiebesysteme" class="absolute inset-0 w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="120b69b7ac9779d6===../../images/mimari_artos_sliding.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/85 to-light-primary/20"></div>
+              <div class="relative z-10 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-inverse-on-surface" data-design-text-token="label-sm">SCHIEBESYSTEME</span>
+                <h3 class="font-headline text-headline-sm text-light-on-primary" data-design-text-token="headline-sm">ARTOS SERIE</h3>
+                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Schlanke Panorama-Schiebe- und Hebe-Schiebeanlagen bis 400 kg Flügelgewicht.</p>
+              </div>
+            </a>
+
+            <a href="#iletisim" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative overflow-hidden rounded-md border border-light-outline-variant bg-light-primary-container aspect-[4/3] flex flex-col justify-end p-gutter-md transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwnJaqkdCq-FlNvbZr0t8MIMrKJ3yYqePoC_YIHG2KhGrq3k6LoPCgwJFhi62aXUA5_fFaNFYTk6lsqs52zCmU4Sn1hyVq3oJqwso31Vl8sWs--juB-8KYYFpmy-BcBwFZzLf-SLHGcVITQz7OuAbTcykX1cf8ndAln6EX0YcEU4mNgT1TBMNXIPNjozoLUzOAHqSsT_uddhlV-J6l2Q_f5k7bydRDU6xSCnY9CepjR3V6e8sG2BpbrLdgkNm8" alt="Nepal Faltanlagen" class="absolute inset-0 w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="202e590f0241461d===../../images/mimari_nepal_folding.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/85 to-light-primary/20"></div>
+              <div class="relative z-10 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-inverse-on-surface" data-design-text-token="label-sm">FALT-SCHIEBETÜREN</span>
+                <h3 class="font-headline text-headline-sm text-light-on-primary" data-design-text-token="headline-sm">NEPAL SERIE</h3>
+                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Thermisch getrennte Faltanlagen mit bis zu 8 Flügeln für schwellenlose Übergänge.</p>
+              </div>
+            </a>
+
+            <a href="#iletisim" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative overflow-hidden rounded-md border border-light-outline-variant bg-light-primary-container aspect-[4/3] flex flex-col justify-end p-gutter-md transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4WO_LCgFIaypPYr31ecMTXMYHgoM9M_kKK_qXV8zZI5JJgSuOisj65XkX1z-uDy1kFqAGtIaqyR3SspnFArvGcC8-AQCFbcn5VUhvIZEQCgP_8a3v-KvCCAA46c5MBQT58dGhr5QwUNLDgDo6NDI6u-zRmalnOT9nhWj2HSh-db5h_obaql8M5g0n1rRIgTvhGX_YdTL-TExvLpgSf8PICZLx2l7ujdDyN5xkMUgiAv3alTa0P4FtA13jkFACm5JN" alt="Logan Motorisches Vertikal-Schiebefenster" class="absolute inset-0 w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="e9126f338066c58e===../../images/mimari_logan_guillotine.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/85 to-light-primary/20"></div>
+              <div class="relative z-10 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-inverse-on-surface" data-design-text-token="label-sm">VERTIKAL-SCHIEBEFENSTER</span>
+                <h3 class="font-headline text-headline-sm text-light-on-primary" data-design-text-token="headline-sm">LOGAN SERIE</h3>
+                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Ferngesteuerte Vertikalverglasung als flexibler Windschutz für Terrassen und Gastronomie.</p>
+              </div>
+            </a>
+
+            <a href="#iletisim" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative overflow-hidden rounded-md border border-light-outline-variant bg-light-primary-container aspect-[4/3] flex flex-col justify-end p-gutter-md transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-0.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrABMR7OvE_-V1s95ZLXmqxS83V2UMYJJFA1MWcm-oN3Y_Vb0GLL3xhcU7Jaihv6deE9ZJA-uJ5n109t4mWXiee6-wmUUOleu4DDT7EJRrLct62ra1k6Sv8zJY3D4jc4hzxJL7LZCdlO2F34rqZYF7F6hL7GgXiwKznnoUTVu8TQm6tTz6zByseP2pprJjKO2_uzL_vj807rxr3euAd4Zo7C7RwUOHdyvw4kgKGG1XsYfHA7vt4GEDL3lpKlwQ" alt="Hekla Tür- und Fenstersysteme" class="absolute inset-0 w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="d62821ad42658150===../../images/mimari_hekla_window.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/85 to-light-primary/20"></div>
+              <div class="relative z-10 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-inverse-on-surface" data-design-text-token="label-sm">ALUMINIUM-TÜREN &amp; FENSTER</span>
+                <h3 class="font-headline text-headline-sm text-light-on-primary" data-design-text-token="headline-sm">HEKLA SERIE</h3>
+                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Hochwärmegedämmte Profilsysteme gemäß deutschen Energieeffizienzstandards.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Dealer Marketing Value (No Factory / Production Content) -->
+      <section id="avantajlar" class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="flex flex-col gap-gutter-xs max-w-4xl mb-gutter-xl">
+          <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary" data-design-text-token="label-sm">AMANOS SYSTEM GMBH QUALITÄT</span>
+          <h2 class="font-headline text-headline-md lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Schlüsselfertig vom Aufmaß bis zur Montage</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-2xl" data-design-text-token="body-md">
+            Mit deutschlandweiter Projektplanung, zertifizierter Normkonformität und unserem eigenen Montageteam setzen wir Ihr Bauvorhaben mühelos um.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant border-t-2 border-t-light-secondary rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">01 · DEUTSCHLANDWEITES AUFMASS</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Kostenlose Vor-Ort-Beratung</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Unser Fachteam nimmt direkt bei Ihnen vor Ort per Laser Maß, erstellt eine 3D-Visualisierung und ein Festpreisangebot.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant border-t-2 border-t-light-secondary rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">02 · STATIK &amp; WÄRMESCHUTZ</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">CE- &amp; Deutsche EN-Normen</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Alle Veranda-, Pergola- und Profilsysteme erfüllen die europäischen Standards für Wind-, Schneelast und Wärmedämmung.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant border-t-2 border-t-light-secondary rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">03 · SCHNELL &amp; SAUBER GELIEFERT</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Zertifizierte Montage</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">Unsere erfahrenen Monteure garantieren eine fachgerechte Abdichtung sowie präzise eingestellte Antriebs- und Steuerungstechnik.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant border-t-2 border-t-light-secondary rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">04 · PERSÖNLICH ERLEBEN</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Showroom-Erlebnis</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">Entdecken Sie RAL-Farbmuster, Glasvarianten und betriebsbereite Pergolasysteme live in unserem Showroom.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 4: Referenzen -->
+      <section id="referanslar" class="bg-light-surface-container-low border-t border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin py-section">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs max-w-2xl">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary" data-design-text-token="label-sm">PROJEKTPORTFOLIO DEUTSCHLAND</span>
+              <h2 class="font-headline text-headline-md lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Unsere Referenzen</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Ausgewählte Beispiele realisierter Amanos-Systeme in Privatresidenzen, Gastronomiebetrieben und gewerblichen Objekten.
+              </p>
+            </div>
+            <a href="#iletisim" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:underline shrink-0">
+              <span data-design-text-token="label-lg">Projekt anfragen</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Reference 1 -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBl2bHFdss4enCfbfYOVKfB5rFpQmw7KvqttzvRh9wfMDwe68KFtDgpvkD6e14xTCJIceZPXWjBBYOMPwNkAg99W7Pnj8hZyvjhhZ0P0-uihFPcu-P-xn82eCHSrsnEsyzC2L2-N0-xNsPm0GRHQDv1W3kwyLKt0eTdzOWkNBSHHzvSaqLOPl9LG5y5u5cm1fAHgvi2df6yM7yjxS5cZTXOb9c8xMADuDtwA2xFqN7j_GOkbSD6dIVCOLdLGp7yycf4" alt="Frankfurt Villa Terrasse — Tornado Bioklimatik Pergola Referenz" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="6174413c4d23eb06===../../images/outdoor_tornado_pergola.jpg">
+              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">FRANKFURT AM MAIN · VILLA</span>
+                  <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Taunus Residence Terrasse</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">42 m² Tornado Bioklimatik Pergola mit integrierter LED-Beleuchtung und motorisierter Vertikalverglasung.</p>
+                </div>
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant pt-2 border-t border-light-outline-variant">Tornado + Logan Serie</span>
+              </div>
+            </article>
+
+            <!-- Reference 2 -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDF7gPEnwfG8aetFYC0cWvC7pc9TEghcirvTlSTEnfNmogTWf0WxHyFq-P6JXNbksZAWZP0e3u7ceAoFit4k1096sw8gCdgOphecgWfITvmIyZls61Ywy5eTNOtB5gt7_UeSMtzLl665rf1A3ixdgFkPonU24yUKBCtfXu-InuVGiCD3oh-XFeewGAD-TIDBPdlpEZ_QpaJd--CqBy10g_zsY-BnEcYmlQ96RbuVz-rVywOWFO36mFBbsWSkfvmNA" alt="München Café-Garten — Amber Veranda Referenz" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="972a9cabed61a7c7===../../images/outdoor_amber_veranda.jpg">
+              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">MÜNCHEN · GASTRONOMIE</span>
+                  <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Bistro &amp; Lounge Wintergarten</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">85 m² Amber Glasdach-Veranda und Artos Panorama-Schiebeanlage für 40 zusätzliche Sitzplätze.</p>
+                </div>
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant pt-2 border-t border-light-outline-variant">Amber + Artos Serie</span>
+              </div>
+            </article>
+
+            <!-- Reference 3 -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4WO_LCgFIaypPYr31ecMTXMYHgoM9M_kKK_qXV8zZI5JJgSuOisj65XkX1z-uDy1kFqAGtIaqyR3SspnFArvGcC8-AQCFbcn5VUhvIZEQCgP_8a3v-KvCCAA46c5MBQT58dGhr5QwUNLDgDo6NDI6u-zRmalnOT9nhWj2HSh-db5h_obaql8M5g0n1rRIgTvhGX_YdTL-TExvLpgSf8PICZLx2l7ujdDyN5xkMUgiAv3alTa0P4FtA13jkFACm5JN" alt="Köln Boutique-Hotel — Logan Vertikalverglasung und Nepal Faltanlage Referenz" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="e9126f338066c58e===../../images/mimari_logan_guillotine.jpg">
+              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">KÖLN · HOTEL &amp; LOUNGE</span>
+                  <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Rhein Boutique Hotel</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">Ferngesteuerte Logan Vertikalverglasung und Nepal Falt-Schiebetüren für die Frühstücksterrasse.</p>
+                </div>
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant pt-2 border-t border-light-outline-variant">Logan + Nepal Serie</span>
+              </div>
+            </article>
+
+            <!-- Reference 4 -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgo5ZtPZ_qX2NsmyDvA0F7G4LLrybWIj3c_hhpMOQ2-tVqNZMfgvQIF1JvzR3O6ILf8sL47ucUNS0mF0KRwT3Y-oK8kbPhRljhNguiCjEcg6vejPtSnElAbp6EBBpXeQATawrdu6lfgDHwb3px-p2N_DJrpzA1gwGPkBj9JHiay_c5jSgAFgL35WQG-hzzVAzT3nmONMsPNCzlqSENLcX6cf0fG6QuqnRSVoEb26sTAfByVhrv3w-BpUwFMVY5Kw" alt="Stuttgart Gewerbeprojekt — Solar Carport Referenz" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="08d650284bf92f39===../../images/outdoor_solar_carport.jpg">
+              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">STUTTGART · GEWERBE</span>
+                  <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Solar Carport &amp; Ladestation</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">Solar-Aluminium-Carport für 6 Fahrzeuge inklusive integrierter Ladeinfrastruktur für Elektroautos.</p>
+                </div>
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant pt-2 border-t border-light-outline-variant">Solar Carport Serie</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="iletisim" class="bg-light-primary text-light-on-primary">
+      <div class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl pb-gutter-xl border-b border-light-on-primary-container/20">
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="#top" class="inline-flex items-center self-start">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBENvZ6q5z_5uFiNGpKMSolR8yXptGaY45zFkEUhnV_fK9fOgYK5iVfTKHk5-xhNDWbaiTVWI1-G6Nf6r7F9SgJrVE0f6ElcM-oORJVac51w4NzKeosMrbDYtoIy81l9jAEcTNzfrzvLzdtOXngbmtQEENVcUMfokXnDrD8CvJO_-Uqlz7O7ta87Ajj5uBAq8btgUjNoDvMmIht__KLtF3ThBC9CFPgfjFVvT9RPAOCkzmYj_0" alt="Amanos System GmbH" class="h-12 w-auto object-contain brightness-0 invert" data-stitch-original-src="1d9fce9e85e19fce===../../images/amanos-logo.png">
+            </a>
+            <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">
+              Ihr autorisierter Fachpartner in Deutschland für Beratung, Aufmaß und Montage von Amanos Outdoor- und Architektursystemen.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h4 class="font-label text-label-sm uppercase tracking-wider text-light-on-primary mb-2" data-design-text-token="label-sm">OUTDOOR-SYSTEME</h4>
+            <a href="#outdoor" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Tornado Bioklimatik Pergola</a>
+            <a href="#outdoor" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Amber Veranda-Systeme</a>
+            <a href="#outdoor" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Zircon Cube Veranda</a>
+            <a href="#outdoor" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Lapis Schiebeglasdach</a>
+            <a href="#outdoor" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Solar Veranda &amp; Carport</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h4 class="font-label text-label-sm uppercase tracking-wider text-light-on-primary mb-2" data-design-text-token="label-sm">ARCHITEKTURSYSTEME</h4>
+            <a href="#mimari" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Artos Schiebesysteme</a>
+            <a href="#mimari" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Nepal Faltanlagen</a>
+            <a href="#mimari" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Logan Vertikal-Schiebefenster</a>
+            <a href="#mimari" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Hekla Tür- &amp; Fenstersysteme</a>
+            <a href="#mimari" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Ural, Bromo, Ida &amp; Toros</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h4 class="font-label text-label-sm uppercase tracking-wider text-light-on-primary mb-2" data-design-text-token="label-sm">KONTAKT &amp; SHOWROOM</h4>
+            <p class="font-body text-body-sm text-light-on-primary-container">Zentraler Showroom Deutschland</p>
+            <a href="mailto:info@amanossystem.de" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">info@amanossystem.de</a>
+            <a href="tel:+49000000000" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">+49 (0) 000 000 00 00</a>
+            <a href="https://wa.me/49000000000" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-light-on-primary mt-2 inline-flex items-center gap-1 hover:underline">
+              Kontakt per WhatsApp <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-light-on-primary-container">© 2026 Amanos System GmbH. Alle Rechte vorbehalten.</p>
+          <p class="font-body text-body-sm text-light-on-primary-container">Impressum · Datenschutz (DSGVO)</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const slidesData = [
+      {
+        eyebrow: 'TORNADO BIOKLIMATIK PERGOLA',
+        title: 'Ganzjähriger Wohnkomfort im Freien und zeitlose Architektur',
+        desc: 'Um 90° drehbare, motorisierte Aluminiumlamellen für klimatisierte Lebensräume in Villen, Cafés und Restaurants.'
+      },
+      {
+        eyebrow: 'AMBER & ZIRCON VERANDA-SYSTEME',
+        title: 'Lichtdurchflutete Glasdächer, die Ihr Zuhause aufwerten',
+        desc: 'Moderne Verandalösungen mit 4,5 – 6 m Spannweite, integrierter LED-Beleuchtung und hoher Schneelastbeständigkeit.'
+      },
+      {
+        eyebrow: 'ARTOS SCHIEBE- & LOGAN VERTIKALSYSTEME',
+        title: 'Panoramablick und hochwärmegedämmte Übergänge',
+        desc: 'Hebe-Schiebetüren mit 400 kg Flügelgewicht und motorisierte Vertikalverglasungen für nahtlose Innen-Außen-Verbindungen.'
+      }
+    ];
+
+    let currentSlide = 0;
+    const slideEls = document.querySelectorAll('.hero-slide');
+    const dotEls = document.querySelectorAll('.hero-dot');
+    const eyebrowEl = document.querySelector('#hero-eyebrow span');
+    const titleEl = document.getElementById('hero-title');
+    const descEl = document.getElementById('hero-desc');
+    const counterEl = document.getElementById('hero-counter');
+
+    function goToSlide(index) {
+      currentSlide = (index + slidesData.length) % slidesData.length;
+      slideEls.forEach((el, idx) => {
+        if (idx === currentSlide) {
+          el.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+          el.classList.add('opacity-100', 'z-10');
+        } else {
+          el.classList.remove('opacity-100', 'z-10');
+          el.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+        }
+      });
+      dotEls.forEach((dot, idx) => {
+        if (idx === currentSlide) {
+          dot.classList.remove('w-8', 'bg-light-on-primary-container/40');
+          dot.classList.add('w-12', 'bg-light-secondary');
+        } else {
+          dot.classList.remove('w-12', 'bg-light-secondary');
+          dot.classList.add('w-8', 'bg-light-on-primary-container/40');
+        }
+      });
+      if (eyebrowEl) eyebrowEl.textContent = slidesData[currentSlide].eyebrow;
+      if (titleEl) titleEl.textContent = slidesData[currentSlide].title;
+      if (descEl) descEl.textContent = slidesData[currentSlide].desc;
+      if (counterEl) counterEl.textContent = '0' + (currentSlide + 1) + ' / 0' + slidesData.length;
+    }
+
+    const prevBtn = document.getElementById('hero-prev');
+    const nextBtn = document.getElementById('hero-next');
+    if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+    dotEls.forEach((dot, idx) => dot.addEventListener('click', () => goToSlide(idx)));
+
+    // Header Dropdowns (Click + Keyboard + Hover support)
+    const dropdowns = document.querySelectorAll('.nav-dropdown');
+    function closeAllDropdowns(except = null) {
+      dropdowns.forEach((dd) => {
+        if (dd !== except) {
+          const btn = dd.querySelector('.nav-dropdown-trigger');
+          const menu = dd.querySelector('.nav-dropdown-menu');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+          if (menu) {
+            menu.classList.add('invisible', 'opacity-0', 'translate-y-1');
+            menu.classList.remove('visible', 'opacity-100', 'translate-y-0');
+          }
+        }
+      });
+    }
+
+    dropdowns.forEach((dd) => {
+      const btn = dd.querySelector('.nav-dropdown-trigger');
+      const menu = dd.querySelector('.nav-dropdown-menu');
+      if (!btn || !menu) return;
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        closeAllDropdowns(dd);
+        if (isOpen) {
+          btn.setAttribute('aria-expanded', 'false');
+          menu.classList.add('invisible', 'opacity-0', 'translate-y-1');
+          menu.classList.remove('visible', 'opacity-100', 'translate-y-0');
+        } else {
+          btn.setAttribute('aria-expanded', 'true');
+          menu.classList.remove('invisible', 'opacity-0', 'translate-y-1');
+          menu.classList.add('visible', 'opacity-100', 'translate-y-0');
+        }
+      });
+
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => closeAllDropdowns());
+      });
+    });
+
+    document.addEventListener('click', () => closeAllDropdowns());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllDropdowns();
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "Amanos System GmbH",
+  "description": "Outdoor- & Architektursysteme aus Aluminium — Bioklimatik Pergolen, Veranda-Systeme, Solar-Carports und Panorama-Schiebeanlagen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
