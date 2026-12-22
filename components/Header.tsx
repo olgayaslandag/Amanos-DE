@@ -1,19 +1,94 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import Link from 'next/link';
+import { ChevronDown, Menu, X, Globe, Check } from 'lucide-react';
+import { useI18n, LANGS, type Lang } from '@/lib/i18n';
+import { localizeSystems, OUTDOOR_SYSTEMS, ARCHITECTURAL_SYSTEMS } from '@/lib/amanos-data';
+import { routesFor } from '@/lib/urls';
 
-interface HeaderProps {
-  onSelectSystem: (systemId: string) => void;
-  onOpenComplementary: () => void;
+type DropdownKey = 'outdoor' | 'architectural' | 'company' | 'language' | null;
+
+const NAV_LINK =
+  'whitespace-nowrap shrink-0 uppercase tracking-wider font-label text-[14px] font-bold text-white hover:text-light-inverse-on-surface transition-colors duration-150 py-2';
+const NAV_BTN = `${NAV_LINK} inline-flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-white`;
+
+const PANEL_CLASS =
+  'bg-light-surface-container-lowest border border-light-outline-variant border-t-2 border-t-light-secondary rounded-md shadow-xl p-2 flex flex-col';
+
+const OVERLAY_PANEL =
+  'fixed inset-0 z-[60] bg-light-primary/98 backdrop-blur-[4px] flex flex-col';
+
+interface LanguageMenuProps {
+  align: 'left' | 'right';
+  lang: Lang;
+  open: boolean;
+  languageLabel: string;
+  onToggle: (e: React.MouseEvent) => void;
+  onPick: (code: Lang) => void;
 }
 
-type DropdownKey = 'outdoor' | 'architectural' | 'company' | null;
+function LanguageMenu({ align, lang, open, languageLabel, onToggle, onPick }: LanguageMenuProps) {
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="true"
+        aria-label={languageLabel}
+        onClick={onToggle}
+        className={`${NAV_BTN} gap-1.5`}
+      >
+        <Globe className="w-4 h-4" aria-hidden="true" />
+        <span>{lang.toUpperCase()}</span>
+        <ChevronDown
+          className={`w-3.5 h-3.5 transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
+          aria-hidden="true"
+        />
+      </button>
+      <div
+        className={`absolute top-full pt-2 z-50 transition-all duration-150 ${
+          open ? 'visible opacity-100 translate-y-0' : 'invisible opacity-0 translate-y-1 pointer-events-none'
+        } ${align === 'right' ? 'right-0' : 'left-0'} w-44`}
+      >
+        <div className={PANEL_CLASS}>
+          {LANGS.map((l) => (
+            <button
+              key={l.code}
+              type="button"
+              lang={l.code}
+              aria-current={lang === l.code ? 'true' : undefined}
+              onClick={() => onPick(l.code)}
+              className={`text-left px-3 py-2 rounded-sm hover:bg-light-surface-container-low transition-colors flex items-center justify-between gap-2 font-label text-[14px] ${
+                lang === l.code ? 'text-light-secondary font-bold' : 'text-light-on-surface'
+              }`}
+            >
+              <span>{l.label}</span>
+              {lang === l.code && <Check className="w-4 h-4" aria-hidden="true" />}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
-export default function Header({ onSelectSystem, onOpenComplementary }: HeaderProps) {
+
+export default function Header({
+  variant = 'absolute',
+  onContactClick,
+}: {
+  variant?: 'absolute' | 'transparent';
+  onContactClick?: () => void;
+} = {}) {
+  const { t, lang, setLang } = useI18n();
+  const r = routesFor(lang);
   const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+
+  const navOutdoor = localizeSystems(OUTDOOR_SYSTEMS, t);
+  const navArch = localizeSystems(ARCHITECTURAL_SYSTEMS, t);
 
   useEffect(() => {
     const handleOutsideClick = (e: MouseEvent) => {
@@ -40,38 +115,35 @@ export default function Header({ onSelectSystem, onOpenComplementary }: HeaderPr
     setOpenDropdown((prev) => (prev === key ? null : key));
   };
 
-  const handleSystemClick = (systemId: string, sectionHref: string) => {
-    setOpenDropdown(null);
-    setMobileMenuOpen(false);
-    const el = document.querySelector(sectionHref);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-    onSelectSystem(systemId);
-  };
 
-  const handleAnchorClick = (href: string) => {
-    setOpenDropdown(null);
-    setMobileMenuOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
+  const dropdownClass = (open: boolean) =>
+    `absolute top-full pt-2 z-50 transition-all duration-150 ${
+      open
+        ? 'visible opacity-100 translate-y-0'
+        : 'invisible opacity-0 translate-y-1 pointer-events-none'
+    }`;
 
   return (
     <header
       ref={headerRef}
-      className="absolute top-0 left-0 right-0 z-40 border-b border-white/15 bg-gradient-to-b from-light-primary/70 to-light-primary/15 backdrop-blur-[2px]"
+      className={
+        variant === 'transparent'
+          ? 'absolute top-0 left-0 right-0 z-40 border-b border-white/15 bg-transparent'
+          : 'absolute top-0 left-0 right-0 z-40 border-b border-white/15 bg-gradient-to-b from-light-primary/70 to-light-primary/15 backdrop-blur-[2px]'
+      }
     >
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-element Brand Wordmark */}
+        {/* Zone 1: Brand */}
         <a
-          href="#top"
+          href={r.home}
           className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
-          AMANOS SYSTEM
+          <img src="/amanos-logo-white.png" alt="Amanos System GmbH" style={{ height: 60 }} />
         </a>
 
-        {/* Zone 2: Concise single-line navigation links */}
-        <nav aria-label="Hauptmenü" className="hidden lg:flex items-center gap-8">
-          {/* Outdoor-Systeme Dropdown */}
+        {/* Zone 2: Navigation */}
+        <nav aria-label={t.nav.mainAria} className="hidden lg:flex items-center gap-6">
+          {/* Outdoor systems */}
           <div
             className="relative"
             onMouseEnter={() => setOpenDropdown('outdoor')}
@@ -82,9 +154,9 @@ export default function Header({ onSelectSystem, onOpenComplementary }: HeaderPr
               aria-expanded={openDropdown === 'outdoor'}
               aria-haspopup="true"
               onClick={() => toggleDropdown('outdoor')}
-              className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 uppercase tracking-wider font-label text-[14px] font-bold text-white hover:text-light-inverse-on-surface transition-colors duration-150 py-2 focus-visible:outline-2 focus-visible:outline-white"
+              className={NAV_BTN}
             >
-              <span>Outdoor-Systeme</span>
+              <span>{t.nav.outdoor}</span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform duration-150 ${
                   openDropdown === 'outdoor' ? 'rotate-180' : ''
@@ -92,80 +164,28 @@ export default function Header({ onSelectSystem, onOpenComplementary }: HeaderPr
                 aria-hidden="true"
               />
             </button>
-
-            <div
-              className={`absolute left-0 top-full pt-2 w-72 z-50 transition-all duration-150 ${
-                openDropdown === 'outdoor'
-                  ? 'visible opacity-100 translate-y-0'
-                  : 'invisible opacity-0 translate-y-1 pointer-events-none'
-              }`}
-            >
-              <div className="bg-light-surface-container-lowest border border-light-outline-variant border-t-2 border-t-light-secondary rounded-md shadow-xl p-2 flex flex-col">
-                <button
-                  type="button"
-                  onClick={() => handleSystemClick('tornado', '#outdoor')}
-                  className="text-left px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
-                >
-                  <span className="font-label text-[14px] font-bold text-light-on-surface group-hover/item:text-light-secondary">
-                    Tornado Bioklimatik Pergola
-                  </span>
-                  <span className="font-body text-[13px] text-light-on-surface-variant">
-                    Um 90° drehbare Motor-Alulamellen
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSystemClick('amber', '#outdoor')}
-                  className="text-left px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
-                >
-                  <span className="font-label text-[14px] font-bold text-light-on-surface group-hover/item:text-light-secondary">
-                    Amber Veranda-Systeme
-                  </span>
-                  <span className="font-body text-[13px] text-light-on-surface-variant">
-                    Glasdach-Veranda mit LED-Beleuchtung
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSystemClick('zircon', '#outdoor')}
-                  className="text-left px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
-                >
-                  <span className="font-label text-[14px] font-bold text-light-on-surface group-hover/item:text-light-secondary">
-                    Zircon Cube Veranda
-                  </span>
-                  <span className="font-body text-[13px] text-light-on-surface-variant">
-                    Minimalistische Flachdach-Architektur
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSystemClick('lapis', '#outdoor')}
-                  className="text-left px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
-                >
-                  <span className="font-label text-[14px] font-bold text-light-on-surface group-hover/item:text-light-secondary">
-                    Lapis Schiebeglasdach
-                  </span>
-                  <span className="font-body text-[13px] text-light-on-surface-variant">
-                    Elektrisch öffnendes Isolierglasdach
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSystemClick('solar-veranda', '#outdoor')}
-                  className="text-left px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
-                >
-                  <span className="font-label text-[14px] font-bold text-light-on-surface group-hover/item:text-light-secondary">
-                    Solar Veranda &amp; Carport
-                  </span>
-                  <span className="font-body text-[13px] text-light-on-surface-variant">
-                    Integrierte Photovoltaik-Lösungen
-                  </span>
-                </button>
+            <div className={`${dropdownClass(openDropdown === 'outdoor')} left-0 w-72`}>
+              <div className={PANEL_CLASS}>
+                {navOutdoor.map((sys) => (
+                  <Link
+                    key={sys.id}
+                    href={r.system(sys.id)}
+                    onClick={() => setOpenDropdown(null)}
+                    className="text-left px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
+                  >
+                    <span className="font-label text-[14px] font-bold text-light-on-surface group-hover/item:text-light-secondary">
+                      {sys.title}
+                    </span>
+                    <span className="font-body text-[13px] leading-[18px] text-light-on-surface-variant line-clamp-2">
+                      {sys.navSub}
+                    </span>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* Architektursysteme Dropdown */}
+          {/* Architectural systems */}
           <div
             className="relative"
             onMouseEnter={() => setOpenDropdown('architectural')}
@@ -176,9 +196,9 @@ export default function Header({ onSelectSystem, onOpenComplementary }: HeaderPr
               aria-expanded={openDropdown === 'architectural'}
               aria-haspopup="true"
               onClick={() => toggleDropdown('architectural')}
-              className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 uppercase tracking-wider font-label text-[14px] font-bold text-white hover:text-light-inverse-on-surface transition-colors duration-150 py-2 focus-visible:outline-2 focus-visible:outline-white"
+              className={NAV_BTN}
             >
-              <span>Architektursysteme</span>
+              <span>{t.nav.architectural}</span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform duration-150 ${
                   openDropdown === 'architectural' ? 'rotate-180' : ''
@@ -186,96 +206,33 @@ export default function Header({ onSelectSystem, onOpenComplementary }: HeaderPr
                 aria-hidden="true"
               />
             </button>
-
-            <div
-              className={`absolute left-0 top-full pt-2 w-72 z-50 transition-all duration-150 ${
-                openDropdown === 'architectural'
-                  ? 'visible opacity-100 translate-y-0'
-                  : 'invisible opacity-0 translate-y-1 pointer-events-none'
-              }`}
-            >
-              <div className="bg-light-surface-container-lowest border border-light-outline-variant border-t-2 border-t-light-secondary rounded-md shadow-xl p-2 flex flex-col">
-                <button
-                  type="button"
-                  onClick={() => handleSystemClick('artos', '#mimari')}
-                  className="text-left px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
-                >
-                  <span className="font-label text-[14px] font-bold text-light-on-surface group-hover/item:text-light-secondary">
-                    Artos Schiebesysteme
-                  </span>
-                  <span className="font-body text-[13px] text-light-on-surface-variant">
-                    Hebe-Schiebeanlagen bis 400 kg Flügelgewicht
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSystemClick('nepal', '#mimari')}
-                  className="text-left px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
-                >
-                  <span className="font-label text-[14px] font-bold text-light-on-surface group-hover/item:text-light-secondary">
-                    Nepal Faltanlagen
-                  </span>
-                  <span className="font-body text-[13px] text-light-on-surface-variant">
-                    Vollständig öffnende Falt-Schiebetüren
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSystemClick('logan', '#mimari')}
-                  className="text-left px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
-                >
-                  <span className="font-label text-[14px] font-bold text-light-on-surface group-hover/item:text-light-secondary">
-                    Logan Vertikal-Schiebefenster
-                  </span>
-                  <span className="font-body text-[13px] text-light-on-surface-variant">
-                    Motorisierter Windschutz per Knopfdruck
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSystemClick('hekla', '#mimari')}
-                  className="text-left px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
-                >
-                  <span className="font-label text-[14px] font-bold text-light-on-surface group-hover/item:text-light-secondary">
-                    Hekla Tür- &amp; Fenstersysteme
-                  </span>
-                  <span className="font-body text-[13px] text-light-on-surface-variant">
-                    Hochwärmegedämmte Aluminiumprofile
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpenDropdown(null);
-                    handleAnchorClick('#mimari');
-                    onOpenComplementary();
-                  }}
-                  className="text-left px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
-                >
-                  <span className="font-label text-[14px] font-bold text-light-on-surface group-hover/item:text-light-secondary">
-                    Ural, Bromo, Ida &amp; Toros
-                  </span>
-                  <span className="font-body text-[13px] text-light-on-surface-variant">
-                    Ergänzende Architekturserien
-                  </span>
-                </button>
+            <div className={`${dropdownClass(openDropdown === 'architectural')} left-0 w-72`}>
+              <div className={PANEL_CLASS}>
+                {navArch.map((sys) => (
+                  <Link
+                    key={sys.id}
+                    href={r.system(sys.id)}
+                    onClick={() => setOpenDropdown(null)}
+                    className="text-left px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
+                  >
+                    <span className="font-label text-[14px] font-bold text-light-on-surface group-hover/item:text-light-secondary">
+                      {sys.title}
+                    </span>
+                    <span className="font-body text-[13px] leading-[18px] text-light-on-surface-variant line-clamp-2">
+                      {sys.navSub}
+                    </span>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* Referenzen */}
-          <a
-            href="#referanslar"
-            onClick={(e) => {
-              e.preventDefault();
-              handleAnchorClick('#referanslar');
-            }}
-            className="whitespace-nowrap shrink-0 uppercase tracking-wider font-label text-[14px] font-bold text-white hover:text-light-inverse-on-surface transition-colors duration-150 py-2 hover:underline underline-offset-4"
-          >
-            Referenzen
-          </a>
+          {/* References */}
+          <Link href={r.references} className={`${NAV_LINK} hover:underline underline-offset-4`}>
+            {t.nav.references}
+          </Link>
 
-          {/* Unternehmen Dropdown */}
+          {/* Company */}
           <div
             className="relative"
             onMouseEnter={() => setOpenDropdown('company')}
@@ -286,9 +243,9 @@ export default function Header({ onSelectSystem, onOpenComplementary }: HeaderPr
               aria-expanded={openDropdown === 'company'}
               aria-haspopup="true"
               onClick={() => toggleDropdown('company')}
-              className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 uppercase tracking-wider font-label text-[14px] font-bold text-white hover:text-light-inverse-on-surface transition-colors duration-150 py-2 focus-visible:outline-2 focus-visible:outline-white"
+              className={NAV_BTN}
             >
-              <span>Unternehmen</span>
+              <span>{t.nav.company}</span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform duration-150 ${
                   openDropdown === 'company' ? 'rotate-180' : ''
@@ -296,81 +253,75 @@ export default function Header({ onSelectSystem, onOpenComplementary }: HeaderPr
                 aria-hidden="true"
               />
             </button>
-
-            <div
-              className={`absolute right-0 top-full pt-2 w-64 z-50 transition-all duration-150 ${
-                openDropdown === 'company'
-                  ? 'visible opacity-100 translate-y-0'
-                  : 'invisible opacity-0 translate-y-1 pointer-events-none'
-              }`}
-            >
-              <div className="bg-light-surface-container-lowest border border-light-outline-variant border-t-2 border-t-light-secondary rounded-md shadow-xl p-2 flex flex-col">
-                <a
-                  href="#avantajlar"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleAnchorClick('#avantajlar');
-                  }}
+            <div className={`${dropdownClass(openDropdown === 'company')} right-0 w-64`}>
+              <div className={PANEL_CLASS}>
+                {[
+                  {
+                    href: r.about,
+                    item: { title: t.nav.about, desc: t.nav.aboutDesc },
+                  },
+                  { href: r.sectors, item: t.nav.companyItems.sectors },
+                ].map(({ href, item }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    onClick={() => setOpenDropdown(null)}
+                    className="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
+                  >
+                    <span className="font-label text-[14px] font-bold text-light-on-surface group-hover/item:text-light-secondary">
+                      {item.title}
+                    </span>
+                    <span className="font-body text-[13px] leading-[18px] text-light-on-surface-variant line-clamp-2">
+                      {item.desc}
+                    </span>
+                  </Link>
+                ))}
+                <Link
+                  href={r.contact}
+                  onClick={() => setOpenDropdown(null)}
                   className="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
                 >
                   <span className="font-label text-[14px] font-bold text-light-on-surface group-hover/item:text-light-secondary">
-                    Amanos System Qualität
+                    {t.nav.companyItems.consultation.title}
                   </span>
-                  <span className="font-body text-[13px] text-light-on-surface-variant">
-                    Schlüsselfertig vom Aufmaß bis zur Montage
+                  <span className="font-body text-[13px] leading-[18px] text-light-on-surface-variant line-clamp-2">
+                    {t.nav.companyItems.consultation.desc}
                   </span>
-                </a>
-                <a
-                  href="#sektorler"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleAnchorClick('#sektorler');
-                  }}
-                  className="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
-                >
-                  <span className="font-label text-[14px] font-bold text-light-on-surface group-hover/item:text-light-secondary">
-                    Einsatzbereiche
-                  </span>
-                  <span className="font-body text-[13px] text-light-on-surface-variant">
-                    Villen, Gastronomie, Hotels &amp; Objektbau
-                  </span>
-                </a>
-                <a
-                  href="#iletisim"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleAnchorClick('#iletisim');
-                  }}
-                  className="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
-                >
-                  <span className="font-label text-[14px] font-bold text-light-on-surface group-hover/item:text-light-secondary">
-                    Showroom &amp; Fachberatung
-                  </span>
-                  <span className="font-body text-[13px] text-light-on-surface-variant">
-                    Persönliche Beratung und Aufmaßtermin
-                  </span>
-                </a>
+                </Link>
               </div>
             </div>
           </div>
         </nav>
 
-        {/* Zone 3: Single Primary Action + Mobile Menu Trigger */}
+        {/* Zone 3: Language + Primary action + Mobile trigger */}
         <div className="flex items-center gap-3 shrink-0">
-          <a
-            href="#iletisim"
-            onClick={(e) => {
-              e.preventDefault();
-              handleAnchorClick('#iletisim');
-            }}
+          <div className="hidden sm:block">
+            <LanguageMenu
+              align="right"
+              lang={lang}
+              open={openDropdown === 'language'}
+              languageLabel={t.nav.language}
+              onToggle={(e) => {
+                e.stopPropagation();
+                toggleDropdown('language');
+              }}
+              onPick={(code) => {
+                setLang(code);
+                setOpenDropdown(null);
+              }}
+            />
+          </div>
+
+          <Link
+            href={r.contact}
             className="inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-light-secondary text-light-on-secondary font-label text-[14px] font-bold transition-colors duration-150 hover:bg-light-secondary-container whitespace-nowrap shrink-0"
           >
-            Kontakt
-          </a>
+            {t.nav.contact}
+          </Link>
 
           <button
             type="button"
-            aria-label={mobileMenuOpen ? 'Menü schließen' : 'Menü öffnen'}
+            aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm text-white hover:bg-white/10 transition-colors"
@@ -380,60 +331,109 @@ export default function Header({ onSelectSystem, onOpenComplementary }: HeaderPr
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile full-screen menu overlay — same structure on every page */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-light-primary border-t border-white/15 px-6 py-5 shadow-2xl">
-          <nav aria-label="Mobiles Menü" className="flex flex-col gap-4">
-            <a
-              href="#outdoor"
-              onClick={(e) => {
-                e.preventDefault();
-                handleAnchorClick('#outdoor');
-              }}
-              className="font-label text-[14px] font-bold uppercase tracking-wider text-white py-2 border-b border-white/10"
+        <div className={OVERLAY_PANEL}>
+          <div className="max-w-7xl mx-auto w-full px-6 h-20 flex items-center justify-between gap-8 border-b border-white/15">
+            <img src="/amanos-logo-white.png" alt="Amanos System GmbH" style={{ height: 56 }} />
+            <button
+              type="button"
+              aria-label={t.nav.closeMenu}
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex items-center justify-center w-11 h-11 rounded-sm text-white hover:bg-white/10 transition-colors"
             >
-              Outdoor-Systeme
-            </a>
-            <a
-              href="#mimari"
-              onClick={(e) => {
-                e.preventDefault();
-                handleAnchorClick('#mimari');
-              }}
-              className="font-label text-[14px] font-bold uppercase tracking-wider text-white py-2 border-b border-white/10"
-            >
-              Architektursysteme
-            </a>
-            <a
-              href="#referanslar"
-              onClick={(e) => {
-                e.preventDefault();
-                handleAnchorClick('#referanslar');
-              }}
-              className="font-label text-[14px] font-bold uppercase tracking-wider text-white py-2 border-b border-white/10"
-            >
-              Referenzen
-            </a>
-            <a
-              href="#avantajlar"
-              onClick={(e) => {
-                e.preventDefault();
-                handleAnchorClick('#avantajlar');
-              }}
-              className="font-label text-[14px] font-bold uppercase tracking-wider text-white py-2 border-b border-white/10"
-            >
-              Unternehmen &amp; Qualität
-            </a>
-            <a
-              href="#iletisim"
-              onClick={(e) => {
-                e.preventDefault();
-                handleAnchorClick('#iletisim');
-              }}
-              className="font-label text-[14px] font-bold uppercase tracking-wider text-light-secondary py-2"
-            >
-              Beratung &amp; Angebot anfordern
-            </a>
+              <X className="w-6 h-6" aria-hidden="true" />
+            </button>
+          </div>
+          <nav
+            aria-label={t.nav.mobileAria}
+            className="flex-1 overflow-y-auto max-w-7xl mx-auto w-full px-6 py-8 flex flex-col gap-8"
+          >
+            <div className="flex flex-col gap-3">
+              <span className="font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-secondary">
+                {t.nav.outdoor}
+              </span>
+              {navOutdoor.map((sys) => (
+                <Link
+                  key={sys.id}
+                  href={r.system(sys.id)}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-baseline justify-between gap-4 py-2 border-b border-white/10"
+                >
+                  <span className="font-headline text-[18px] font-bold text-white">{sys.title}</span>
+                  <span className="font-body text-[12px] text-light-on-primary-container text-right">
+                    {sys.group}
+                  </span>
+                </Link>
+              ))}
+            </div>
+            <div className="flex flex-col gap-3">
+              <span className="font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-secondary">
+                {t.nav.architectural}
+              </span>
+              {navArch.map((sys) => (
+                <Link
+                  key={sys.id}
+                  href={r.system(sys.id)}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-baseline justify-between gap-4 py-2 border-b border-white/10"
+                >
+                  <span className="font-headline text-[18px] font-bold text-white">{sys.title}</span>
+                  <span className="font-body text-[12px] text-light-on-primary-container text-right">
+                    {sys.group}
+                  </span>
+                </Link>
+              ))}
+            </div>
+            <div className="flex flex-col gap-3">
+              <span className="font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-secondary">
+                {t.nav.company}
+              </span>
+              <Link
+                href="/referanslar"
+                onClick={() => setMobileMenuOpen(false)}
+                className="font-label text-[14px] font-bold uppercase tracking-wider text-white py-2 border-b border-white/10"
+              >
+                {t.nav.references}
+              </Link>
+              <Link
+                href={r.about}
+                onClick={() => setMobileMenuOpen(false)}
+                className="font-label text-[14px] font-bold uppercase tracking-wider text-white py-2 border-b border-white/10"
+              >
+                {t.nav.about}
+              </Link>
+              <Link
+                href={r.contact}
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex items-center justify-center px-5 py-3 rounded-sm bg-light-secondary text-white font-label text-[14px] font-bold hover:bg-light-secondary-container transition-colors mt-2"
+              >
+                {t.nav.contact}
+              </Link>
+            </div>
+            <div className="pt-3 border-t border-white/10 pb-6">
+              <span className="block font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-on-primary-container mb-2">
+                {t.nav.language}
+              </span>
+              <div className="flex gap-2">
+                {LANGS.map((l) => (
+                  <button
+                    key={l.code}
+                    type="button"
+                    lang={l.code}
+                    onClick={() => setLang(l.code)}
+                    aria-current={lang === l.code ? 'true' : undefined}
+                    className={`px-3 py-1.5 rounded-sm font-label text-[13px] font-bold transition-colors ${
+                      lang === l.code
+                        ? 'bg-light-secondary text-white'
+                        : 'bg-white/10 text-white hover:bg-white/20'
+                    }`}
+                  >
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </nav>
         </div>
       )}

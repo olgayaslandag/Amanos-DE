@@ -1,49 +1,49 @@
 'use client';
 
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { OUTDOOR_SYSTEMS, ProductSystem } from '@/lib/amanos-data';
+import { OUTDOOR_SYSTEMS, localizeSystems } from '@/lib/amanos-data';
+import { useI18n } from '@/lib/i18n';
 import SafeImage from './SafeImage';
+import { routesFor } from '@/lib/urls';
 
 interface OutdoorSectionProps {
-  onSelectSystem: (system: ProductSystem) => void;
   onRequestQuote: (categoryLabel: string) => void;
 }
 
-export default function OutdoorSection({
-  onSelectSystem,
-  onRequestQuote,
-}: OutdoorSectionProps) {
+export default function OutdoorSection({ onRequestQuote }: OutdoorSectionProps) {
+  const { t, lang } = useI18n();
+  const r = routesFor(lang);
+  const systems = localizeSystems(OUTDOOR_SYSTEMS, t);
+
   return (
     <section id="outdoor" className="max-w-7xl mx-auto px-6 py-16">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div className="flex flex-col gap-1.5 max-w-2xl">
           <span className="font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-secondary">
-            LEBENSRÄUME IM FREIEN
+            {t.outdoorSection.eyebrow}
           </span>
           <h2 className="font-headline text-[24px] leading-[30px] lg:text-[32px] lg:leading-[38px] font-bold tracking-[-0.5px] text-light-on-surface text-balance">
-            Outdoor-Systeme
+            {t.outdoorSection.title}
           </h2>
           <p className="font-body text-[15px] leading-[22px] text-light-on-surface-variant">
-            Automatisierter Schutz vor Regen, Wind und Sonne – durchdachte Outdoor-Lösungen,
-            die den Wert von Wohn- und Gewerbeimmobilien nachhaltig steigern.
+            {t.outdoorSection.desc}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => onRequestQuote('Outdoor-Systeme (Allgemein)')}
+        <Link
+            href={`${r.contact}?system=${encodeURIComponent(t.consultation.systemGeneral)}`}
           className="inline-flex items-center gap-1.5 font-label text-[14px] font-bold text-light-secondary hover:underline shrink-0 whitespace-nowrap cursor-pointer"
         >
-          <span>Outdoor-Angebot anfordern</span>
+          <span>{t.outdoorSection.quoteCta}</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </button>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-        {OUTDOOR_SYSTEMS.map((item) => (
-          <button
+        {systems.map((item) => (
+          <Link
             key={item.id}
-            type="button"
-            onClick={() => onSelectSystem(item)}
+            href={r.system(item.id)}
             className="text-left group relative overflow-hidden rounded-md border border-light-outline-variant bg-light-primary-container aspect-[4/3] flex flex-col justify-end p-6 transition-transform duration-200 ease-out hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary"
           >
             <SafeImage
@@ -66,7 +66,7 @@ export default function OutdoorSection({
                 {item.shortDesc}
               </p>
             </div>
-          </button>
+          </Link>
         ))}
       </div>
     </section>

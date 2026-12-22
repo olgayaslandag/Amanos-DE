@@ -5,3 +5,8 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# static export output
+/out/
+/tsconfig.tsbuildinfo
+/.next-dev/

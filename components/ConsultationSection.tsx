@@ -2,11 +2,16 @@
 
 import { useState } from 'react';
 import { CheckCircle2, AlertCircle, Phone, Mail, MapPin, ArrowRight } from 'lucide-react';
-import { OUTDOOR_SYSTEMS, ARCHITECTURAL_SYSTEMS, COMPLEMENTARY_SERIES } from '@/lib/amanos-data';
+import { OUTDOOR_SYSTEMS, ARCHITECTURAL_SYSTEMS, localizeSystems } from '@/lib/amanos-data';
+import { useI18n } from '@/lib/i18n';
+import { COMPANY } from '@/lib/company';
 
 interface ConsultationSectionProps {
   selectedSystem: string;
   onSystemChange: (system: string) => void;
+  sectionId?: string;
+  selectedModel?: string;
+  onModelChange?: (model: string) => void;
 }
 
 interface FormState {
@@ -28,42 +33,51 @@ interface FormErrors {
   privacyAccepted?: string;
 }
 
-const SYSTEM_OPTIONS = [
-  ...OUTDOOR_SYSTEMS.map((s) => s.title),
-  ...ARCHITECTURAL_SYSTEMS.map((s) => s.title),
-  ...COMPLEMENTARY_SERIES.map((s) => s.name),
-  'Outdoor-Systeme (Allgemein)',
-  'Katalog & Preisliste (Architektursysteme)',
-  'Referenzprojekt anfragen',
-];
+const FIELD =
+  'w-full px-3.5 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-[14px] text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-secondary';
+const LABEL = 'font-label text-[12px] font-bold text-light-on-surface';
 
-const SECTOR_OPTIONS = [
-  'Villa / Einfamilienhaus',
-  'Café / Restaurant',
-  'Hotel / Gewerbeprojekt',
-  'Architekturbüro / Bauträger',
-];
-
-const RAL_OPTIONS = [
-  'RAL 7016 Anthrazitgrau (Standard)',
-  'RAL 9005 Tiefschwarz Matt',
-  'DB 703 Eisenglimmer',
-  'RAL 9016 Verkehrsweiß',
-  'Individuelle RAL-Wunschfarbe',
-];
+function fieldClass(hasError: boolean) {
+  return `w-full px-3.5 py-2.5 rounded-sm border bg-light-surface-container-lowest text-[14px] text-light-on-surface placeholder:text-light-outline focus:outline-none ${
+    hasError
+      ? 'border-light-error'
+      : 'border-light-outline-variant focus:border-light-secondary'
+  }`;
+}
 
 export default function ConsultationSection({
   selectedSystem,
   onSystemChange,
+  sectionId,
+  selectedModel = '',
+  onModelChange,
 }: ConsultationSectionProps) {
+  const { t } = useI18n();
+  const systems = localizeSystems([...OUTDOOR_SYSTEMS, ...ARCHITECTURAL_SYSTEMS], t);
+
+  const systemOptions = [
+    ...systems.map((s) => s.title),
+    t.consultation.systemGeneral,
+    t.consultation.systemCatalog,
+    t.referencesSection.requestCta,
+  ];
+  const sectorOptions = t.consultation.sectorOptions;
+  const ralOptions = t.consultation.ralOptions;
+
+  const selectedSeries = systems.find((s) => s.title === selectedSystem);
+  const modelOptions = selectedSeries?.subModels ?? [];
+  const activeModel = modelOptions.some((m) => m.title === selectedModel)
+    ? selectedModel
+    : modelOptions[0]?.title ?? '';
+
   const [form, setForm] = useState<FormState>({
     name: '',
     email: '',
     phone: '',
     postalCity: '',
-    sector: 'Villa / Einfamilienhaus',
+    sector: sectorOptions[0],
     dimensions: '',
-    ralColor: 'RAL 7016 Anthrazitgrau (Standard)',
+    ralColor: ralOptions[0],
     message: '',
     privacyAccepted: false,
   });
@@ -71,22 +85,26 @@ export default function ConsultationSection({
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedRefId, setSubmittedRefId] = useState<string | null>(null);
 
+  // Keep the select showing a valid value when the language changes.
+  const activeSystem = systemOptions.includes(selectedSystem)
+    ? selectedSystem
+    : systemOptions[0];
+
   const validate = (): boolean => {
     const nextErrors: FormErrors = {};
     if (!form.name.trim() || form.name.trim().length < 2) {
-      nextErrors.name = 'Bitte geben Sie Ihren Namen oder Firmennamen an.';
+      nextErrors.name = t.consultation.errors.name;
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(form.email.trim())) {
-      nextErrors.email = 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+      nextErrors.email = t.consultation.errors.email;
     }
     const phoneDigits = form.phone.replace(/[^\d]/g, '');
     if (phoneDigits.length < 6) {
-      nextErrors.phone = 'Bitte geben Sie eine erreichbare Telefonnummer an.';
+      nextErrors.phone = t.consultation.errors.phone;
     }
     if (!form.privacyAccepted) {
-      nextErrors.privacyAccepted =
-        'Bitte bestätigen Sie die Verarbeitung gemäß DSGVO zur Bearbeitung Ihrer Anfrage.';
+      nextErrors.privacyAccepted = t.consultation.errors.privacy;
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -116,8 +134,9 @@ export default function ConsultationSection({
 
   return (
     <section
-      id="iletisim"
+      id={sectionId ? 'konfigurator' : 'iletisim'}
       className="bg-light-surface-container-lowest border-t border-light-outline-variant"
+      style={sectionId ? undefined : { display: 'none' }}
     >
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -125,52 +144,50 @@ export default function ConsultationSection({
           <div className="lg:col-span-5 flex flex-col gap-6">
             <div className="flex flex-col gap-2">
               <span className="font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-secondary">
-                SHOWROOM &amp; FACHBERATUNG
+                {t.consultation.eyebrow}
               </span>
               <h2 className="font-headline text-[24px] leading-[30px] lg:text-[32px] lg:leading-[38px] font-bold tracking-[-0.5px] text-light-on-surface text-balance">
-                Festpreisangebot &amp; Vor-Ort-Aufmaß anfordern
+                {t.consultation.title}
               </h2>
               <p className="font-body text-[15px] leading-[22px] text-light-on-surface-variant">
-                Teilen Sie uns Ihr Wunschsystem und ungefähre Maße mit. Unser Projektteam meldet
-                sich innerhalb von 24 Stunden zur Terminvereinbarung für Ihr kostenloses
-                Laser-Aufmaß.
+                {t.consultation.desc}
               </p>
             </div>
 
             <div className="border border-light-outline-variant rounded-md p-6 bg-light-surface flex flex-col gap-4">
               <h3 className="font-headline text-[16px] font-bold text-light-on-surface">
-                Direkter Kontakt Deutschland
+                {t.consultation.contactTitle}
               </h3>
 
               <div className="flex flex-col gap-3 text-[14px] text-light-on-surface-variant">
                 <div className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-light-secondary shrink-0 mt-1" aria-hidden="true" />
-                  <span>Zentraler Showroom Deutschland · Ausstellung &amp; Musterberatung</span>
+                  <span>{t.consultation.showroomLine}</span>
                 </div>
                 <a
-                  href="mailto:info@amanossystem.de"
+                  href={`mailto:${COMPANY.email}`}
                   className="flex items-center gap-3 hover:text-light-secondary transition-colors"
                 >
                   <Mail className="w-4 h-4 text-light-secondary shrink-0" aria-hidden="true" />
-                  <span>info@amanossystem.de</span>
+                  <span>{COMPANY.email}</span>
                 </a>
                 <a
-                  href="tel:+49000000000"
+                  href={COMPANY.phoneHref}
                   className="flex items-center gap-3 hover:text-light-secondary transition-colors font-mono tabular-nums"
                 >
                   <Phone className="w-4 h-4 text-light-secondary shrink-0" aria-hidden="true" />
-                  <span>+49 (0) 000 000 00 00</span>
+                  <span>{COMPANY.phone}</span>
                 </a>
               </div>
 
               <div className="pt-3 border-t border-light-outline-variant">
                 <a
-                  href="https://wa.me/49000000000"
+                  href={COMPANY.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 font-label text-[14px] font-bold text-light-secondary hover:underline"
                 >
-                  <span>Direkt per WhatsApp anfragen</span>
+                  <span>{t.consultation.whatsapp}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
@@ -188,36 +205,45 @@ export default function ConsultationSection({
                   />
                   <div>
                     <span className="font-mono text-[12px] font-medium text-emerald-800 uppercase">
-                      ANFRAGE BESTÄTIGT · {submittedRefId}
+                      {t.consultation.success.confirmed} · {submittedRefId}
                     </span>
                     <h3 className="font-headline text-[22px] font-bold text-light-on-surface mt-1">
-                      Vielen Dank, {form.name}
+                      {t.consultation.success.thanks(form.name)}
                     </h3>
                     <p className="font-body text-[15px] leading-[22px] text-light-on-surface-variant mt-1">
-                      Ihre Projektanfrage wurde erfolgreich übermittelt. Wir senden Ihnen eine
-                      Bestätigung an <strong className="text-light-on-surface">{form.email}</strong>{' '}
-                      und setzen uns kurzfristig telefonisch mit Ihnen in Verbindung.
+                      {t.consultation.success.bodyEmail(form.email)}
                     </p>
                   </div>
                 </div>
 
                 <div className="border border-light-outline-variant bg-light-surface-container-lowest rounded-sm p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px]">
                   <div>
-                    <span className="block text-light-on-surface-variant">Gewähltes System</span>
-                    <span className="font-bold text-light-on-surface">{selectedSystem}</span>
-                  </div>
-                  <div>
-                    <span className="block text-light-on-surface-variant">Einsatzbereich</span>
-                    <span className="font-bold text-light-on-surface">{form.sector}</span>
-                  </div>
-                  <div>
-                    <span className="block text-light-on-surface-variant">Ungefähre Maße</span>
-                    <span className="font-mono text-light-on-surface tabular-nums">
-                      {form.dimensions || 'Vor-Ort-Aufmaß gewünscht'}
+                    <span className="block text-light-on-surface-variant">
+                      {t.consultation.success.system}
+                    </span>
+                    <span className="font-bold text-light-on-surface">
+                      {activeSystem}
+                      {activeModel ? ` · ${activeModel}` : ''}
                     </span>
                   </div>
                   <div>
-                    <span className="block text-light-on-surface-variant">RAL-Farbton</span>
+                    <span className="block text-light-on-surface-variant">
+                      {t.consultation.success.sector}
+                    </span>
+                    <span className="font-bold text-light-on-surface">{form.sector}</span>
+                  </div>
+                  <div>
+                    <span className="block text-light-on-surface-variant">
+                      {t.consultation.success.dimensions}
+                    </span>
+                    <span className="font-mono text-light-on-surface tabular-nums">
+                      {form.dimensions || t.consultation.success.dimensionsFallback}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-light-on-surface-variant">
+                      {t.consultation.success.ral}
+                    </span>
                     <span className="font-bold text-light-on-surface">{form.ralColor}</span>
                   </div>
                 </div>
@@ -228,7 +254,7 @@ export default function ConsultationSection({
                     onClick={handleReset}
                     className="px-5 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-label text-[13px] font-bold text-light-on-surface hover:bg-light-surface-container-low transition-colors cursor-pointer"
                   >
-                    Weitere Projektanfrage stellen
+                    {t.consultation.success.another}
                   </button>
                 </div>
               </div>
@@ -236,19 +262,16 @@ export default function ConsultationSection({
               <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="contact-system"
-                      className="font-label text-[12px] font-bold text-light-on-surface"
-                    >
-                      Gewünschtes System
+                    <label htmlFor="contact-system" className={LABEL}>
+                      {t.consultation.form.system}
                     </label>
                     <select
                       id="contact-system"
-                      value={selectedSystem}
+                      value={activeSystem}
                       onChange={(e) => onSystemChange(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-[14px] text-light-on-surface focus:outline-none focus:border-light-secondary"
+                      className={FIELD}
                     >
-                      {SYSTEM_OPTIONS.map((opt) => (
+                      {systemOptions.map((opt) => (
                         <option key={opt} value={opt}>
                           {opt}
                         </option>
@@ -256,20 +279,38 @@ export default function ConsultationSection({
                     </select>
                   </div>
 
+                  {modelOptions.length > 0 && (
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="contact-model" className={LABEL}>
+                        {t.consultation.form.model}
+                      </label>
+                      <select
+                        id="contact-model"
+                        value={activeModel}
+                        onChange={(e) => onModelChange?.(e.target.value)}
+                        className={FIELD}
+                      >
+                        <option value="">{t.consultation.form.modelAny}</option>
+                        {modelOptions.map((m) => (
+                          <option key={m.id} value={m.title}>
+                            {m.title}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+
                   <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="contact-sector"
-                      className="font-label text-[12px] font-bold text-light-on-surface"
-                    >
-                      Einsatzbereich
+                    <label htmlFor="contact-sector" className={LABEL}>
+                      {t.consultation.form.sector}
                     </label>
                     <select
                       id="contact-sector"
                       value={form.sector}
                       onChange={(e) => setForm({ ...form, sector: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-[14px] text-light-on-surface focus:outline-none focus:border-light-secondary"
+                      className={FIELD}
                     >
-                      {SECTOR_OPTIONS.map((opt) => (
+                      {sectorOptions.map((opt) => (
                         <option key={opt} value={opt}>
                           {opt}
                         </option>
@@ -280,36 +321,30 @@ export default function ConsultationSection({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="contact-dimensions"
-                      className="font-label text-[12px] font-bold text-light-on-surface"
-                    >
-                      Ungefähre Maße (Breite × Tiefe in m)
+                    <label htmlFor="contact-dimensions" className={LABEL}>
+                      {t.consultation.form.dimensions}
                     </label>
                     <input
                       id="contact-dimensions"
                       type="text"
-                      placeholder="z. B. 6,0 m × 4,0 m"
+                      placeholder={t.consultation.form.dimensionsPh}
                       value={form.dimensions}
                       onChange={(e) => setForm({ ...form, dimensions: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-[14px] text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-secondary"
+                      className={FIELD}
                     />
                   </div>
 
                   <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="contact-ral"
-                      className="font-label text-[12px] font-bold text-light-on-surface"
-                    >
-                      Profilfarbe (RAL-Standard)
+                    <label htmlFor="contact-ral" className={LABEL}>
+                      {t.consultation.form.ral}
                     </label>
                     <select
                       id="contact-ral"
                       value={form.ralColor}
                       onChange={(e) => setForm({ ...form, ralColor: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-[14px] text-light-on-surface focus:outline-none focus:border-light-secondary"
+                      className={FIELD}
                     >
-                      {RAL_OPTIONS.map((opt) => (
+                      {ralOptions.map((opt) => (
                         <option key={opt} value={opt}>
                           {opt}
                         </option>
@@ -320,27 +355,20 @@ export default function ConsultationSection({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="contact-name"
-                      className="font-label text-[12px] font-bold text-light-on-surface"
-                    >
-                      Vor- und Nachname / Firma *
+                    <label htmlFor="contact-name" className={LABEL}>
+                      {t.consultation.form.name}
                     </label>
                     <input
                       id="contact-name"
                       type="text"
                       required
-                      placeholder="Max Mustermann"
+                      placeholder={t.consultation.form.namePh}
                       value={form.name}
                       onChange={(e) => {
                         setForm({ ...form, name: e.target.value });
                         if (errors.name) setErrors({ ...errors, name: undefined });
                       }}
-                      className={`w-full px-3.5 py-2.5 rounded-sm border bg-light-surface-container-lowest text-[14px] text-light-on-surface placeholder:text-light-outline focus:outline-none ${
-                        errors.name
-                          ? 'border-light-error'
-                          : 'border-light-outline-variant focus:border-light-secondary'
-                      }`}
+                      className={fieldClass(!!errors.name)}
                     />
                     {errors.name && (
                       <span className="inline-flex items-center gap-1 text-[12px] text-light-error">
@@ -351,46 +379,36 @@ export default function ConsultationSection({
                   </div>
 
                   <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="contact-postal"
-                      className="font-label text-[12px] font-bold text-light-on-surface"
-                    >
-                      PLZ / Projektstandort
+                    <label htmlFor="contact-postal" className={LABEL}>
+                      {t.consultation.form.postal}
                     </label>
                     <input
                       id="contact-postal"
                       type="text"
-                      placeholder="z. B. 60311 Frankfurt am Main"
+                      placeholder={t.consultation.form.postalPh}
                       value={form.postalCity}
                       onChange={(e) => setForm({ ...form, postalCity: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-[14px] text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-secondary"
+                      className={FIELD}
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="contact-email"
-                      className="font-label text-[12px] font-bold text-light-on-surface"
-                    >
-                      E-Mail-Adresse *
+                    <label htmlFor="contact-email" className={LABEL}>
+                      {t.consultation.form.email}
                     </label>
                     <input
                       id="contact-email"
                       type="email"
                       required
-                      placeholder="name@beispiel.de"
+                      placeholder={t.consultation.form.emailPh}
                       value={form.email}
                       onChange={(e) => {
                         setForm({ ...form, email: e.target.value });
                         if (errors.email) setErrors({ ...errors, email: undefined });
                       }}
-                      className={`w-full px-3.5 py-2.5 rounded-sm border bg-light-surface-container-lowest text-[14px] text-light-on-surface placeholder:text-light-outline focus:outline-none ${
-                        errors.email
-                          ? 'border-light-error'
-                          : 'border-light-outline-variant focus:border-light-secondary'
-                      }`}
+                      className={fieldClass(!!errors.email)}
                     />
                     {errors.email && (
                       <span className="inline-flex items-center gap-1 text-[12px] text-light-error">
@@ -401,27 +419,20 @@ export default function ConsultationSection({
                   </div>
 
                   <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="contact-phone"
-                      className="font-label text-[12px] font-bold text-light-on-surface"
-                    >
-                      Telefonnummer *
+                    <label htmlFor="contact-phone" className={LABEL}>
+                      {t.consultation.form.phone}
                     </label>
                     <input
                       id="contact-phone"
                       type="tel"
                       required
-                      placeholder="+49 170 0000000"
+                      placeholder={t.consultation.form.phonePh}
                       value={form.phone}
                       onChange={(e) => {
                         setForm({ ...form, phone: e.target.value });
                         if (errors.phone) setErrors({ ...errors, phone: undefined });
                       }}
-                      className={`w-full px-3.5 py-2.5 rounded-sm border bg-light-surface-container-lowest text-[14px] text-light-on-surface placeholder:text-light-outline focus:outline-none ${
-                        errors.phone
-                          ? 'border-light-error'
-                          : 'border-light-outline-variant focus:border-light-secondary'
-                      }`}
+                      className={fieldClass(!!errors.phone)}
                     />
                     {errors.phone && (
                       <span className="inline-flex items-center gap-1 text-[12px] text-light-error">
@@ -433,19 +444,16 @@ export default function ConsultationSection({
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label
-                    htmlFor="contact-message"
-                    className="font-label text-[12px] font-bold text-light-on-surface"
-                  >
-                    Projektbeschreibung &amp; Wünsche (optional)
+                  <label htmlFor="contact-message" className={LABEL}>
+                    {t.consultation.form.message}
                   </label>
                   <textarea
                     id="contact-message"
                     rows={3}
-                    placeholder="z. B. Terrassenüberdachung mit integrierten LED-Spots und seitlichem Windschutz..."
+                    placeholder={t.consultation.form.messagePh}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-[14px] text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-secondary"
+                    className={FIELD}
                   />
                 </div>
 
@@ -463,8 +471,7 @@ export default function ConsultationSection({
                       className="mt-0.5 w-4 h-4 rounded-sm border-light-outline-variant text-light-secondary focus:ring-light-secondary"
                     />
                     <span className="font-body text-[12px] leading-[18px] text-light-on-surface-variant">
-                      Ich stimme zu, dass meine Angaben zur Bearbeitung meiner Beratungs- und
-                      Angebotsanfrage gemäß DSGVO verarbeitet werden.
+                      {t.consultation.form.privacy}
                     </span>
                   </label>
                   {errors.privacyAccepted && (
@@ -480,7 +487,7 @@ export default function ConsultationSection({
                     type="submit"
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-light-secondary text-white font-label text-[14px] font-bold hover:bg-light-secondary-container transition-colors whitespace-nowrap cursor-pointer"
                   >
-                    <span>Kostenloses Angebot anfordern</span>
+                    <span>{t.consultation.form.submit}</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>

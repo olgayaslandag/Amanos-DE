@@ -19,18 +19,18 @@ const firaCode = Fira_Code({
 export const metadata: Metadata = {
   title: 'Amanos System GmbH — Outdoor- & Architektursysteme aus Aluminium',
   description:
-    'Ganzjähriger Wohnkomfort im Freien und zeitlose Architektur: Bioklimatik Pergolen, Veranda-Systeme, Solar-Carports, Schiebe- und Faltanlagen deutschlandweit.',
+    'Ganzjähriger Wohnkomfort im Freien und zeitlose Architektur: Bioklimatik Pergolen, Veranda-Systeme, Schiebe- und Faltanlagen, Fassaden- und Sonnenschutzsysteme deutschlandweit.',
   openGraph: {
     title: 'Amanos System GmbH — Outdoor- & Architektursysteme aus Aluminium',
     description:
-      'Ganzjähriger Wohnkomfort im Freien und zeitlose Architektur: Bioklimatik Pergolen, Veranda-Systeme, Solar-Carports, Schiebe- und Faltanlagen deutschlandweit.',
+      'Ganzjähriger Wohnkomfort im Freien und zeitlose Architektur: Bioklimatik Pergolen, Veranda-Systeme, Schiebe- und Faltanlagen, Fassaden- und Sonnenschutzsysteme deutschlandweit.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Amanos System GmbH — Outdoor- & Architektursysteme aus Aluminium',
     description:
-      'Ganzjähriger Wohnkomfort im Freien und zeitlose Architektur: Bioklimatik Pergolen, Veranda-Systeme, Solar-Carports, Schiebe- und Faltanlagen deutschlandweit.',
+      'Ganzjähriger Wohnkomfort im Freien und zeitlose Architektur: Bioklimatik Pergolen, Veranda-Systeme, Schiebe- und Faltanlagen, Fassaden- und Sonnenschutzsysteme deutschlandweit.',
   },
 };
 
