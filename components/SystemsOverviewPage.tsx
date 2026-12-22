@@ -16,8 +16,8 @@ import WhatsAppButton from './WhatsAppButton';
 import CookieConsent from './CookieConsent';
 import PageHero from './PageHero';
 import SafeImage from './SafeImage';
-import heroOutdoorImg from '@/src/assets/images/systems/tornado-bioklimatik.avif';
-import heroArchImg from '@/src/assets/images/series/artos.avif';
+import heroOutdoorImg from '@/src/assets/images/tornado_pergola_new_1797936609404.jpg';
+import heroArchImg from '@/src/assets/images/artos_ida_sliding_1797936608873.jpg';
 
 export default function OutdoorPage() {
   return (
@@ -95,8 +95,8 @@ function SystemCard({ item, href }: { item: ProductSystem; href: string }) {
         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
         fallbackLabel={item.title}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/80 to-light-primary/15" />
-      <div className="relative z-10 flex flex-col gap-1">
+      <div className="absolute inset-0 bg-gradient-to-t from-light-primary/80 via-light-primary/45 to-transparent" />
+      <div className="relative z-10 flex flex-col gap-1 drop-shadow-[0_1px_2px_rgba(4,9,17,0.55)]">
         <span className="font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-inverse-on-surface">
           {item.group} · {item.kicker}
         </span>

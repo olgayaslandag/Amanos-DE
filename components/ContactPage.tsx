@@ -9,7 +9,7 @@ import CookieConsent from './CookieConsent';
 import ConsultationSection from './ConsultationSection';
 import PageHero from './PageHero';
 import { useI18n } from '@/lib/i18n';
-import heroContactImg from '@/src/assets/images/references/batum-shareton.avif';
+import heroContactImg from '@/src/assets/images/tornado_pergola_poolside_1797949729898.jpg';
 
 export default function ContactPage() {
   return (

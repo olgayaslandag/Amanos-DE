@@ -11,12 +11,13 @@ import CookieConsent from './CookieConsent';
 import PageHero from './PageHero';
 import SafeImage from './SafeImage';
 import type { StaticImageData } from 'next/image';
-import heroSectorsImg from '@/src/assets/images/references/gebze-buz-pateni.avif';
-import kemerburgazImg from '@/src/assets/images/references/kemerburgaz-him-evleri.avif';
-import kakhImg from '@/src/assets/images/references/kakh-lidoma.avif';
-import gebzeImg from '@/src/assets/images/references/gebze-buz-pateni.avif';
+import heroSectorsImg from '@/src/assets/images/hekla_bromo_facade_1797936611665.jpg';
+import residentialImg from '@/src/assets/images/amber_veranda_new_1797936610622.jpg';
+import hospitalityImg from '@/src/assets/images/logan_vertical_glass_1797936611715.jpg';
+import commercialImg from '@/src/assets/images/ida_office_partition_1797949730753.jpg';
+import architecturalImg from '@/src/assets/images/nepal_bifold_doors_1797936609806.jpg';
 
-const SECTOR_IMAGES: StaticImageData[] = [kemerburgazImg, heroSectorsImg, gebzeImg, kakhImg];
+const SECTOR_IMAGES: StaticImageData[] = [residentialImg, hospitalityImg, commercialImg, architecturalImg];
 
 export default function SectorsPage() {
   return (
@@ -58,8 +59,8 @@ function SectorsPageContent() {
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   fallbackLabel={sector.title}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/60 to-light-primary/15" />
-                <div className="relative z-10 flex flex-col gap-1.5">
+                <div className="absolute inset-0 bg-gradient-to-t from-light-primary/80 via-light-primary/45 to-transparent" />
+                <div className="relative z-10 flex flex-col gap-1.5 drop-shadow-[0_1px_2px_rgba(4,9,17,0.55)]">
                   <div className="flex items-center gap-2">
                     <span className="block w-6 h-0.5 bg-light-secondary" aria-hidden="true" />
                     <span className="font-mono text-[11px] font-medium text-light-inverse-on-surface tabular-nums">

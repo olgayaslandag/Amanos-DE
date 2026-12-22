@@ -14,7 +14,7 @@ import CookieConsent from './CookieConsent';
 import SafeImage from './SafeImage';
 import { type StaticImageData } from 'next/image';
 
-import heroAboutImg from '@/src/assets/images/hero-artos.avif';
+import heroAboutImg from '@/src/assets/images/hekla_bromo_facade_1797936611665.jpg';
 import aboutHospitalImg from '@/src/assets/images/references/iletisim-hero.avif';
 import aboutForestImg from '@/src/assets/images/series/ural.avif';
 

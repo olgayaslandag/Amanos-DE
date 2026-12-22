@@ -9,10 +9,14 @@ export default function ProductGallery({
   images,
   title,
   label,
+  variant = 'contain',
+  enhanced = false,
 }: {
   images: StaticImageData[];
   title: string;
   label: string;
+  variant?: 'cover' | 'contain';
+  enhanced?: boolean;
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const count = images.length;
@@ -35,6 +39,13 @@ export default function ProductGallery({
 
   if (count === 0) return null;
 
+  const isCover = variant === 'cover';
+  const imgClass = isCover
+    ? `w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105${
+        enhanced ? ' brightness-[1.03] contrast-[1.06] saturate-[1.12]' : ''
+      }`
+    : 'w-full h-full object-contain p-2 transition-transform duration-300 group-hover:scale-105';
+
   return (
     <section className="max-w-7xl mx-auto px-6 py-14">
       <h2 className="font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-secondary">{label}</h2>
@@ -45,16 +56,24 @@ export default function ProductGallery({
             type="button"
             onClick={() => setOpen(i)}
             aria-label={`${title} ${i + 1}/${count}`}
-            className="group relative aspect-[4/3] overflow-hidden rounded-md border border-light-outline-variant bg-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary"
+            className={`group relative aspect-[4/3] overflow-hidden rounded-md border border-light-outline-variant cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary ${
+              isCover ? 'bg-light-primary-container' : 'bg-white'
+            }`}
           >
             <SafeImage
               src={img}
               alt={`${title} ${i + 1}`}
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              className="w-full h-full object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+              className={imgClass}
               fallbackLabel={title}
             />
+            {isCover && enhanced && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-light-primary/20 via-transparent to-amber-200/10"
+              />
+            )}
           </button>
         ))}
       </div>
@@ -95,13 +114,22 @@ export default function ProductGallery({
               </button>
             </>
           )}
-          <div className="relative w-full max-w-5xl aspect-[4/3] bg-white rounded-md overflow-hidden" onClick={(e) => e.stopPropagation()}>
+          <div
+            className={`relative w-full max-w-5xl aspect-[4/3] rounded-md overflow-hidden ${
+              isCover ? 'bg-light-primary-container' : 'bg-white'
+            }`}
+            onClick={(e) => e.stopPropagation()}
+          >
             <SafeImage
               src={images[open]}
               alt={`${title} ${open + 1}`}
               fill
               sizes="90vw"
-              className="w-full h-full object-contain"
+              className={`w-full h-full ${
+                isCover
+                  ? `object-cover${enhanced ? ' brightness-[1.03] contrast-[1.06] saturate-[1.12]' : ''}`
+                  : 'object-contain'
+              }`}
               fallbackLabel={title}
             />
           </div>

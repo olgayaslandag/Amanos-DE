@@ -51,6 +51,19 @@ function SystemPageContent({ systemId }: { systemId: SystemId }) {
         </main>
       ) : (
         <main className="flex-1">
+          {(() => {
+            const isToros = system.id === 'toros' || system.parentId === 'toros';
+            const useCoverGallery =
+              !system.parentId ||
+              isToros ||
+              system.parentId === 'amber' ||
+              system.parentId === 'tornado';
+            const showProductImage = Boolean(system.parentId) && !isToros;
+            const showFullBleedProductImage =
+              system.parentId === 'amber' || system.parentId === 'tornado';
+
+            return (
+              <>
           <section className="relative h-[62vh] min-h-[420px] bg-light-primary-container">
             <SafeImage
               src={parent?.image ?? system.image}
@@ -58,11 +71,13 @@ function SystemPageContent({ systemId }: { systemId: SystemId }) {
               fill
               priority
               sizes="100vw"
-              className="w-full h-full object-cover"
+              className={`w-full h-full object-cover${
+                isToros ? ' brightness-[1.04] contrast-[1.06] saturate-[1.14]' : ''
+              }`}
               fallbackLabel={system.title}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/55 to-light-primary/20" />
-            <div className="absolute inset-x-0 bottom-0">
+            <div className="absolute inset-0 bg-gradient-to-t from-light-primary/85 via-light-primary/40 to-light-primary/10" />
+            <div className="absolute inset-x-0 bottom-0 drop-shadow-[0_1px_3px_rgba(4,9,17,0.5)]">
               <div className="max-w-7xl mx-auto px-6 pb-12 pt-28">
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
                   <Link
@@ -145,16 +160,24 @@ function SystemPageContent({ systemId }: { systemId: SystemId }) {
               </div>
             </div>
 
-            {(system.parentId || system.specs.length > 0) && (
+            {(showProductImage || system.specs.length > 0) && (
               <div className="lg:col-span-5 flex flex-col gap-8">
-                {system.parentId && (
-                  <div className="relative aspect-[4/3] rounded-md border border-light-outline-variant bg-white overflow-hidden">
+                {showProductImage && (
+                  <div
+                    className={`relative aspect-[4/3] rounded-md border border-light-outline-variant overflow-hidden ${
+                      showFullBleedProductImage ? 'bg-light-primary-container' : 'bg-white'
+                    }`}
+                  >
                     <SafeImage
                       src={system.image}
                       alt={system.alt || system.title}
                       fill
                       sizes="(max-width: 1024px) 100vw, 40vw"
-                      className="w-full h-full object-contain p-4"
+                      className={
+                        showFullBleedProductImage
+                          ? 'w-full h-full object-cover'
+                          : 'w-full h-full object-contain p-4'
+                      }
                       fallbackLabel={system.title}
                     />
                   </div>
@@ -179,7 +202,13 @@ function SystemPageContent({ systemId }: { systemId: SystemId }) {
           </section>
 
           {(GALLERY[system.id]?.length ?? 0) > 0 && (
-            <ProductGallery images={GALLERY[system.id]} title={system.title} label={t.systemPage.gallery} />
+            <ProductGallery
+              images={GALLERY[system.id]}
+              title={system.title}
+              label={t.systemPage.gallery}
+              variant={useCoverGallery ? 'cover' : 'contain'}
+              enhanced={isToros}
+            />
           )}
 
           {system.subModels && system.subModels.length > 0 && (
@@ -200,11 +229,13 @@ function SystemPageContent({ systemId }: { systemId: SystemId }) {
                         alt={model.title}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-105${
+                          isToros ? ' brightness-[1.03] contrast-[1.06] saturate-[1.12]' : ''
+                        }`}
                         fallbackLabel={model.title}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/70 to-light-primary/10" aria-hidden="true" />
-                      <div className="relative z-10 flex flex-col gap-1">
+                      <div className="absolute inset-0 bg-gradient-to-t from-light-primary/80 via-light-primary/45 to-transparent" aria-hidden="true" />
+                      <div className="relative z-10 flex flex-col gap-1 drop-shadow-[0_1px_2px_rgba(4,9,17,0.55)]">
                         <span className="font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-inverse-on-surface">
                           {model.tag}
                         </span>
@@ -220,6 +251,9 @@ function SystemPageContent({ systemId }: { systemId: SystemId }) {
               </div>
             </section>
           )}
+              </>
+            );
+          })()}
 
           {related.length > 0 && (
             <section className="max-w-7xl mx-auto px-6 py-14">
@@ -241,8 +275,8 @@ function SystemPageContent({ systemId }: { systemId: SystemId }) {
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       fallbackLabel={item.title}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/80 to-light-primary/15" />
-                    <div className="relative z-10">
+                    <div className="absolute inset-0 bg-gradient-to-t from-light-primary/80 via-light-primary/45 to-transparent" />
+                    <div className="relative z-10 drop-shadow-[0_1px_2px_rgba(4,9,17,0.55)]">
                       <span className="font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-inverse-on-surface">
                         {item.group} · {item.kicker}
                       </span>

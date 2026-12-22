@@ -85,8 +85,8 @@ function ReferenceDetailContent({ referenceId }: { referenceId: string }) {
               className="w-full h-full object-cover"
               fallbackLabel={project.title}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/50 to-light-primary/25" />
-            <div className="absolute inset-x-0 bottom-0">
+            <div className="absolute inset-0 bg-gradient-to-t from-light-primary/85 via-light-primary/40 to-light-primary/10" />
+            <div className="absolute inset-x-0 bottom-0 drop-shadow-[0_1px_3px_rgba(4,9,17,0.5)]">
               <div className="max-w-7xl mx-auto px-6 pb-12 pt-28">
                 <Link
                   href={r.references}
@@ -95,10 +95,7 @@ function ReferenceDetailContent({ referenceId }: { referenceId: string }) {
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                   {t.referencesSection.backToReferences}
                 </Link>
-                <span className="block mt-4 font-mono text-[12px] font-medium text-light-inverse-on-surface">
-                  {project.meta}
-                </span>
-                <h1 className="font-headline text-[30px] leading-[38px] lg:text-[48px] lg:leading-[56px] font-bold tracking-[-0.5px] text-white text-balance max-w-3xl">
+                <h1 className="mt-4 font-headline text-[30px] leading-[38px] lg:text-[48px] lg:leading-[56px] font-bold tracking-[-0.5px] text-white text-balance max-w-3xl">
                   {project.title}
                 </h1>
                 <p className="mt-3 max-w-2xl font-body text-[16px] leading-[24px] text-light-on-primary-container">
@@ -138,30 +135,6 @@ function ReferenceDetailContent({ referenceId }: { referenceId: string }) {
               <dl className="mt-3 divide-y divide-light-outline-variant border-y border-light-outline-variant">
                 <div className="py-3 flex items-baseline justify-between gap-6">
                   <dt className="font-body text-[13px] text-light-on-surface-variant">
-                    {t.referencesSection.location}
-                  </dt>
-                  <dd className="font-body text-[13px] font-bold text-light-on-surface text-right">{project.meta}</dd>
-                </div>
-                <div className="py-3 flex items-baseline justify-between gap-6">
-                  <dt className="font-body text-[13px] text-light-on-surface-variant">
-                    {t.referencesSection.labels.area}
-                  </dt>
-                  <dd className="font-body text-[13px] font-bold text-light-on-surface text-right">{project.area}</dd>
-                </div>
-                <div className="py-3 flex items-baseline justify-between gap-6">
-                  <dt className="font-body text-[13px] text-light-on-surface-variant">
-                    {t.referencesSection.labels.color}
-                  </dt>
-                  <dd className="font-body text-[13px] font-bold text-light-on-surface text-right">{project.color}</dd>
-                </div>
-                <div className="py-3 flex items-baseline justify-between gap-6">
-                  <dt className="font-body text-[13px] text-light-on-surface-variant">
-                    {t.referencesSection.labels.duration}
-                  </dt>
-                  <dd className="font-body text-[13px] font-bold text-light-on-surface text-right">{project.duration}</dd>
-                </div>
-                <div className="py-3 flex items-baseline justify-between gap-6">
-                  <dt className="font-body text-[13px] text-light-on-surface-variant">
                     {t.referencesSection.systemsLabel}
                   </dt>
                   <dd className="font-body text-[13px] font-bold text-light-on-surface text-right">{project.systemsTag}</dd>
@@ -194,7 +167,7 @@ function ReferenceDetailContent({ referenceId }: { referenceId: string }) {
                         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                         fallbackLabel={project.title}
                       />
-                      <span className="absolute inset-x-0 bottom-0 block bg-gradient-to-t from-light-primary/90 to-transparent px-5 pb-4 pt-10 font-body text-[13px] leading-[18px] text-white">
+                      <span className="absolute inset-x-0 bottom-0 block bg-gradient-to-t from-light-primary/80 to-transparent px-5 pb-4 pt-10 font-body text-[13px] leading-[18px] text-white drop-shadow-[0_1px_2px_rgba(4,9,17,0.5)]">
                         {item.alt}
                       </span>
                     </button>
@@ -225,11 +198,8 @@ function ReferenceDetailContent({ referenceId }: { referenceId: string }) {
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       fallbackLabel={item.title}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/60 to-light-primary/15" />
-                    <div className="relative z-10 flex flex-col gap-1">
-                      <span className="font-mono text-[12px] font-medium text-light-inverse-on-surface">
-                        {item.meta}
-                      </span>
+                    <div className="absolute inset-0 bg-gradient-to-t from-light-primary/80 via-light-primary/45 to-transparent" />
+                    <div className="relative z-10 flex flex-col gap-1 drop-shadow-[0_1px_2px_rgba(4,9,17,0.55)]">
                       <h3 className="font-headline text-[22px] leading-[28px] font-bold text-white">{item.title}</h3>
                       <span className="mt-1 inline-flex items-center gap-1.5 font-label text-[12px] font-bold text-white/80 group-hover:text-white">
                         {t.referencesSection.viewProject}

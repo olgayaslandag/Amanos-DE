@@ -54,8 +54,8 @@ export default function OutdoorSection({ onRequestQuote }: OutdoorSectionProps) 
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
               fallbackLabel={item.title}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-light-primary/75 via-light-primary/30 to-transparent" />
-            <div className="relative z-10 flex flex-col gap-1">
+            <div className="absolute inset-0 bg-gradient-to-t from-light-primary/80 via-light-primary/45 to-transparent" />
+            <div className="relative z-10 flex flex-col gap-1 drop-shadow-[0_1px_2px_rgba(4,9,17,0.55)]">
               <span className="font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-inverse-on-surface">
                 {item.kicker}
               </span>

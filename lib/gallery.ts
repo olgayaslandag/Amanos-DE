@@ -1,35 +1,19 @@
 // Generated from amanossystem.com product pages (gallery images per system / model).
 import type { StaticImageData } from 'next/image';
-import gArtos1 from '@/src/assets/images/gallery/artos/01.avif';
-import gArtos2 from '@/src/assets/images/gallery/artos/02.avif';
-import gArtos3 from '@/src/assets/images/gallery/artos/03.avif';
-import gArtos4 from '@/src/assets/images/gallery/artos/04.avif';
-import gArtos5 from '@/src/assets/images/gallery/artos/05.avif';
-import gArtos6 from '@/src/assets/images/gallery/artos/06.avif';
-import gArtos7 from '@/src/assets/images/gallery/artos/07.avif';
-import gBromo1 from '@/src/assets/images/gallery/bromo/01.avif';
-import gBromo2 from '@/src/assets/images/gallery/bromo/02.avif';
-import gBromo3 from '@/src/assets/images/gallery/bromo/03.avif';
-import gBromo4 from '@/src/assets/images/gallery/bromo/04.avif';
-import gBromo5 from '@/src/assets/images/gallery/bromo/05.avif';
-import gBromo6 from '@/src/assets/images/gallery/bromo/06.avif';
-import gIda1 from '@/src/assets/images/gallery/ida/01.avif';
-import gIda2 from '@/src/assets/images/gallery/ida/02.avif';
-import gIda3 from '@/src/assets/images/gallery/ida/03.avif';
-import gIda4 from '@/src/assets/images/gallery/ida/04.avif';
-import gIda5 from '@/src/assets/images/gallery/ida/05.avif';
-import gIda6 from '@/src/assets/images/gallery/ida/06.avif';
-import gIda7 from '@/src/assets/images/gallery/ida/07.avif';
-import gNepal1 from '@/src/assets/images/gallery/nepal/01.avif';
-import gNepal2 from '@/src/assets/images/gallery/nepal/02.avif';
-import gHekla1 from '@/src/assets/images/gallery/hekla/01.avif';
-import gHekla2 from '@/src/assets/images/gallery/hekla/02.avif';
-import gHekla3 from '@/src/assets/images/gallery/hekla/03.avif';
-import gHekla4 from '@/src/assets/images/gallery/hekla/04.avif';
-import gHekla5 from '@/src/assets/images/gallery/hekla/05.avif';
-import gHekla6 from '@/src/assets/images/gallery/hekla/06.avif';
-import gLogan1 from '@/src/assets/images/gallery/logan/01.avif';
-import gLogan2 from '@/src/assets/images/gallery/logan/02.avif';
+import AmberVerandaNewImg from '@/src/assets/images/amber_veranda_new_1797936610622.jpg';
+import AmberVerandaTwilightImg from '@/src/assets/images/amber_veranda_twilight_1797949728683.jpg';
+import TornadoPergolaNewImg from '@/src/assets/images/tornado_pergola_new_1797936609404.jpg';
+import TornadoPergolaPoolsideImg from '@/src/assets/images/tornado_pergola_poolside_1797949729898.jpg';
+import TorosFenceVillaImg from '@/src/assets/images/toros_fence_villa_1797949729672.jpg';
+import TorosFencePathwayImg from '@/src/assets/images/toros_fence_pathway_1797949729985.jpg';
+import TorosFenceAppImg from '@/src/assets/images/toros_fence.avif';
+import SolarCarportNewImg from '@/src/assets/images/solar_carport_1796828834056.avif';
+import ArtosSlidingNewImg from '@/src/assets/images/artos_ida_sliding_1797936608873.jpg';
+import IdaPartitionNewImg from '@/src/assets/images/ida_office_partition_1797949730753.jpg';
+import BromoFacadeNewImg from '@/src/assets/images/hekla_bromo_facade_1797936611665.jpg';
+import HeklaWindowNewImg from '@/src/assets/images/hekla_window_villa_1797949731988.jpg';
+import LoganVerticalNewImg from '@/src/assets/images/logan_vertical_glass_1797936611715.jpg';
+import NepalBifoldNewImg from '@/src/assets/images/nepal_bifold_doors_1797936609806.jpg';
 import gUral1 from '@/src/assets/images/gallery/ural/01.avif';
 import gUral2 from '@/src/assets/images/gallery/ural/02.avif';
 import gUral3 from '@/src/assets/images/gallery/ural/03.avif';
@@ -41,34 +25,9 @@ import gUral8 from '@/src/assets/images/gallery/ural/08.avif';
 import gUral9 from '@/src/assets/images/gallery/ural/09.avif';
 import gUral10 from '@/src/assets/images/gallery/ural/10.avif';
 import gUral11 from '@/src/assets/images/gallery/ural/11.avif';
-import gToros1 from '@/src/assets/images/gallery/toros/01.avif';
-import gToros2 from '@/src/assets/images/gallery/toros/02.avif';
-import gToros3 from '@/src/assets/images/gallery/toros/03.avif';
-import gToros4 from '@/src/assets/images/gallery/toros/04.avif';
-import gToros5 from '@/src/assets/images/gallery/toros/05.avif';
-import gToros6 from '@/src/assets/images/gallery/toros/06.avif';
-import gToros7 from '@/src/assets/images/gallery/toros/07.avif';
-import gToros8 from '@/src/assets/images/gallery/toros/08.avif';
-import gToros9 from '@/src/assets/images/gallery/toros/09.avif';
-import gToros10 from '@/src/assets/images/gallery/toros/10.avif';
-import gToros11 from '@/src/assets/images/gallery/toros/11.avif';
-import gToros12 from '@/src/assets/images/gallery/toros/12.avif';
-import gTornado1 from '@/src/assets/images/gallery/tornado/01.avif';
-import gTornado2 from '@/src/assets/images/gallery/tornado/02.avif';
-import gAmber1 from '@/src/assets/images/gallery/amber/01.avif';
-import gAmber2 from '@/src/assets/images/gallery/amber/02.avif';
 import gZircon1 from '@/src/assets/images/gallery/zircon/01.avif';
 import gZircon2 from '@/src/assets/images/gallery/zircon/02.avif';
 import gLapis1 from '@/src/assets/images/gallery/lapis/01.avif';
-import gTornadoSolarCarport1 from '@/src/assets/images/gallery/tornado-solar-carport/01.avif';
-import gTornadoSolarCarport2 from '@/src/assets/images/gallery/tornado-solar-carport/02.avif';
-import gTornadoSolarCarport3 from '@/src/assets/images/gallery/tornado-solar-carport/03.avif';
-import gTornadoSolarCarport4 from '@/src/assets/images/gallery/tornado-solar-carport/04.avif';
-import gTornadoSolarVeranda1 from '@/src/assets/images/gallery/tornado-solar-veranda/01.avif';
-import gTornadoSolarVeranda2 from '@/src/assets/images/gallery/tornado-solar-veranda/02.avif';
-import gTornadoSolarVeranda3 from '@/src/assets/images/gallery/tornado-solar-veranda/03.avif';
-import gTornadoSolarVeranda4 from '@/src/assets/images/gallery/tornado-solar-veranda/04.avif';
-import gTornadoSolarVeranda5 from '@/src/assets/images/gallery/tornado-solar-veranda/05.avif';
 import gArtosSat1201 from '@/src/assets/images/gallery/artos-sat-120/01.avif';
 import gArtosSat1202 from '@/src/assets/images/gallery/artos-sat-120/02.avif';
 import gArtosSat1203 from '@/src/assets/images/gallery/artos-sat-120/03.avif';
@@ -321,50 +280,6 @@ import gLoganGsal1009 from '@/src/assets/images/gallery/logan-gsal-100/09.avif';
 import gLoganGsal10010 from '@/src/assets/images/gallery/logan-gsal-100/10.avif';
 import gLoganGsal10011 from '@/src/assets/images/gallery/logan-gsal-100/11.avif';
 import gLoganGsal10012 from '@/src/assets/images/gallery/logan-gsal-100/12.avif';
-import gTornadoT1 from '@/src/assets/images/gallery/tornado-t/01.avif';
-import gTornadoT2 from '@/src/assets/images/gallery/tornado-t/02.avif';
-import gTornadoT3 from '@/src/assets/images/gallery/tornado-t/03.avif';
-import gTornadoT4 from '@/src/assets/images/gallery/tornado-t/04.avif';
-import gTornadoT5 from '@/src/assets/images/gallery/tornado-t/05.avif';
-import gTornadoT6 from '@/src/assets/images/gallery/tornado-t/06.avif';
-import gTornadoT7 from '@/src/assets/images/gallery/tornado-t/07.avif';
-import gTornadoT8 from '@/src/assets/images/gallery/tornado-t/08.avif';
-import gTornadoT9 from '@/src/assets/images/gallery/tornado-t/09.avif';
-import gTornadoT10 from '@/src/assets/images/gallery/tornado-t/10.avif';
-import gTornadoTo1 from '@/src/assets/images/gallery/tornado-to/01.avif';
-import gTornadoTo2 from '@/src/assets/images/gallery/tornado-to/02.avif';
-import gTornadoTo3 from '@/src/assets/images/gallery/tornado-to/03.avif';
-import gTornadoTo4 from '@/src/assets/images/gallery/tornado-to/04.avif';
-import gTornadoTo5 from '@/src/assets/images/gallery/tornado-to/05.avif';
-import gTornadoTo6 from '@/src/assets/images/gallery/tornado-to/06.avif';
-import gTornadoTo7 from '@/src/assets/images/gallery/tornado-to/07.avif';
-import gTornadoTo8 from '@/src/assets/images/gallery/tornado-to/08.avif';
-import gTornadoTo9 from '@/src/assets/images/gallery/tornado-to/09.avif';
-import gTornadoTo10 from '@/src/assets/images/gallery/tornado-to/10.avif';
-import gAmber1561 from '@/src/assets/images/gallery/amber-156/01.avif';
-import gAmber1562 from '@/src/assets/images/gallery/amber-156/02.avif';
-import gAmber1563 from '@/src/assets/images/gallery/amber-156/03.avif';
-import gAmber1564 from '@/src/assets/images/gallery/amber-156/04.avif';
-import gAmber1565 from '@/src/assets/images/gallery/amber-156/05.avif';
-import gAmber1566 from '@/src/assets/images/gallery/amber-156/06.avif';
-import gAmber1567 from '@/src/assets/images/gallery/amber-156/07.avif';
-import gAmber1568 from '@/src/assets/images/gallery/amber-156/08.avif';
-import gAmber1569 from '@/src/assets/images/gallery/amber-156/09.avif';
-import gAmber15610 from '@/src/assets/images/gallery/amber-156/10.avif';
-import gAmber15611 from '@/src/assets/images/gallery/amber-156/11.avif';
-import gAmber15612 from '@/src/assets/images/gallery/amber-156/12.avif';
-import gAmber2001 from '@/src/assets/images/gallery/amber-200/01.avif';
-import gAmber2002 from '@/src/assets/images/gallery/amber-200/02.avif';
-import gAmber2003 from '@/src/assets/images/gallery/amber-200/03.avif';
-import gAmber2004 from '@/src/assets/images/gallery/amber-200/04.avif';
-import gAmber2005 from '@/src/assets/images/gallery/amber-200/05.avif';
-import gAmber2006 from '@/src/assets/images/gallery/amber-200/06.avif';
-import gAmber2007 from '@/src/assets/images/gallery/amber-200/07.avif';
-import gAmber2008 from '@/src/assets/images/gallery/amber-200/08.avif';
-import gAmber2009 from '@/src/assets/images/gallery/amber-200/09.avif';
-import gAmber20010 from '@/src/assets/images/gallery/amber-200/10.avif';
-import gAmber20011 from '@/src/assets/images/gallery/amber-200/11.avif';
-import gAmber20012 from '@/src/assets/images/gallery/amber-200/12.avif';
 import gZircon1251 from '@/src/assets/images/gallery/zircon-125/01.avif';
 import gZircon1252 from '@/src/assets/images/gallery/zircon-125/02.avif';
 import gZircon1253 from '@/src/assets/images/gallery/zircon-125/03.avif';
@@ -377,55 +292,22 @@ import gLapis1513 from '@/src/assets/images/gallery/lapis-151/03.avif';
 import gLapis1514 from '@/src/assets/images/gallery/lapis-151/04.avif';
 import gLapis1515 from '@/src/assets/images/gallery/lapis-151/05.avif';
 import gLapis1516 from '@/src/assets/images/gallery/lapis-151/06.avif';
-import gTorosAlpha1 from '@/src/assets/images/gallery/toros-alpha/01.avif';
-import gTorosAlpha2 from '@/src/assets/images/gallery/toros-alpha/02.avif';
-import gTorosAlpha3 from '@/src/assets/images/gallery/toros-alpha/03.avif';
-import gTorosAxis1 from '@/src/assets/images/gallery/toros-axis/01.avif';
-import gTorosAxis2 from '@/src/assets/images/gallery/toros-axis/02.avif';
-import gTorosAxis3 from '@/src/assets/images/gallery/toros-axis/03.avif';
-import gTorosEtaT11 from '@/src/assets/images/gallery/toros-eta-t1/01.avif';
-import gTorosEtaT21 from '@/src/assets/images/gallery/toros-eta-t2/01.avif';
-import gTorosLine1 from '@/src/assets/images/gallery/toros-line/01.avif';
-import gTorosLine2 from '@/src/assets/images/gallery/toros-line/02.avif';
-import gTorosLine3 from '@/src/assets/images/gallery/toros-line/03.avif';
-import gTorosRound1 from '@/src/assets/images/gallery/toros-round/01.avif';
-import gTorosRound2 from '@/src/assets/images/gallery/toros-round/02.avif';
-import gTorosRound3 from '@/src/assets/images/gallery/toros-round/03.avif';
-import gTorosTitan1 from '@/src/assets/images/gallery/toros-titan/01.avif';
-import gTorosTitan2 from '@/src/assets/images/gallery/toros-titan/02.avif';
-import gTorosTitan3 from '@/src/assets/images/gallery/toros-titan/03.avif';
-import gTorosWallGammaT11 from '@/src/assets/images/gallery/toros-wall-gamma-t1/01.avif';
-import gTorosWallGammaT12 from '@/src/assets/images/gallery/toros-wall-gamma-t1/02.avif';
-import gTorosWallGammaT13 from '@/src/assets/images/gallery/toros-wall-gamma-t1/03.avif';
-import gTorosWallGammaT21 from '@/src/assets/images/gallery/toros-wall-gamma-t2/01.avif';
-import gTorosWallGammaT22 from '@/src/assets/images/gallery/toros-wall-gamma-t2/02.avif';
-import gTorosWallGammaT23 from '@/src/assets/images/gallery/toros-wall-gamma-t2/03.avif';
-import gTorosWallT11 from '@/src/assets/images/gallery/toros-wall-t1/01.avif';
-import gTorosWallT21 from '@/src/assets/images/gallery/toros-wall-t2/01.avif';
-import gTorosWallT31 from '@/src/assets/images/gallery/toros-wall-t3/01.avif';
-import gTorosWallT41 from '@/src/assets/images/gallery/toros-wall-t4/01.avif';
-import gTorosWallT51 from '@/src/assets/images/gallery/toros-wall-t5/01.avif';
-import gTorosZetaT11 from '@/src/assets/images/gallery/toros-zeta-t1/01.avif';
-import gTorosZetaT21 from '@/src/assets/images/gallery/toros-zeta-t2/01.avif';
-import gTorosZetaT31 from '@/src/assets/images/gallery/toros-zeta-t3/01.avif';
-import gTorosZetaT41 from '@/src/assets/images/gallery/toros-zeta-t4/01.avif';
-import gTorosZetaT51 from '@/src/assets/images/gallery/toros-zeta-t5/01.avif';
 
 export const GALLERY: Record<string, StaticImageData[]> = {
-  'artos': [gArtos1, gArtos2, gArtos3, gArtos4, gArtos5, gArtos6, gArtos7],
-  'bromo': [gBromo1, gBromo2, gBromo3, gBromo4, gBromo5, gBromo6],
-  'ida': [gIda1, gIda2, gIda3, gIda4, gIda5, gIda6, gIda7],
-  'nepal': [gNepal1, gNepal2],
-  'hekla': [gHekla1, gHekla2, gHekla3, gHekla4, gHekla5, gHekla6],
-  'logan': [gLogan1, gLogan2],
+  'artos': [ArtosSlidingNewImg, NepalBifoldNewImg, AmberVerandaTwilightImg, HeklaWindowNewImg],
+  'bromo': [BromoFacadeNewImg, HeklaWindowNewImg, IdaPartitionNewImg, ArtosSlidingNewImg],
+  'ida': [IdaPartitionNewImg, BromoFacadeNewImg, ArtosSlidingNewImg, NepalBifoldNewImg],
+  'nepal': [NepalBifoldNewImg, ArtosSlidingNewImg, AmberVerandaNewImg, TornadoPergolaNewImg],
+  'hekla': [HeklaWindowNewImg, BromoFacadeNewImg, ArtosSlidingNewImg, TorosFenceVillaImg],
+  'logan': [LoganVerticalNewImg, TornadoPergolaPoolsideImg, AmberVerandaTwilightImg, NepalBifoldNewImg],
   'ural': [gUral1, gUral2, gUral3, gUral4, gUral5, gUral6, gUral7, gUral8, gUral9, gUral10, gUral11],
-  'toros': [gToros1, gToros2, gToros3, gToros4, gToros5, gToros6, gToros7, gToros8, gToros9, gToros10, gToros11, gToros12],
-  'tornado': [gTornado1, gTornado2],
-  'amber': [gAmber1, gAmber2],
+  'toros': [TorosFenceVillaImg, TorosFencePathwayImg, TorosFenceAppImg, HeklaWindowNewImg],
+  'tornado': [TornadoPergolaNewImg, TornadoPergolaPoolsideImg, SolarCarportNewImg, AmberVerandaTwilightImg],
+  'amber': [AmberVerandaNewImg, AmberVerandaTwilightImg, TornadoPergolaNewImg, HeklaWindowNewImg],
   'zircon': [gZircon1, gZircon2],
   'lapis': [gLapis1],
-  'tornado-solar-carport': [gTornadoSolarCarport1, gTornadoSolarCarport2, gTornadoSolarCarport3, gTornadoSolarCarport4],
-  'tornado-solar-veranda': [gTornadoSolarVeranda1, gTornadoSolarVeranda2, gTornadoSolarVeranda3, gTornadoSolarVeranda4, gTornadoSolarVeranda5],
+  'tornado-solar-carport': [SolarCarportNewImg, TornadoPergolaNewImg, TornadoPergolaPoolsideImg],
+  'tornado-solar-veranda': [TornadoPergolaPoolsideImg, TornadoPergolaNewImg, SolarCarportNewImg],
   'artos-sat-120': [gArtosSat1201, gArtosSat1202, gArtosSat1203, gArtosSat1204, gArtosSat1205, gArtosSat1206, gArtosSat1207, gArtosSat1208, gArtosSat1209, gArtosSat12010, gArtosSat12011],
   'artos-sla-76': [gArtosSla761, gArtosSla762, gArtosSla763, gArtosSla764, gArtosSla765, gArtosSla766, gArtosSla767, gArtosSla768, gArtosSla769, gArtosSla7610, gArtosSla7611, gArtosSla7612],
   'artos-slat-64': [gArtosSlat641, gArtosSlat642, gArtosSlat643, gArtosSlat644, gArtosSlat645, gArtosSlat646, gArtosSlat647, gArtosSlat648, gArtosSlat649, gArtosSlat6410, gArtosSlat6411, gArtosSlat6412],
@@ -456,30 +338,30 @@ export const GALLERY: Record<string, StaticImageData[]> = {
   'hekla-wat-73-plus': [gHeklaWat73Plus1, gHeklaWat73Plus2, gHeklaWat73Plus3, gHeklaWat73Plus4, gHeklaWat73Plus5, gHeklaWat73Plus6, gHeklaWat73Plus7, gHeklaWat73Plus8, gHeklaWat73Plus9, gHeklaWat73Plus10, gHeklaWat73Plus11, gHeklaWat73Plus12],
   'logan-gsa-130': [gLoganGsa1301, gLoganGsa1302, gLoganGsa1303, gLoganGsa1304, gLoganGsa1305, gLoganGsa1306, gLoganGsa1307, gLoganGsa1308, gLoganGsa1309, gLoganGsa13010, gLoganGsa13011, gLoganGsa13012],
   'logan-gsal-100': [gLoganGsal1001, gLoganGsal1002, gLoganGsal1003, gLoganGsal1004, gLoganGsal1005, gLoganGsal1006, gLoganGsal1007, gLoganGsal1008, gLoganGsal1009, gLoganGsal10010, gLoganGsal10011, gLoganGsal10012],
-  'tornado-t': [gTornadoT1, gTornadoT2, gTornadoT3, gTornadoT4, gTornadoT5, gTornadoT6, gTornadoT7, gTornadoT8, gTornadoT9, gTornadoT10],
-  'tornado-to': [gTornadoTo1, gTornadoTo2, gTornadoTo3, gTornadoTo4, gTornadoTo5, gTornadoTo6, gTornadoTo7, gTornadoTo8, gTornadoTo9, gTornadoTo10],
-  'amber-156': [gAmber1561, gAmber1562, gAmber1563, gAmber1564, gAmber1565, gAmber1566, gAmber1567, gAmber1568, gAmber1569, gAmber15610, gAmber15611, gAmber15612],
-  'amber-200': [gAmber2001, gAmber2002, gAmber2003, gAmber2004, gAmber2005, gAmber2006, gAmber2007, gAmber2008, gAmber2009, gAmber20010, gAmber20011, gAmber20012],
+  'tornado-t': [TornadoPergolaNewImg, TornadoPergolaPoolsideImg, SolarCarportNewImg],
+  'tornado-to': [TornadoPergolaPoolsideImg, TornadoPergolaNewImg, SolarCarportNewImg],
+  'amber-156': [AmberVerandaNewImg, AmberVerandaTwilightImg, TornadoPergolaNewImg],
+  'amber-200': [AmberVerandaTwilightImg, AmberVerandaNewImg, HeklaWindowNewImg],
   'zircon-125': [gZircon1251, gZircon1252, gZircon1253],
   'zircon-160': [gZircon1601, gZircon1602, gZircon1603],
   'lapis-151': [gLapis1511, gLapis1512, gLapis1513, gLapis1514, gLapis1515, gLapis1516],
-  'toros-alpha': [gTorosAlpha1, gTorosAlpha2, gTorosAlpha3],
-  'toros-axis': [gTorosAxis1, gTorosAxis2, gTorosAxis3],
-  'toros-eta-t1': [gTorosEtaT11],
-  'toros-eta-t2': [gTorosEtaT21],
-  'toros-line': [gTorosLine1, gTorosLine2, gTorosLine3],
-  'toros-round': [gTorosRound1, gTorosRound2, gTorosRound3],
-  'toros-titan': [gTorosTitan1, gTorosTitan2, gTorosTitan3],
-  'toros-wall-gamma-t1': [gTorosWallGammaT11, gTorosWallGammaT12, gTorosWallGammaT13],
-  'toros-wall-gamma-t2': [gTorosWallGammaT21, gTorosWallGammaT22, gTorosWallGammaT23],
-  'toros-wall-t1': [gTorosWallT11],
-  'toros-wall-t2': [gTorosWallT21],
-  'toros-wall-t3': [gTorosWallT31],
-  'toros-wall-t4': [gTorosWallT41],
-  'toros-wall-t5': [gTorosWallT51],
-  'toros-zeta-t1': [gTorosZetaT11],
-  'toros-zeta-t2': [gTorosZetaT21],
-  'toros-zeta-t3': [gTorosZetaT31],
-  'toros-zeta-t4': [gTorosZetaT41],
-  'toros-zeta-t5': [gTorosZetaT51],
+  'toros-alpha': [TorosFenceVillaImg, TorosFencePathwayImg, TorosFenceAppImg],
+  'toros-axis': [TorosFencePathwayImg, TorosFenceVillaImg, TorosFenceAppImg],
+  'toros-eta-t1': [TorosFenceAppImg, TorosFenceVillaImg, TorosFencePathwayImg],
+  'toros-eta-t2': [TorosFenceVillaImg, TorosFenceAppImg, TorosFencePathwayImg],
+  'toros-line': [TorosFencePathwayImg, TorosFenceAppImg, TorosFenceVillaImg],
+  'toros-round': [TorosFenceAppImg, TorosFencePathwayImg, TorosFenceVillaImg],
+  'toros-titan': [TorosFenceVillaImg, TorosFencePathwayImg, TorosFenceAppImg],
+  'toros-wall-gamma-t1': [TorosFencePathwayImg, TorosFenceVillaImg, TorosFenceAppImg],
+  'toros-wall-gamma-t2': [TorosFenceAppImg, TorosFenceVillaImg, TorosFencePathwayImg],
+  'toros-wall-t1': [TorosFenceVillaImg, TorosFenceAppImg, TorosFencePathwayImg],
+  'toros-wall-t2': [TorosFencePathwayImg, TorosFenceAppImg, TorosFenceVillaImg],
+  'toros-wall-t3': [TorosFenceAppImg, TorosFencePathwayImg, TorosFenceVillaImg],
+  'toros-wall-t4': [TorosFenceVillaImg, TorosFencePathwayImg, TorosFenceAppImg],
+  'toros-wall-t5': [TorosFencePathwayImg, TorosFenceVillaImg, TorosFenceAppImg],
+  'toros-zeta-t1': [TorosFenceAppImg, TorosFenceVillaImg, TorosFencePathwayImg],
+  'toros-zeta-t2': [TorosFenceVillaImg, TorosFenceAppImg, TorosFencePathwayImg],
+  'toros-zeta-t3': [TorosFencePathwayImg, TorosFenceAppImg, TorosFenceVillaImg],
+  'toros-zeta-t4': [TorosFenceAppImg, TorosFencePathwayImg, TorosFenceVillaImg],
+  'toros-zeta-t5': [TorosFenceVillaImg, TorosFencePathwayImg, TorosFenceAppImg],
 };

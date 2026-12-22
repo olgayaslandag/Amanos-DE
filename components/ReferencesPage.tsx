@@ -9,7 +9,7 @@ import WhatsAppButton from './WhatsAppButton';
 import CookieConsent from './CookieConsent';
 import PageHero from './PageHero';
 import ReferencesSection from './ReferencesSection';
-import heroRefsImg from '@/src/assets/images/references/kemerburgaz-him-evleri.avif';
+import heroRefsImg from '@/src/assets/images/amber_veranda_twilight_1797949728683.jpg';
 
 export default function ReferencesPage() {
   return (

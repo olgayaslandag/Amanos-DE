@@ -30,8 +30,8 @@ export default function PageHero({ image, imageAlt, eyebrow, title, desc }: Page
         className="w-full h-full object-cover"
         fallbackLabel={title}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/50 to-light-primary/25" />
-      <div className="absolute inset-x-0 bottom-0">
+      <div className="absolute inset-0 bg-gradient-to-t from-light-primary/85 via-light-primary/40 to-light-primary/10" />
+      <div className="absolute inset-x-0 bottom-0 drop-shadow-[0_1px_3px_rgba(4,9,17,0.5)]">
         <div className="max-w-7xl mx-auto px-6 pb-12 pt-28">
           <span className="inline-flex items-center gap-2.5 font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-inverse-on-surface">
             <span className="block w-6 h-0.5 bg-light-secondary" aria-hidden="true" />

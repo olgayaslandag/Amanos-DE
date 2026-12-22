@@ -1,12 +1,19 @@
 import type { StaticImageData } from 'next/image';
 import type { Dict } from './locales/de';
-import AmberVeranda1796828832517Img from '@/src/assets/images/amber_veranda_1796828832517.avif';
-import ArtosSliding1796828832949Img from '@/src/assets/images/artos_sliding_1796828832949.avif';
-import LoganNepalGlass1796828834125Img from '@/src/assets/images/logan_nepal_glass_1796828834125.avif';
-import TornadoTImg from '@/src/assets/images/products/tornado-t.avif';
-import TornadoToImg from '@/src/assets/images/products/tornado-to.avif';
-import Amber156Img from '@/src/assets/images/products/amber-156.avif';
-import Amber200Img from '@/src/assets/images/products/amber-200.avif';
+import AmberVerandaNewImg from '@/src/assets/images/amber_veranda_new_1797936610622.jpg';
+import AmberVerandaTwilightImg from '@/src/assets/images/amber_veranda_twilight_1797949728683.jpg';
+import TornadoPergolaNewImg from '@/src/assets/images/tornado_pergola_new_1797936609404.jpg';
+import TornadoPergolaPoolsideImg from '@/src/assets/images/tornado_pergola_poolside_1797949729898.jpg';
+import TorosFenceVillaImg from '@/src/assets/images/toros_fence_villa_1797949729672.jpg';
+import TorosFencePathwayImg from '@/src/assets/images/toros_fence_pathway_1797949729985.jpg';
+import TorosFenceAppImg from '@/src/assets/images/toros_fence.avif';
+import SolarCarportNewImg from '@/src/assets/images/solar_carport_1796828834056.avif';
+import ArtosSlidingNewImg from '@/src/assets/images/artos_ida_sliding_1797936608873.jpg';
+import IdaPartitionNewImg from '@/src/assets/images/ida_office_partition_1797949730753.jpg';
+import BromoFacadeNewImg from '@/src/assets/images/hekla_bromo_facade_1797936611665.jpg';
+import HeklaWindowNewImg from '@/src/assets/images/hekla_window_villa_1797949731988.jpg';
+import LoganVerticalNewImg from '@/src/assets/images/logan_vertical_glass_1797936611715.jpg';
+import NepalBifoldNewImg from '@/src/assets/images/nepal_bifold_doors_1797936609806.jpg';
 import Zircon125Img from '@/src/assets/images/products/zircon-125.avif';
 import Zircon160Img from '@/src/assets/images/products/zircon-160.avif';
 import Lapis150ProductImg from '@/src/assets/images/products/lapis-150.avif';
@@ -40,57 +47,21 @@ import Wat55Img from '@/src/assets/images/products/wat-55.avif';
 import Wat63Img from '@/src/assets/images/products/wat-63.avif';
 import Wat73PlusImg from '@/src/assets/images/products/wat-73-plus.avif';
 import Wat73Img from '@/src/assets/images/products/wat-73.avif';
-import ArtosImg from '@/src/assets/images/series/artos.avif';
-import BromoImg from '@/src/assets/images/series/bromo.avif';
-import HeklaImg from '@/src/assets/images/series/hekla.avif';
-import IdaImg from '@/src/assets/images/series/ida.avif';
-import LoganImg from '@/src/assets/images/series/logan.avif';
-import NepalImg from '@/src/assets/images/series/nepal.avif';
-import TorosImg from '@/src/assets/images/series/toros.avif';
 import UralImg from '@/src/assets/images/series/ural.avif';
-import AmberVerandaImg from '@/src/assets/images/systems/amber-veranda.avif';
 import Lapis150Img from '@/src/assets/images/systems/lapis-150.avif';
-import TornadoBioklimatikImg from '@/src/assets/images/systems/tornado-bioklimatik.avif';
-import SolarCarportImg from '@/src/assets/images/systems/solar-veranda.avif';
 import ZirconKupImg from '@/src/assets/images/systems/zircon-kup.avif';
-import TorosAlphaImg from '@/src/assets/images/toros/toros-alpha.avif';
-import TorosAxisImg from '@/src/assets/images/toros/toros-axis.avif';
-import TorosEtaT1Img from '@/src/assets/images/toros/toros-eta-t1.avif';
-import TorosEtaT2Img from '@/src/assets/images/toros/toros-eta-t2.avif';
-import TorosLineImg from '@/src/assets/images/toros/toros-line.avif';
-import TorosRoundImg from '@/src/assets/images/toros/toros-round.avif';
-import TorosTitanImg from '@/src/assets/images/toros/toros-titan.avif';
-import TorosWallGammaT1Img from '@/src/assets/images/toros/toros-wall-gamma-t1.avif';
-import TorosWallGammaT2Img from '@/src/assets/images/toros/toros-wall-gamma-t2.avif';
-import TorosWallT1Img from '@/src/assets/images/toros/toros-wall-t1.avif';
-import TorosWallT2Img from '@/src/assets/images/toros/toros-wall-t2.avif';
-import TorosWallT3Img from '@/src/assets/images/toros/toros-wall-t3.avif';
-import TorosWallT4Img from '@/src/assets/images/toros/toros-wall-t4.avif';
-import TorosWallT5Img from '@/src/assets/images/toros/toros-wall-t5.avif';
-import TorosZetaT1Img from '@/src/assets/images/toros/toros-zeta-t1.avif';
-import TorosZetaT2Img from '@/src/assets/images/toros/toros-zeta-t2.avif';
-import TorosZetaT3Img from '@/src/assets/images/toros/toros-zeta-t3.avif';
-import TorosZetaT4Img from '@/src/assets/images/toros/toros-zeta-t4.avif';
-import TorosZetaT5Img from '@/src/assets/images/toros/toros-zeta-t5.avif';
 import ZirconCube1796828833323Img from '@/src/assets/images/zircon_cube_1796828833323.avif';
-import refBatumImg from '@/src/assets/images/references/batum-shareton.avif';
 import refGebzeImg from '@/src/assets/images/references/gebze-buz-pateni.avif';
-import refKemerburgazImg from '@/src/assets/images/references/kemerburgaz-him-evleri.avif';
 import refKocImg from '@/src/assets/images/references/koc-universitesi-hastanesi.avif';
 import refBakuVillaImg from '@/src/assets/images/references/baku-villa-projesi.avif';
 import refUrumiyeImg from '@/src/assets/images/references/urumiye-villa-projesi.avif';
 import refKakhImg from '@/src/assets/images/references/kakh-lidoma.avif';
-import arch01Img from '@/src/assets/images/references/arch-01.avif';
 import arch02Img from '@/src/assets/images/references/arch-02.avif';
 import arch03Img from '@/src/assets/images/references/arch-03.avif';
 import arch04Img from '@/src/assets/images/references/arch-04.avif';
 import arch06Img from '@/src/assets/images/references/arch-06.avif';
-import arch08Img from '@/src/assets/images/references/arch-08.avif';
-import arch09Img from '@/src/assets/images/references/arch-09.avif';
 import arch16Img from '@/src/assets/images/references/arch-16.avif';
 import arch17Img from '@/src/assets/images/references/arch-17.avif';
-import arch18Img from '@/src/assets/images/references/arch-18.avif';
-import arch19Img from '@/src/assets/images/references/arch-19.avif';
 import arch20Img from '@/src/assets/images/references/arch-20.avif';
 import arch21Img from '@/src/assets/images/references/arch-21.avif';
 
@@ -134,10 +105,10 @@ export interface ProductSystem {
 }
 
 export const HERO_SLIDES: HeroSlide[] = [
-  { id: 'amber', eyebrow: '', title: '', desc: '', image: AmberVeranda1796828832517Img, alt: '', targetSection: '#outdoor', systemId: 'amber' },
+  { id: 'amber', eyebrow: '', title: '', desc: '', image: AmberVerandaTwilightImg, alt: '', targetSection: '#outdoor', systemId: 'amber' },
   { id: 'zircon', eyebrow: '', title: '', desc: '', image: ZirconCube1796828833323Img, alt: '', targetSection: '#outdoor', systemId: 'zircon' },
-  { id: 'artos', eyebrow: '', title: '', desc: '', image: ArtosSliding1796828832949Img, alt: '', targetSection: '#mimari', systemId: 'artos' },
-  { id: 'logan', eyebrow: '', title: '', desc: '', image: LoganNepalGlass1796828834125Img, alt: '', targetSection: '#mimari', systemId: 'logan' },
+  { id: 'artos', eyebrow: '', title: '', desc: '', image: ArtosSlidingNewImg, alt: '', targetSection: '#mimari', systemId: 'artos' },
+  { id: 'logan', eyebrow: '', title: '', desc: '', image: LoganVerticalNewImg, alt: '', targetSection: '#mimari', systemId: 'logan' },
 ];
 
 interface RawSystem { id: string; category: 'outdoor' | 'architectural'; specs: SystemSpec[]; highlights: string[]; image: StaticImageData; subModels?: SubModelRef[]; parentId?: string; }
@@ -159,7 +130,7 @@ const RAW_OUTDOOR: RawSystem[] = [
         'Kombinierbar mit Logan Vertikalverglasung & Zip-Screens',
         'Wunschfarbe in allen RAL-Feinstruktönen (Pulverbeschichtet)',
       ],
-    image: TornadoBioklimatikImg,
+    image: TornadoPergolaNewImg,
     subModels: [
       { id: 'tornado-solar-veranda', title: 'SOLAR VERANDA', tag: 'Glas-Solar-Dach · Stromerzeugung' },
       { id: 'tornado-solar-carport', title: 'SOLAR CARPORT', tag: 'Stromerzeugung & Fahrzeugschutz' },
@@ -183,7 +154,7 @@ const RAW_OUTDOOR: RawSystem[] = [
         'Große Stützenabstände für freien Gartenblick ohne störende Pfosten',
         'Modular erweiterbar mit Glasschiebewänden und Unterdachmarkisen',
       ],
-    image: AmberVerandaImg,
+    image: AmberVerandaNewImg,
     subModels: [
       { id: 'amber-156', title: 'AMBER 156', tag: '60 × 96 mm' },
       { id: 'amber-200', title: 'AMBER 200', tag: '60 × 125 mm' },
@@ -248,7 +219,7 @@ const RAW_OUTDOOR: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosImg,
+    image: TorosFenceVillaImg,
     subModels: [
       { id: 'toros-alpha', title: 'ALPHA', tag: '1200 mm · 1800 mm' },
       { id: 'toros-axis', title: 'AXIS', tag: '1200 mm · 1800 mm' },
@@ -290,7 +261,7 @@ const RAW_ARCH: RawSystem[] = [
         'Optional motorisierter Antrieb mit Smart-Home-Anbindung',
         'Hervorragende Schlagregendichtheit Klasse 9A nach EN 12208',
       ],
-    image: ArtosImg,
+    image: ArtosSlidingNewImg,
     subModels: [
       { id: 'artos-ssa-110', title: 'SSA 110', tag: 'SSA' },
       { id: 'artos-ssa-152', title: 'SSA 152', tag: 'SSA' },
@@ -315,7 +286,7 @@ const RAW_ARCH: RawSystem[] = [
         'Thermisch getrennte Pfosten-Riegel-Konstruktion',
         'Für Büro- und Gewerbebauten mit großen Glasflächen',
       ],
-    image: BromoImg,
+    image: BromoFacadeNewImg,
     subModels: [
       { id: 'bromo-cwa-50', title: 'CWA 50', tag: 'CWA 50' },
       { id: 'bromo-cwa-50-ep', title: 'CWA 50 EP', tag: 'CWA 50 EP' },
@@ -340,7 +311,7 @@ const RAW_ARCH: RawSystem[] = [
         'Kombinierbar mit Glas- und Holztüren',
         'Elegante, schlichte Profile für moderne Büros',
       ],
-    image: IdaImg,
+    image: IdaPartitionNewImg,
     subModels: [
       { id: 'ida-ipa-30', title: 'IPA 30', tag: '6–12 mm' },
       { id: 'ida-ipa-30m', title: 'IPA 30M', tag: '6–12 mm' },
@@ -367,7 +338,7 @@ const RAW_ARCH: RawSystem[] = [
         'Flache Laufbodenschiene für barrierefreien Zugang',
         'Wartungsarme, verdeckt liegende Edelstahlscharniere',
       ],
-    image: NepalImg,
+    image: NepalBifoldNewImg,
     subModels: [
       { id: 'nepal-fa-55', title: 'FA 55', tag: '55' },
       { id: 'nepal-fat-70', title: 'FAT 70', tag: '70' },
@@ -389,7 +360,7 @@ const RAW_ARCH: RawSystem[] = [
         'Schmale Flügelansichten für maximalen Tageslichteinfall',
         'Nahtlos kombinierbar mit allen Amanos Veranda- und Wintergartensystemen',
       ],
-    image: HeklaImg,
+    image: HeklaWindowNewImg,
     subModels: [
       { id: 'hekla-wa-45', title: 'WA 45', tag: '45 mm' },
       { id: 'hekla-wa-55', title: 'WA 55', tag: '55 mm' },
@@ -416,7 +387,7 @@ const RAW_ARCH: RawSystem[] = [
         'Wetterfester Wind- und Regenschutz in unter 20 Sekunden geschlossen',
         'Kein Platzverlust durch nach innen oder außen schwenkende Flügel',
       ],
-    image: LoganImg,
+    image: LoganVerticalNewImg,
     subModels: [
       { id: 'logan-gsal-100', title: 'GSAL 100', tag: '100' },
       { id: 'logan-gsa-130', title: 'GSA 130', tag: '130' },
@@ -456,7 +427,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'Verborgene Verkabelung für ein ruhiges Fassadenbild',
         'Mit Lamellen-, Glas- und Polycarbonat-Optionen kombinierbar',
       ],
-    image: TornadoBioklimatikImg,
+    image: TornadoPergolaPoolsideImg,
     parentId: 'tornado',
   },
   {
@@ -473,7 +444,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'Ganzjähriger Witterungsschutz für Ihr Fahrzeug',
         'Optional mit Wallbox-Integration',
       ],
-    image: SolarCarportImg,
+    image: SolarCarportNewImg,
     parentId: 'tornado',
   },
   {
@@ -490,7 +461,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'Bis 6,5 m × 4,5 m lichte Weite',
         'Eloxal- und RAL-Pulverbeschichtung',
       ],
-    image: TornadoTImg,
+    image: TornadoPergolaNewImg,
     parentId: 'tornado',
   },
   {
@@ -507,7 +478,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'Vollständig offener Himmel',
         'Regensensor und Fernbedienung',
       ],
-    image: TornadoToImg,
+    image: TornadoPergolaPoolsideImg,
     parentId: 'tornado',
   },
   {
@@ -531,7 +502,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'Große Stützenabstände für freien Gartenblick ohne störende Pfosten',
         'Modular erweiterbar mit Glasschiebewänden und Unterdachmarkisen',
       ],
-    image: Amber156Img,
+    image: AmberVerandaNewImg,
     parentId: 'amber',
   },
   {
@@ -555,7 +526,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'Große Stützenabstände für freien Gartenblick ohne störende Pfosten',
         'Modular erweiterbar mit Glasschiebewänden und Unterdachmarkisen',
       ],
-    image: Amber200Img,
+    image: AmberVerandaTwilightImg,
     parentId: 'amber',
   },
   {
@@ -652,7 +623,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosAlphaImg,
+    image: TorosFenceVillaImg,
     parentId: 'toros',
   },
   {
@@ -671,7 +642,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosAxisImg,
+    image: TorosFencePathwayImg,
     parentId: 'toros',
   },
   {
@@ -690,7 +661,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosEtaT1Img,
+    image: TorosFenceAppImg,
     parentId: 'toros',
   },
   {
@@ -709,7 +680,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosEtaT2Img,
+    image: TorosFenceVillaImg,
     parentId: 'toros',
   },
   {
@@ -728,7 +699,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosLineImg,
+    image: TorosFencePathwayImg,
     parentId: 'toros',
   },
   {
@@ -747,7 +718,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosRoundImg,
+    image: TorosFenceAppImg,
     parentId: 'toros',
   },
   {
@@ -766,7 +737,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosTitanImg,
+    image: TorosFenceVillaImg,
     parentId: 'toros',
   },
   {
@@ -785,7 +756,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosWallGammaT1Img,
+    image: TorosFencePathwayImg,
     parentId: 'toros',
   },
   {
@@ -804,7 +775,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosWallGammaT2Img,
+    image: TorosFenceAppImg,
     parentId: 'toros',
   },
   {
@@ -823,7 +794,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosWallT1Img,
+    image: TorosFenceVillaImg,
     parentId: 'toros',
   },
   {
@@ -842,7 +813,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosWallT2Img,
+    image: TorosFencePathwayImg,
     parentId: 'toros',
   },
   {
@@ -861,7 +832,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosWallT3Img,
+    image: TorosFenceAppImg,
     parentId: 'toros',
   },
   {
@@ -880,7 +851,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosWallT4Img,
+    image: TorosFenceVillaImg,
     parentId: 'toros',
   },
   {
@@ -899,7 +870,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosWallT5Img,
+    image: TorosFencePathwayImg,
     parentId: 'toros',
   },
   {
@@ -918,7 +889,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosZetaT1Img,
+    image: TorosFenceAppImg,
     parentId: 'toros',
   },
   {
@@ -937,7 +908,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosZetaT2Img,
+    image: TorosFenceVillaImg,
     parentId: 'toros',
   },
   {
@@ -956,7 +927,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosZetaT3Img,
+    image: TorosFencePathwayImg,
     parentId: 'toros',
   },
   {
@@ -975,7 +946,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosZetaT4Img,
+    image: TorosFenceAppImg,
     parentId: 'toros',
   },
   {
@@ -994,7 +965,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'LED-Option für nächtliche Garten- und Wegebeleuchtung',
         'Korrosionsbeständig, wartungsarm und wetterfest',
       ],
-    image: TorosZetaT5Img,
+    image: TorosFenceVillaImg,
     parentId: 'toros',
   },
   {
@@ -1089,7 +1060,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'Optional motorisierter Antrieb mit Smart-Home-Anbindung',
         'Hervorragende Schlagregendichtheit Klasse 9A nach EN 12208',
       ],
-    image: ArtosImg,
+    image: ArtosSlidingNewImg,
     parentId: 'artos',
   },
   {
@@ -1460,7 +1431,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'Schmale Flügelansichten für maximalen Tageslichteinfall',
         'Nahtlos kombinierbar mit allen Amanos Veranda- und Wintergartensystemen',
       ],
-    image: HeklaImg,
+    image: HeklaWindowNewImg,
     parentId: 'hekla',
   },
   {
@@ -1643,14 +1614,14 @@ const RAW_REFERENCES: {
   image: StaticImageData;
   galleryImages: StaticImageData[];
 }[] = [
-  { id: 'baku-devlet-salonu', sectorFilter: 'gewerbe', image: refKocImg, galleryImages: [refKocImg, arch16Img, arch17Img, arch18Img] },
-  { id: 'batum-shareton', sectorFilter: 'gastronomie', image: refBatumImg, galleryImages: [refBatumImg, arch01Img, arch02Img, arch03Img] },
-  { id: 'gebze-buz-pateni', sectorFilter: 'gewerbe', image: refGebzeImg, galleryImages: [refGebzeImg, arch04Img, arch06Img, arch08Img] },
-  { id: 'kemerburgaz-him-evleri', sectorFilter: 'privat', image: refKemerburgazImg, galleryImages: [refKemerburgazImg, arch09Img, arch17Img, arch19Img] },
-  { id: 'koc-universitesi-hastanesi', sectorFilter: 'gewerbe', image: refKocImg, galleryImages: [refKocImg, arch20Img, arch21Img, arch16Img] },
-  { id: 'baku-villa-projesi', sectorFilter: 'privat', image: refBakuVillaImg, galleryImages: [refBakuVillaImg, arch01Img, arch18Img, arch19Img] },
-  { id: 'urumiye-villa-projesi', sectorFilter: 'privat', image: refUrumiyeImg, galleryImages: [refUrumiyeImg, arch02Img, arch20Img, arch21Img] },
-  { id: 'kakh-lidoma', sectorFilter: 'gastronomie', image: refKakhImg, galleryImages: [refKakhImg, arch03Img, arch08Img, arch09Img] },
+  { id: 'baku-devlet-salonu', sectorFilter: 'gewerbe', image: BromoFacadeNewImg, galleryImages: [BromoFacadeNewImg, IdaPartitionNewImg, arch16Img, arch17Img] },
+  { id: 'batum-shareton', sectorFilter: 'gastronomie', image: TornadoPergolaPoolsideImg, galleryImages: [TornadoPergolaPoolsideImg, LoganVerticalNewImg, arch02Img, arch03Img] },
+  { id: 'gebze-buz-pateni', sectorFilter: 'gewerbe', image: refGebzeImg, galleryImages: [refGebzeImg, BromoFacadeNewImg, arch04Img, arch06Img] },
+  { id: 'kemerburgaz-him-evleri', sectorFilter: 'privat', image: AmberVerandaNewImg, galleryImages: [AmberVerandaNewImg, AmberVerandaTwilightImg, TorosFenceVillaImg, HeklaWindowNewImg] },
+  { id: 'koc-universitesi-hastanesi', sectorFilter: 'gewerbe', image: refKocImg, galleryImages: [refKocImg, IdaPartitionNewImg, arch20Img, arch21Img] },
+  { id: 'baku-villa-projesi', sectorFilter: 'privat', image: ArtosSlidingNewImg, galleryImages: [ArtosSlidingNewImg, NepalBifoldNewImg, TorosFencePathwayImg, refBakuVillaImg] },
+  { id: 'urumiye-villa-projesi', sectorFilter: 'privat', image: TornadoPergolaNewImg, galleryImages: [TornadoPergolaNewImg, AmberVerandaTwilightImg, HeklaWindowNewImg, refUrumiyeImg] },
+  { id: 'kakh-lidoma', sectorFilter: 'gastronomie', image: LoganVerticalNewImg, galleryImages: [LoganVerticalNewImg, TornadoPergolaPoolsideImg, NepalBifoldNewImg, refKakhImg] },
 ];
 
 export const REFERENCE_IDS = RAW_REFERENCES.map((r) => r.id) as unknown as readonly string[];
