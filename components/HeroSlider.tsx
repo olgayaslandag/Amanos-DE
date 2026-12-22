@@ -66,7 +66,7 @@ export default function HeroSlider({ onSelectSystem }: HeroSliderProps) {
                 className="w-full h-full object-cover"
                 fallbackLabel={slide.eyebrow}
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-light-primary/70 via-light-primary/40 to-light-primary/95" />
+              <div className="absolute inset-0 bg-gradient-to-b from-light-primary/55 via-light-primary/20 to-light-primary/80" />
             </motion.div>
           );
         })}

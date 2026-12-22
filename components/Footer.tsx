@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { ArrowRight, X } from 'lucide-react';
 
 interface FooterProps {
@@ -14,15 +15,22 @@ export default function Footer({ onSelectSystem, onOpenComplementary }: FooterPr
   const [legalModal, setLegalModal] = useState<LegalModalType>(null);
 
   return (
-    <footer className="bg-light-primary text-white">
+    <footer id="kontakt" className="bg-light-primary text-white">
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-light-on-primary-container/20">
           <div className="flex flex-col gap-3">
             <a
               href="#top"
-              className="font-display text-xl font-bold tracking-tight text-white self-start whitespace-nowrap"
+              aria-label="Amanos System Startseite"
+              className="inline-flex items-center self-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              AMANOS SYSTEM GmbH
+              <Image
+                src="/assets/aistudio/amanos-logo-white_77755241.png"
+                alt="Amanos Aluminium Systems"
+                width={625}
+                height={185}
+                className="h-12 w-auto object-contain block"
+              />
             </a>
             <p className="font-body text-[13px] leading-[18px] text-light-on-primary-container">
               Ihr autorisierter Fachpartner in Deutschland für Beratung, Aufmaß und Montage von

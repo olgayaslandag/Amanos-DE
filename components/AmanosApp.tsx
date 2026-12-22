@@ -9,14 +9,12 @@ import OutdoorSection from './OutdoorSection';
 import ArchitecturalSection from './ArchitecturalSection';
 import QualitySection from './QualitySection';
 import ReferencesSection from './ReferencesSection';
-import ConsultationSection from './ConsultationSection';
 import Footer from './Footer';
 import SystemDetailModal from './SystemDetailModal';
 
 export default function AmanosApp() {
   const [selectedSystem, setSelectedSystem] = useState<ProductSystem | null>(null);
-  const [preselectedQuoteSystem, setPreselectedQuoteSystem] = useState<string>('TORNADO SERIE');
-  const [showComplementary, setShowComplementary] = useState(false);
+  const [showComplementary, setShowComplementary] = useState(true);
 
   const allSystems = useMemo(
     () => [...OUTDOOR_SYSTEMS, ...ARCHITECTURAL_SYSTEMS],
@@ -30,9 +28,8 @@ export default function AmanosApp() {
     }
   };
 
-  const handleRequestQuote = (systemOrCategory: string) => {
-    setPreselectedQuoteSystem(systemOrCategory);
-    const el = document.querySelector('#iletisim');
+  const handleRequestQuote = () => {
+    const el = document.querySelector('#kontakt');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -65,11 +62,6 @@ export default function AmanosApp() {
         <QualitySection />
 
         <ReferencesSection onRequestQuote={handleRequestQuote} />
-
-        <ConsultationSection
-          selectedSystem={preselectedQuoteSystem}
-          onSystemChange={setPreselectedQuoteSystem}
-        />
       </main>
 
       <Footer

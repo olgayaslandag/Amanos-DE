@@ -82,38 +82,68 @@ export default function ReferencesSection({ onRequestQuote }: ReferencesSectionP
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-          {visibleProjects.map((project) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          {visibleProjects.map((project, idx) => {
             const isExpanded = selectedRef?.id === project.id;
+            const isFeatured = filter === 'alle' && idx === 0;
             return (
               <article
                 key={project.id}
-                className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col"
+                className={`bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex group ${
+                  isFeatured
+                    ? 'md:col-span-2 lg:col-span-3 flex-col lg:flex-row'
+                    : 'flex-col'
+                }`}
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-light-primary-container">
+                <div
+                  className={`relative overflow-hidden bg-light-primary-container ${
+                    isFeatured
+                      ? 'aspect-[16/9] lg:aspect-auto lg:w-[58%] lg:min-h-[340px]'
+                      : 'aspect-[4/3] w-full'
+                  }`}
+                >
                   <SafeImage
                     src={project.image}
                     alt={project.alt}
                     fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="w-full h-full object-cover"
+                    sizes={
+                      isFeatured
+                        ? '(max-width: 1024px) 100vw, 58vw'
+                        : '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'
+                    }
+                    className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${
+                      project.imageClass || 'object-center'
+                    }`}
                     fallbackLabel={project.title}
                   />
                 </div>
-                <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div
+                  className={`p-6 flex-1 flex flex-col justify-between gap-4 ${
+                    isFeatured ? 'lg:p-8' : ''
+                  }`}
+                >
                   <div className="flex flex-col gap-1.5">
-                    <span className="font-mono text-[12px] font-medium text-light-secondary">
-                      {project.meta}
-                    </span>
-                    <h3 className="font-headline text-[16px] leading-[24px] font-bold text-light-on-surface">
+                    <h3
+                      className={`font-headline font-bold text-light-on-surface ${
+                        isFeatured
+                          ? 'text-[22px] leading-[28px] lg:text-[26px] lg:leading-[32px]'
+                          : 'text-[16px] leading-[24px]'
+                      }`}
+                    >
                       {project.title}
                     </h3>
-                    <p className="font-body text-[13px] leading-[18px] text-light-on-surface-variant">
+                    <p
+                      className={`font-body text-light-on-surface-variant ${
+                        isFeatured
+                          ? 'text-[15px] leading-[22px]'
+                          : 'text-[13px] leading-[18px]'
+                      }`}
+                    >
                       {project.desc}
                     </p>
                   </div>
 
-                  {isExpanded && (
+                  {(isExpanded || isFeatured) && (
                     <div className="pt-3 border-t border-light-outline-variant/60 flex flex-col gap-1.5 text-[12px] font-mono text-light-on-surface-variant tabular-nums">
                       <div className="flex justify-between gap-2">
                         <span>Fläche:</span>
@@ -138,15 +168,25 @@ export default function ReferencesSection({ onRequestQuote }: ReferencesSectionP
                     <span className="font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-on-surface-variant">
                       {project.systemsTag}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setSelectedRef(isExpanded ? null : project)
-                      }
-                      className="font-label text-[12px] font-bold text-light-secondary hover:underline whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      {isExpanded ? 'Weniger' : 'Projektdaten'}
-                    </button>
+                    {isFeatured ? (
+                      <button
+                        type="button"
+                        onClick={() => onRequestQuote(`${project.title} (${project.systemsTag})`)}
+                        className="font-label text-[12px] font-bold text-light-secondary hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        Ähnliches Projekt anfragen
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelectedRef(isExpanded ? null : project)
+                        }
+                        className="font-label text-[12px] font-bold text-light-secondary hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        {isExpanded ? 'Weniger' : 'Projektdaten'}
+                      </button>
+                    )}
                   </div>
                 </div>
               </article>

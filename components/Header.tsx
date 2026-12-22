@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { ChevronDown, Menu, X } from 'lucide-react';
 
 interface HeaderProps {
@@ -58,15 +59,23 @@ export default function Header({ onSelectSystem, onOpenComplementary }: HeaderPr
   return (
     <header
       ref={headerRef}
-      className="absolute top-0 left-0 right-0 z-40 border-b border-white/15 bg-gradient-to-b from-light-primary/70 to-light-primary/15 backdrop-blur-[2px]"
+      className="absolute top-0 left-0 right-0 z-40 border-b border-white/15 bg-gradient-to-b from-light-primary/85 via-light-primary/55 to-light-primary/15 backdrop-blur-[2px]"
     >
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-element Brand Wordmark */}
+        {/* Zone 1: Brand Logo */}
         <a
           href="#top"
-          className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          aria-label="Amanos System Startseite"
+          className="inline-flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
-          AMANOS SYSTEM
+          <Image
+            src="/assets/aistudio/amanos-logo-white_77755241.png"
+            alt="Amanos Aluminium Systems"
+            width={625}
+            height={185}
+            priority
+            className="h-10 sm:h-11 w-auto object-contain block"
+          />
         </a>
 
         {/* Zone 2: Concise single-line navigation links */}
@@ -336,10 +345,10 @@ export default function Header({ onSelectSystem, onOpenComplementary }: HeaderPr
                   </span>
                 </a>
                 <a
-                  href="#iletisim"
+                  href="#kontakt"
                   onClick={(e) => {
                     e.preventDefault();
-                    handleAnchorClick('#iletisim');
+                    handleAnchorClick('#kontakt');
                   }}
                   className="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
                 >
@@ -358,10 +367,10 @@ export default function Header({ onSelectSystem, onOpenComplementary }: HeaderPr
         {/* Zone 3: Single Primary Action + Mobile Menu Trigger */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="#iletisim"
+            href="#kontakt"
             onClick={(e) => {
               e.preventDefault();
-              handleAnchorClick('#iletisim');
+              handleAnchorClick('#kontakt');
             }}
             className="inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-light-secondary text-light-on-secondary font-label text-[14px] font-bold transition-colors duration-150 hover:bg-light-secondary-container whitespace-nowrap shrink-0"
           >
@@ -425,10 +434,10 @@ export default function Header({ onSelectSystem, onOpenComplementary }: HeaderPr
               Unternehmen &amp; Qualität
             </a>
             <a
-              href="#iletisim"
+              href="#kontakt"
               onClick={(e) => {
                 e.preventDefault();
-                handleAnchorClick('#iletisim');
+                handleAnchorClick('#kontakt');
               }}
               className="font-label text-[14px] font-bold uppercase tracking-wider text-light-secondary py-2"
             >

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { X, Check, ArrowRight } from 'lucide-react';
 import { ProductSystem } from '@/lib/amanos-data';
@@ -18,6 +18,13 @@ export default function SystemDetailModal({
   onRequestQuote,
 }: SystemDetailModalProps) {
   const prefersReducedMotion = useReducedMotion();
+  const [gallerySelection, setGallerySelection] = useState<{
+    systemId: string;
+    idx: number;
+  }>({ systemId: '', idx: 0 });
+
+  const activeGalleryIdx =
+    system && gallerySelection.systemId === system.id ? gallerySelection.idx : 0;
 
   useEffect(() => {
     if (!system) return;
@@ -27,6 +34,22 @@ export default function SystemDetailModal({
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [system, onClose]);
+
+  const gallery =
+    system?.gallery && system.gallery.length > 0
+      ? system.gallery
+      : system
+      ? [
+          {
+            image: system.image,
+            alt: system.alt,
+            label: 'Systemansicht',
+            imageClass: system.imageClass,
+          },
+        ]
+      : [];
+
+  const activeItem = gallery[activeGalleryIdx] || gallery[0];
 
   return (
     <AnimatePresence>
@@ -53,24 +76,71 @@ export default function SystemDetailModal({
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-2xl grid grid-cols-1 lg:grid-cols-12"
           >
-            {/* Left Image Column */}
-            <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-full bg-light-primary-container">
-              <SafeImage
-                src={system.image}
-                alt={system.alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="w-full h-full object-cover"
-                fallbackLabel={system.title}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-light-primary/85 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 z-10">
-                <span className="inline-block px-2.5 py-1 rounded-sm bg-light-secondary text-white font-label text-[11px] font-bold uppercase tracking-wider mb-1.5">
-                  {system.kicker}
-                </span>
-                <p className="font-headline text-[22px] font-bold text-white">
-                  {system.title}
-                </p>
+            {/* Left Image Column with Diversified Gallery Switcher */}
+            <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-full bg-light-primary-container overflow-hidden flex flex-col justify-end">
+              {activeItem && (
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={`${system.id}-${activeGalleryIdx}`}
+                    initial={prefersReducedMotion ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                    transition={{ duration: 0.22 }}
+                    className="absolute inset-0"
+                  >
+                    <SafeImage
+                      src={activeItem.image}
+                      alt={activeItem.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className={`w-full h-full object-cover ${
+                        activeItem.imageClass || 'object-center'
+                      }`}
+                      fallbackLabel={system.title}
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-light-primary/70 via-light-primary/10 to-transparent pointer-events-none" />
+              <div className="relative z-10 p-5 flex flex-col gap-3">
+                <div>
+                  <span className="inline-block px-2.5 py-1 rounded-sm bg-light-secondary text-white font-label text-[11px] font-bold uppercase tracking-wider mb-1.5">
+                    {system.kicker}
+                  </span>
+                  <p className="font-headline text-[22px] font-bold text-white">
+                    {system.title}
+                  </p>
+                </div>
+
+                {gallery.length > 1 && (
+                  <div
+                    role="tablist"
+                    aria-label="Anwendungsansichten"
+                    className="flex flex-wrap gap-1.5"
+                  >
+                    {gallery.map((g, idx) => {
+                      const isActive = idx === activeGalleryIdx;
+                      return (
+                        <button
+                          key={g.label}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          onClick={() =>
+                            setGallerySelection({ systemId: system.id, idx })
+                          }
+                          className={`px-2.5 py-1 rounded-sm font-label text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                            isActive
+                              ? 'bg-white text-light-primary'
+                              : 'bg-light-primary/65 text-white/90 border border-white/20 hover:bg-light-primary/90'
+                          }`}
+                        >
+                          {g.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
 
