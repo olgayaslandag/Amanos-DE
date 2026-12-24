@@ -2094,6 +2094,25 @@ export const de = {
         'Kontakt Datenschutz: Bei Fragen zur Verarbeitung Ihrer Daten wenden Sie sich an die oben genannte Adresse bzw. E-Mail.',
     },
   },
+  dealers: {
+    eyebrow: 'STANDORTE & PARTNER',
+    title: 'Unsere Partner & Showroom',
+    desc: 'Besuchen Sie unsere autorisierten Fachpartner in Deutschland und den Niederlanden oder erleben Sie unsere Systeme direkt im Amanos System Showroom.',
+    countries: {
+      de: 'Deutschland',
+      nl: 'Niederlande',
+    },
+    kinds: {
+      dealer: 'Fachpartner',
+      showroom: 'Showroom',
+    },
+    addressLabels: {
+      address: 'Adresse',
+      address1: 'Adresse 1',
+      address2: 'Adresse 2',
+    },
+    mapsCta: 'In Google Maps öffnen',
+  },
 };
 
 type Widen<T> = T extends (...args: never[]) => unknown

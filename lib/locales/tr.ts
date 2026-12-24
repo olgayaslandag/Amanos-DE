@@ -2095,4 +2095,23 @@ export const tr: Dict = {
         'Veri koruma iletişimi: Verilerinizin işlenmesine ilişkin sorularınız için yukarıdaki adres veya e-postaya başvurun.',
     },
   },
+  dealers: {
+    eyebrow: 'BAYİLER & SHOWROOM',
+    title: 'Bayilerimiz ve Showroom',
+    desc: 'Almanya ve Hollanda’daki yetkili bayilerimizi ziyaret edebilir veya sistemlerimizi doğrudan Amanos System Showroom’da inceleyebilirsiniz.',
+    countries: {
+      de: 'Almanya',
+      nl: 'Hollanda',
+    },
+    kinds: {
+      dealer: 'Yetkili Bayi',
+      showroom: 'Showroom',
+    },
+    addressLabels: {
+      address: 'Adres',
+      address1: 'Adres 1',
+      address2: 'Adres 2',
+    },
+    mapsCta: 'Google Haritalar’da aç',
+  },
 };

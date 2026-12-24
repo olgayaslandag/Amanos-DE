@@ -8,6 +8,7 @@ import OutdoorSection from './OutdoorSection';
 import ArchitecturalSection from './ArchitecturalSection';
 import AboutSection from './AboutSection';
 import ReferencesSection from './ReferencesSection';
+import DealersSection from './DealersSection';
 import Footer from './Footer';
 import CookieConsent from './CookieConsent';
 import WhatsAppButton from './WhatsAppButton';
@@ -39,6 +40,8 @@ function AmanosAppInner() {
         <AboutSection onRequestQuote={handleRequestQuote} />
 
         <ReferencesSection onRequestQuote={handleRequestQuote} />
+
+        <DealersSection />
       </main>
 
       <Footer />

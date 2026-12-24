@@ -2095,4 +2095,23 @@ export const en: Dict = {
         'Data protection contact: For questions about the processing of your data, please use the address or email above.',
     },
   },
+  dealers: {
+    eyebrow: 'LOCATIONS & PARTNERS',
+    title: 'Our Partners & Showroom',
+    desc: 'Visit our authorised partners in Germany and the Netherlands or experience our systems directly at the Amanos System Showroom.',
+    countries: {
+      de: 'Germany',
+      nl: 'Netherlands',
+    },
+    kinds: {
+      dealer: 'Authorised Dealer',
+      showroom: 'Showroom',
+    },
+    addressLabels: {
+      address: 'Address',
+      address1: 'Address 1',
+      address2: 'Address 2',
+    },
+    mapsCta: 'Open in Google Maps',
+  },
 };

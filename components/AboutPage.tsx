@@ -98,7 +98,7 @@ function AboutCarousel() {
                 className="w-full h-full object-cover"
                 fallbackLabel={slide.item.eyebrow}
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-light-primary/70 via-light-primary/40 to-light-primary/95" />
+              <div className="absolute inset-0 bg-gradient-to-b from-light-primary/65 via-light-primary/35 to-light-primary/85" />
             </motion.div>
           );
         })}

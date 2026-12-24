@@ -81,7 +81,15 @@ export default function Footer() {
             </h4>
             <p className="font-body text-[13px] text-light-on-primary-container">
               {t.footer.showroomLine}
+              <br />
+              Porschestraße 1, 38465 Brome
             </p>
+            <Link
+              href={`${r.contact}#bayiler`}
+              className="font-body text-[13px] text-light-on-primary-container hover:text-white transition-colors"
+            >
+              {t.dealers.title}
+            </Link>
             <a
               href={`mailto:${COMPANY.email}`}
               className="font-body text-[13px] text-light-on-primary-container hover:text-white transition-colors"

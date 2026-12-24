@@ -7,6 +7,7 @@ import Footer from './Footer';
 import WhatsAppButton from './WhatsAppButton';
 import CookieConsent from './CookieConsent';
 import ConsultationSection from './ConsultationSection';
+import DealersSection from './DealersSection';
 import PageHero from './PageHero';
 import { useI18n } from '@/lib/i18n';
 import heroContactImg from '@/src/assets/images/tornado_pergola_poolside_1797949729898.jpg';
@@ -58,6 +59,7 @@ function ContactPageContent() {
           selectedModel={selectedModel}
           onModelChange={setSelectedModel}
         />
+        <DealersSection />
       </main>
       <Footer />
       <WhatsAppButton />
