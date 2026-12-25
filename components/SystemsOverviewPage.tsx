@@ -16,6 +16,8 @@ import WhatsAppButton from './WhatsAppButton';
 import CookieConsent from './CookieConsent';
 import PageHero from './PageHero';
 import SafeImage from './SafeImage';
+import ReferencePhotoGrid from './ReferencePhotoGrid';
+import { REFERENCE_PHOTOS, referenceGridItems, type ReferencePhoto } from '@/lib/reference-photos';
 import { openQuoteModal } from './QuoteModal';
 import heroOutdoorImg from '@/src/assets/images/tornado_solar_veranda_1798187998583.jpg';
 import heroArchImg from '@/src/assets/images/artos_ida_sliding_1797936608873.jpg';
@@ -42,6 +44,12 @@ function SystemsOverviewContent({ category }: { category: 'outdoor' | 'architect
   const isOutdoor = category === 'outdoor';
   const systems = localizeSystems(isOutdoor ? OUTDOOR_SYSTEMS : ARCHITECTURAL_SYSTEMS, t);
   const section = isOutdoor ? t.outdoorSection : t.archSection;
+  const categoryIds = new Set<string>(systems.map((s) => s.id));
+  // One lead photo per reference project that features a system of this category.
+  const referencePhotos = REFERENCE_PHOTOS.filter(
+    (p, i, all) =>
+      p.systems.some((id) => categoryIds.has(id)) && all.findIndex((q) => q.project === p.project) === i
+  ) satisfies ReferencePhoto[];
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
@@ -78,6 +86,31 @@ function SystemsOverviewContent({ category }: { category: 'outdoor' | 'architect
             ))}
           </div>
         </section>
+
+        {referencePhotos.length > 0 && (
+          <section className="bg-light-surface-container-low border-t border-light-outline-variant">
+            <div className="max-w-7xl mx-auto px-6 py-16">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                <div className="flex flex-col gap-1.5 max-w-2xl">
+                  <span className="font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-secondary">
+                    {t.referencesSection.eyebrow}
+                  </span>
+                  <h2 className="font-headline text-[24px] leading-[30px] lg:text-[32px] lg:leading-[38px] font-bold tracking-[-0.5px] text-light-on-surface text-balance">
+                    {t.systemPage.references}
+                  </h2>
+                </div>
+                <Link
+                  href={r.references}
+                  className="inline-flex items-center gap-1.5 font-label text-[14px] font-bold text-light-secondary hover:underline shrink-0 whitespace-nowrap"
+                >
+                  <span>{t.referencesSection.title}</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </div>
+              <ReferencePhotoGrid items={referenceGridItems(referencePhotos, t)} filterable />
+            </div>
+          </section>
+        )}
       </main>
 
       <Footer />

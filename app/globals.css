@@ -47,6 +47,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Fixed header is h-20 (5rem): keep anchor targets clear of it. */
+  scroll-padding-top: 5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

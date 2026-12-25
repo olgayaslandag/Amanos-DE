@@ -12,6 +12,8 @@ import { I18nProvider, useI18n } from '@/lib/i18n';
 import SafeImage from './SafeImage';
 import ProductGallery from './ProductGallery';
 import { GALLERY } from '@/lib/gallery';
+import { referenceGridItems, referencePhotosFor } from '@/lib/reference-photos';
+import ReferencePhotoGrid from './ReferencePhotoGrid';
 import { routesFor } from '@/lib/urls';
 import Header from './Header';
 import Footer from './Footer';
@@ -25,6 +27,16 @@ interface SeriesCatalogue {
   pages: number;
   size: string;
 }
+
+/**
+ * Models whose card image is a scene or photo rather than a product render on
+ * white: shown edge-to-edge (cover) instead of contained. Every other model
+ * card shows its manufacturer render on white.
+ */
+const COVER_IMAGE_MODELS = new Set<string>([
+  'tornado-solar-veranda',
+  'tornado-solar-carport',
+]);
 
 const SYSTEM_CATALOGUES: Partial<Record<string, SeriesCatalogue>> = {
   artos: {
@@ -91,6 +103,7 @@ function SystemPageContent({ systemId }: { systemId: SystemId }) {
     ? localizeSystems(ALL_SYSTEMS.filter((s) => s.id === system.parentId), t)[0]
     : undefined;
   const catalogue = system ? SYSTEM_CATALOGUES[system.parentId ?? system.id] : undefined;
+  const referencePhotos = system ? referencePhotosFor(system.parentId ?? system.id) : [];
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
@@ -107,16 +120,12 @@ function SystemPageContent({ systemId }: { systemId: SystemId }) {
         <main className="flex-1">
           {(() => {
             const isToros = system.id === 'toros' || system.parentId === 'toros';
-            const useCoverGallery =
-              !system.parentId ||
-              isToros ||
-              system.parentId === 'amber' ||
-              system.parentId === 'tornado';
-            const showProductImage = Boolean(system.parentId) && !isToros;
-            const showFullBleedProductImage =
-              system.parentId === 'amber' ||
-              system.parentId === 'tornado' ||
-              system.parentId === 'ural';
+            // Product galleries belong to model pages only; series pages show the
+            // model catalogue and real reference photos instead.
+            const showGallery = Boolean(system.parentId) && (GALLERY[system.id]?.length ?? 0) > 0;
+            const useCoverGallery = system.parentId === 'tornado';
+            const showProductImage = Boolean(system.parentId);
+            const showFullBleedProductImage = COVER_IMAGE_MODELS.has(system.id);
 
             return (
               <>
@@ -276,41 +285,48 @@ function SystemPageContent({ systemId }: { systemId: SystemId }) {
                   {t.systemPage.models}
                 </h2>
                 <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {system.subModels.map((model) => (
-                    <Link
-                      key={model.id}
-                      href={r.system(model.id)}
-                      className="group relative overflow-hidden rounded-md border border-light-outline-variant bg-light-primary-container aspect-[4/3] flex flex-col justify-end p-5 transition-transform duration-200 ease-out hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary"
-                    >
-                      <SafeImage
-                        src={ALL_SYSTEMS.find((s) => s.id === model.id)?.image ?? system.image}
-                        alt={model.title}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-105${
-                          isToros ? ' brightness-[1.03] contrast-[1.06] saturate-[1.12]' : ''
-                        }`}
-                        fallbackLabel={model.title}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-light-primary/80 via-light-primary/45 to-transparent" aria-hidden="true" />
-                      <div className="relative z-10 flex flex-col gap-1 drop-shadow-[0_1px_2px_rgba(4,9,17,0.55)]">
-                        <span className="font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-inverse-on-surface">
-                          {model.tag}
-                        </span>
-                        <h3 className="font-headline text-[20px] leading-[26px] font-bold text-white">{model.title}</h3>
-                        <span className="mt-1 inline-flex items-center gap-1.5 font-label text-[12px] font-bold text-white/80 group-hover:text-white">
-                          {t.hero.details}
-                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                        </span>
-                      </div>
-                    </Link>
-                  ))}
+                  {system.subModels.map((model) => {
+                    const modelImage = ALL_SYSTEMS.find((s) => s.id === model.id)?.image ?? system.image;
+                    const isRender = !COVER_IMAGE_MODELS.has(model.id);
+                    return (
+                      <Link
+                        key={model.id}
+                        href={r.system(model.id)}
+                        className="group flex flex-col overflow-hidden rounded-md border border-light-outline-variant bg-white transition-[transform,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-light-secondary cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary"
+                      >
+                        <div className="relative aspect-[4/3] bg-white">
+                          <SafeImage
+                            src={modelImage}
+                            alt={model.title}
+                            fill
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            className={`w-full h-full transition-transform duration-300 group-hover:scale-105 ${
+                              isRender ? 'object-contain' : 'object-cover'
+                            }`}
+                            fallbackLabel={model.title}
+                          />
+                        </div>
+                        <div className="flex items-end justify-between gap-4 border-t border-light-outline-variant bg-light-surface px-5 py-4">
+                          <div className="flex flex-col gap-0.5">
+                            <span className="font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-secondary">
+                              {model.tag}
+                            </span>
+                            <h3 className="font-headline text-[20px] leading-[26px] font-bold text-light-on-surface">{model.title}</h3>
+                          </div>
+                          <span className="inline-flex flex-none items-center gap-1.5 font-label text-[12px] font-bold text-light-on-surface-variant group-hover:text-light-secondary">
+                            {t.hero.details}
+                            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                          </span>
+                        </div>
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
             </section>
           )}
 
-          {(GALLERY[system.id]?.length ?? 0) > 0 && (
+          {showGallery && (
             <ProductGallery
               images={GALLERY[system.id]}
               title={system.title}
@@ -322,6 +338,23 @@ function SystemPageContent({ systemId }: { systemId: SystemId }) {
               </>
             );
           })()}
+
+          {referencePhotos.length > 0 && (
+            <section
+              id="referenzprojekte"
+              className="bg-light-surface-container-low border-y border-light-outline-variant scroll-mt-24"
+            >
+              <div className="max-w-7xl mx-auto px-6 py-14">
+                <h2 className="font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-secondary">
+                  {t.systemPage.references}
+                </h2>
+                <p className="mt-2 mb-6 max-w-2xl font-body text-[15px] leading-[23px] text-light-on-surface-variant">
+                  {t.systemPage.referencesDesc}
+                </p>
+                <ReferencePhotoGrid items={referenceGridItems(referencePhotos, t)} />
+              </div>
+            </section>
+          )}
 
           {related.length > 0 && (
             <section className="max-w-7xl mx-auto px-6 py-14">

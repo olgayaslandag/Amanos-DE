@@ -87,6 +87,7 @@ export default function Header({
   const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const [scrolled, setScrolled] = useState(false);
 
   const navOutdoor = localizeSystems(OUTDOOR_SYSTEMS, t);
   const navArch = localizeSystems(ARCHITECTURAL_SYSTEMS, t);
@@ -112,6 +113,15 @@ export default function Header({
     };
   }, []);
 
+  // The header is fixed: once the page scrolls under it, swap the see-through
+  // hero treatment for a solid bar so the white nav stays legible.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const toggleDropdown = (key: Exclude<DropdownKey, null>) => {
     setOpenDropdown((prev) => (prev === key ? null : key));
   };
@@ -125,15 +135,23 @@ export default function Header({
     }`;
 
   return (
-    <header
-      ref={headerRef}
-      className={
-        variant === 'transparent'
-          ? 'absolute top-0 left-0 right-0 z-40 border-b border-white/15 bg-transparent'
-          : 'absolute top-0 left-0 right-0 z-40 border-b border-white/15 bg-gradient-to-b from-light-primary/70 to-light-primary/15 backdrop-blur-[2px]'
-      }
-    >
-      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-8">
+    <header ref={headerRef} className="fixed top-0 left-0 right-0 z-40">
+      {/*
+        Background lives on its own layer: a backdrop-filter on <header> itself
+        would become the containing block for the fixed mobile-menu overlay
+        rendered inside it and clip that overlay to the header bar.
+      */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
+          scrolled
+            ? 'bg-light-primary/95 backdrop-blur-md border-white/10 shadow-[0_4px_20px_rgba(4,9,17,0.28)]'
+            : variant === 'transparent'
+              ? 'bg-transparent border-white/15'
+              : 'bg-gradient-to-b from-light-primary/70 to-light-primary/15 backdrop-blur-[2px] border-white/15'
+        }`}
+      />
+      <div className="relative max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-8">
         {/* Zone 1: Brand */}
         <a
           href={r.home}

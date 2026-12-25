@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Factory, Network, PlayCircle } from 'lucide-react';
+import { ArrowRight, Network, PlayCircle } from 'lucide-react';
 import { I18nProvider, useI18n } from '@/lib/i18n';
 import { routesFor } from '@/lib/urls';
 import Header from './Header';
@@ -11,7 +11,6 @@ import CookieConsent from './CookieConsent';
 import SafeImage from './SafeImage';
 import { openQuoteModal } from './QuoteModal';
 
-import facilityPlantImg from '@/src/assets/images/about_extrusion_facility_1798191632281.jpg';
 import artosCardImg from '@/src/assets/images/artos_ida_sliding_1797936608873.jpg';
 import bromoCardImg from '@/src/assets/images/hekla_bromo_facade_1797936611665.jpg';
 
@@ -88,7 +87,7 @@ function AboutContent() {
         </div>
       </section>
 
-      {/* 2. System House Vision & Integrated Facilities Mosaic */}
+      {/* 2. Dealer / project partner + system cards */}
       <section id="sistem-evi" className="w-full py-16 lg:py-24 bg-light-surface">
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-between gap-8">
@@ -137,37 +136,11 @@ function AboutContent() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 flex flex-col gap-4">
-            <div className="relative rounded-md overflow-hidden group h-[320px] sm:h-[360px] bg-light-primary-container">
-              <SafeImage
-                src={facilityPlantImg}
-                alt={p.plantTitle}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                fallbackLabel={p.plantTitle}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#121416]/90 via-[#121416]/35 to-transparent flex flex-col justify-end p-6 text-white">
-                <div className="flex items-center gap-2 mb-1">
-                  <Factory className="w-4 h-4 text-light-inverse-on-surface" aria-hidden="true" />
-                  <span className="font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-inverse-on-surface">
-                    {p.plantKicker}
-                  </span>
-                </div>
-                <h3 className="font-headline text-[22px] leading-[28px] font-bold text-white">
-                  {p.plantTitle}
-                </h3>
-                <p className="font-body text-[13px] leading-[19px] text-white/80 mt-1 tabular-nums">
-                  {p.plantDesc}
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+          <div className="lg:col-span-6 flex flex-col">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1 min-h-[320px] lg:min-h-[480px]">
               <Link
                 href={r.system('artos')}
-                className="relative rounded-md overflow-hidden group h-[210px] sm:h-[220px] bg-light-primary-container"
+                className="relative rounded-md overflow-hidden group min-h-[280px] bg-light-primary-container"
               >
                 <SafeImage
                   src={artosCardImg}
@@ -189,7 +162,7 @@ function AboutContent() {
 
               <Link
                 href={r.system('bromo')}
-                className="relative rounded-md overflow-hidden group h-[210px] sm:h-[220px] bg-light-primary-container"
+                className="relative rounded-md overflow-hidden group min-h-[280px] bg-light-primary-container"
               >
                 <SafeImage
                   src={bromoCardImg}
@@ -248,7 +221,7 @@ function AboutContent() {
         </div>
       </section>
 
-      {/* 4. Production Power & 5-Step Methodology */}
+      {/* 4. Project process with the dealer (5 steps) */}
       <section id="uretim" className="w-full py-16 lg:py-24 bg-light-surface">
         <div className="max-w-7xl mx-auto px-6 flex flex-col gap-12">
           <div className="max-w-2xl flex flex-col gap-3">
@@ -289,7 +262,7 @@ function AboutContent() {
         </div>
       </section>
 
-      {/* 5. Digital Factory Tour & Projects Banner */}
+      {/* 5. Manufacturer channel & projects banner */}
       <section className="w-full pb-16 lg:pb-20 bg-light-surface">
         <div className="max-w-7xl mx-auto px-6">
           <div className="rounded-md bg-[#121416] text-white px-8 py-12 lg:px-12 lg:py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">

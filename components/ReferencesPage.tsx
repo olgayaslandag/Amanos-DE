@@ -7,7 +7,7 @@ import WhatsAppButton from './WhatsAppButton';
 import CookieConsent from './CookieConsent';
 import PageHero from './PageHero';
 import ReferencesSection from './ReferencesSection';
-import heroRefsImg from '@/src/assets/images/amber_veranda_twilight_1797949728683.jpg';
+import heroRefsImg from '@/src/assets/images/references/real/zircon-kubus-01.webp';
 
 export default function ReferencesPage() {
   return (
