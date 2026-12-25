@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 @theme {
+  /* Site container (`max-w-7xl`, used by every section). */
+  --container-7xl: 1440px;
+
   --color-accent: #B51A22;
   --color-light-primary: #040911;
   --color-light-on-primary: #FFFFFF;
@@ -55,4 +58,64 @@ html {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* ── Preloader: first load (components/Preloader.tsx) + route changes (RouteTransitionLoader.tsx) ─────────────────────── */
+.amanos-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-light-primary);
+  /* Showing again on a route change: fade in quickly, visible immediately. */
+  transition: opacity 0.2s ease, visibility 0s linear 0s;
+}
+html[data-loaded] .amanos-preloader {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+html[data-loaded] .amanos-preloader__emblem {
+  animation-play-state: paused;
+}
+.amanos-preloader__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.amanos-preloader__emblem {
+  width: 72px;
+  height: 72px;
+  animation: amanos-emblem-spin 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite,
+    amanos-emblem-pulse 1.6s ease-in-out infinite;
+  will-change: transform;
+}
+.amanos-preloader__wordmark {
+  height: 72px;
+  width: auto;
+  opacity: 0;
+  animation: amanos-wordmark-in 0.6s ease-out 0.15s forwards;
+}
+@keyframes amanos-emblem-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes amanos-emblem-pulse {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(181, 26, 34, 0)); }
+  50% { filter: drop-shadow(0 0 14px rgba(229, 32, 42, 0.55)); }
+}
+@keyframes amanos-wordmark-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 480px) {
+  .amanos-preloader__emblem { width: 56px; height: 56px; }
+  .amanos-preloader__wordmark { height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amanos-preloader__emblem { animation: amanos-emblem-pulse 2s ease-in-out infinite; }
+  .amanos-preloader__wordmark { animation: none; opacity: 1; }
 }
