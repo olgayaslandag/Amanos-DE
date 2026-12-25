@@ -130,11 +130,11 @@ export const en: Dict = {
       heroKicker: 'SINCE 2012 · SYSTEM HOUSE VISION',
       heroTitle: 'Aluminium Systems & Engineering Power Shaping Modern Architecture',
       heroDesc:
-        'With integrated extrusion facilities and high-precision automation, Amanos System manufactures architectural aluminium and innovative outdoor solutions to international quality standards.',
+        'With modern manufacturing facilities and high-precision automation, Amanos System produces architectural aluminium and innovative outdoor solutions to international quality standards.',
       stats: [
-        { value: '100%', unit: '', label: 'In-House Design & Production', desc: 'Integrated plants with proprietary tooling technology and full quality control' },
+        { value: '100%', unit: '', label: 'In-House Design & Production', desc: 'Modern plants with proprietary system engineering and full quality control' },
         { value: '68', unit: '', label: 'Export Countries Worldwide', desc: '8,950 customers across 5 continents and 23,000+ tonnes of aluminium systems delivered' },
-        { value: '35,000', unit: 'm²', label: 'Covered Production Area', desc: 'Automated extrusion and electrostatic powder-coating lines' },
+        { value: '35,000', unit: 'm²', label: 'Covered Production Area', desc: 'Automated profile processing and electrostatic powder-coating lines' },
         { value: 'ISO / CE', unit: '', label: 'Qualicoat & ift Rosenheim', desc: 'International sealing, structural and coating certifications' },
       ],
       visionKicker: 'ARCHITECTURAL ENGINEERING & VISION',
@@ -145,14 +145,14 @@ export const en: Dict = {
         'For every project, we work alongside architects, facade engineers and contractors to deliver optimised structural strength, thermal insulation and profile geometry backed by over a quarter century of metallurgy experience.',
       integrationTitle: 'End-to-End Integration',
       integrationDesc:
-        'Design, R&D, extrusion, surface finishing (anodising & powder coating) and precision CNC machining are all completed under one roof.',
+        'Design, R&D, surface finishing (anodising & powder coating) and precision CNC machining are all completed under one roof.',
       quickSeries: [
         { id: 'artos', category: 'Sliding', label: 'ARTOS Series' },
         { id: 'bromo', category: 'Facade', label: 'BROMO Series' },
         { id: 'hekla', category: 'Door & Window', label: 'HEKLA Series' },
         { id: 'nepal', category: 'Folding', label: 'NEPAL Series' },
       ],
-      plantKicker: 'Integrated Extrusion Campus',
+      plantKicker: 'Integrated Production Campus',
       plantTitle: 'Integrated Production Facilities',
       plantDesc: 'Annual capacity of 25,000 tonnes of aluminium profiles with micron-level robotic tolerances.',
       cardArtosTag: 'Villas & Residences',
@@ -206,21 +206,21 @@ export const en: Dict = {
         },
       ],
       processKicker: 'PRODUCTION POWER & METHODOLOGY',
-      processTitle: 'Integrated Flow from Raw Extrusion to Site Installation',
+      processTitle: 'Integrated Flow from Profile Design to Site Installation',
       processDesc:
-        'At Amanos facilities, every profile passes strict quality checks from billet casting through final dispatch.',
+        'At Amanos facilities, every system component passes strict quality checks from raw material inspection through final dispatch.',
       steps: [
         {
           num: '01',
-          tag: 'Billet & Alloy',
+          tag: 'Alloy & Quality',
           title: 'Raw Material Control',
-          desc: 'Spectrometric laboratory analysis of primary EN AW-6063 and EN AW-6060 aluminium billets.',
+          desc: 'Laboratory and dimensional inspection of primary EN AW-6063 and EN AW-6060 aluminium profiles.',
         },
         {
           num: '02',
-          tag: 'Precision Extrusion',
-          title: 'Robotic Press Lines',
-          desc: 'High-precision die extrusion on integrated press lines followed by controlled thermal ageing.',
+          tag: 'System Engineering',
+          title: 'Precision Preparation',
+          desc: 'High-precision profile cutting, tolerance verification and assembly preparation on modern production lines.',
         },
         {
           num: '03',
@@ -244,7 +244,7 @@ export const en: Dict = {
       tourKicker: 'DIGITAL FACTORY TOUR & PROJECTS',
       tourTitle: 'Explore Our Production Lines & Robotic Processes',
       tourDesc:
-        'Discover our extrusion presses, electrostatic coating lines and completed international reference projects on our official YouTube channel.',
+        'Discover our modern profile processing lines, electrostatic coating lines and completed international reference projects on our official YouTube channel.',
       tourYoutubeCta: 'Watch YouTube Channel',
       tourRefsCta: 'Project References',
       ctaKicker: 'ARCHITECTURAL CONSULTATION & SPECS',
@@ -427,7 +427,7 @@ export const en: Dict = {
     gallery: 'Product images',
     catalogue: 'Go to product catalogue',
     downloadCatalogue: 'Catalogue (PDF)',
-    cataloguePdfLabel: 'Technical Catalogue (PDF)',
+    cataloguePdfLabel: 'Product Catalogue (PDF)',
     cataloguePdfOpen: 'Open PDF',
     cataloguePages: 'pages',
     quoteModel: 'Request a quote for this model',

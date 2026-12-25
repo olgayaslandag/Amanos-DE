@@ -11,7 +11,7 @@ import CookieConsent from './CookieConsent';
 import SafeImage from './SafeImage';
 import { openQuoteModal } from './QuoteModal';
 
-import extrusionPlantImg from '@/src/assets/images/about_extrusion_facility_1798191632281.jpg';
+import facilityPlantImg from '@/src/assets/images/about_extrusion_facility_1798191632281.jpg';
 import artosCardImg from '@/src/assets/images/artos_ida_sliding_1797936608873.jpg';
 import bromoCardImg from '@/src/assets/images/hekla_bromo_facade_1797936611665.jpg';
 
@@ -140,7 +140,7 @@ function AboutContent() {
           <div className="lg:col-span-6 flex flex-col gap-4">
             <div className="relative rounded-md overflow-hidden group h-[320px] sm:h-[360px] bg-light-primary-container">
               <SafeImage
-                src={extrusionPlantImg}
+                src={facilityPlantImg}
                 alt={p.plantTitle}
                 fill
                 priority

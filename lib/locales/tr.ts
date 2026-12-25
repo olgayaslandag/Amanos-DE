@@ -130,11 +130,11 @@ export const tr: Dict = {
       heroKicker: "2012'DEN GÜNÜMÜZE · SİSTEM EVİ VİZYONU",
       heroTitle: 'Modern Mimariyi Şekillendiren Alüminyum Sistemleri & Mühendislik Gücü',
       heroDesc:
-        'Amanos Sistem, entegre ekstrüzyon tesisleri ve yüksek teknolojili altyapısıyla mimari alüminyum ve inovatif outdoor çözümlerinde dünya standartlarında üretim yapmaktadır.',
+        'Amanos Sistem, modern üretim tesisleri ve yüksek teknolojili altyapısıyla mimari alüminyum ve inovatif outdoor çözümlerinde dünya standartlarında üretim yapmaktadır.',
       stats: [
-        { value: '100%', unit: '', label: 'Yerli Üretim & Tasarım', desc: 'Entegre tesislerde yerli sermaye gücü ve bağımsız kalıp teknolojisi' },
+        { value: '100%', unit: '', label: 'Yerli Üretim & Tasarım', desc: 'Modern tesislerde yerli sermaye gücü ve özgün sistem mühendisliği' },
         { value: '68', unit: '', label: 'Ülkeye Küresel İhracat', desc: '5 kıtada 8.950 müşteri ve 23.000+ ton alüminyum sistem sevkiyatı' },
-        { value: '35.000', unit: 'm²', label: 'Kapalı Üretim Alanı', desc: 'Robotik otomasyonlu ekstrüzyon ve elektrostatik toz boya hatları' },
+        { value: '35.000', unit: 'm²', label: 'Kapalı Üretim Alanı', desc: 'Robotik otomasyonlu profil işleme ve elektrostatik toz boya hatları' },
         { value: 'ISO / CE', unit: '', label: 'Qualicoat & ift Rosenheim', desc: 'Uluslararası sızdırmazlık, statik ve kaplama sertifikasyonları' },
       ],
       visionKicker: 'MİMARİ MÜHENDİSLİK & VİZYON',
@@ -145,14 +145,14 @@ export const tr: Dict = {
         'Her projede mimarların, cephe mühendislerinin ve taahhüt gruplarının ihtiyaçlarını derinlemesine anlayarak onlara özel statik mukavemet, ısıl yalıtım ve kesit optimizasyonu üretiyoruz. Çeyrek asrı aşan metalurji deneyimimizle şekillenen altyapımız, tasarım aşamasından sahadaki uygulamaya dek kesintisiz mühendislik güvencesi sağlar.',
       integrationTitle: 'Uçtan Uca Entegrasyon',
       integrationDesc:
-        'Tasarım, Ar-Ge, Ekstrüzyon, Yüzey İşlem (Eloksal & Elektrostatik Toz Boya) ve Hassas Mekanik İşleme süreçlerinin tamamı tek çatı altında gerçekleştirilir.',
+        'Tasarım, Ar-Ge, Yüzey İşlem (Eloksal & Elektrostatik Toz Boya) ve Hassas Mekanik İşleme süreçlerinin tamamı tek çatı altında gerçekleştirilir.',
       quickSeries: [
         { id: 'artos', category: 'Sürme', label: 'ARTOS Serisi' },
         { id: 'bromo', category: 'Cephe', label: 'BROMO Serisi' },
         { id: 'hekla', category: 'Kapı & Pencere', label: 'HEKLA Serisi' },
         { id: 'nepal', category: 'Katlanır', label: 'NEPAL Serisi' },
       ],
-      plantKicker: 'Entegre Ekstrüzyon Kampüsü',
+      plantKicker: 'Entegre Üretim Kampüsü',
       plantTitle: 'Entegre Üretim Tesisleri',
       plantDesc: 'Yıllık 25.000 ton alüminyum profil işleme kapasitesi ve mikron düzeyinde robotik tolerans.',
       cardArtosTag: 'Villa & Rezidans',
@@ -206,21 +206,21 @@ export const tr: Dict = {
         },
       ],
       processKicker: 'ÜRETİM GÜCÜ & METODOLOJİ',
-      processTitle: 'Hammadde Ekstrüzyonundan Şantiye Montajına Entegre Akış',
+      processTitle: 'Profil Tasarımından Şantiye Montajına Entegre Akış',
       processDesc:
-        'Amanos tesislerinde her profil parçası, billet dökümünden nihai teslimat aşamasına kadar sıkı kalite kontrol çemberinden geçer.',
+        'Amanos tesislerinde her alüminyum sistem parçası, ham madde kontrolünden nihai teslimat aşamasına kadar sıkı kalite kontrol çemberinden geçer.',
       steps: [
         {
           num: '01',
-          tag: 'Billet & Alaşım',
+          tag: 'Alaşım & Kalite',
           title: 'Ham Madde Kontrolü',
-          desc: 'Birincil kalite EN AW-6063 ve EN AW-6060 alaşımlı alüminyum billetlerin spektrometrik laboratuvar analizleri.',
+          desc: 'Birincil kalite EN AW-6063 ve EN AW-6060 alaşımlı alüminyum profillerin laboratuvar ve boyutsal kontrolleri.',
         },
         {
           num: '02',
-          tag: 'Hassas Ekstrüzyon',
-          title: 'Robotik Pres',
-          desc: 'Entegre ekstrüzyon pres hatlarında yüksek kalıp hassasiyetiyle profil çekimi ve termik yaşlandırma.',
+          tag: 'Sistem Mühendisliği',
+          title: 'Hassas Profil Hazırlığı',
+          desc: 'Modern üretim hatlarında yüksek hassasiyetle profil kesimi, tolerans kontrolü ve montaj hazırlığı.',
         },
         {
           num: '03',
@@ -244,7 +244,7 @@ export const tr: Dict = {
       tourKicker: 'DİJİTAL FABRİKA TURU & PROJELER',
       tourTitle: 'Üretim Hattımızı ve Robotik Süreçlerimizi Yakından İnceleyin',
       tourDesc:
-        'Kırklareli Lüleburgaz kampüsümüzdeki son teknoloji ekstrüzyon presleri, elektrostatik boyama tesisleri ve tamamlanan uluslararası referans projelerimizin videolarını resmi kanalımızda keşfedin.',
+        'Kırklareli Lüleburgaz kampüsümüzdeki modern profil işleme hatları, elektrostatik boyama tesisleri ve tamamlanan uluslararası referans projelerimizin videolarını resmi kanalımızda keşfedin.',
       tourYoutubeCta: 'YouTube Kanalını İzle',
       tourRefsCta: 'Proje Referansları',
       ctaKicker: 'MİMARİ DANIŞMANLIK & TEKNİK ŞARTNAME',
@@ -427,7 +427,7 @@ export const tr: Dict = {
     gallery: 'Ürün görselleri',
     catalogue: 'Ürün kataloğuna git',
     downloadCatalogue: 'Katalog (PDF)',
-    cataloguePdfLabel: 'Teknik Katalog (PDF)',
+    cataloguePdfLabel: 'Ürün Kataloğu (PDF)',
     cataloguePdfOpen: 'PDF aç',
     cataloguePages: 'sayfa',
     quoteModel: 'Bu model için teklif al',

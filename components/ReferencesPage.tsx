@@ -7,7 +7,6 @@ import WhatsAppButton from './WhatsAppButton';
 import CookieConsent from './CookieConsent';
 import PageHero from './PageHero';
 import ReferencesSection from './ReferencesSection';
-import { openQuoteModal } from './QuoteModal';
 import heroRefsImg from '@/src/assets/images/amber_veranda_twilight_1797949728683.jpg';
 
 export default function ReferencesPage() {
@@ -32,21 +31,7 @@ function ReferencesPageContent() {
           title={t.referencesSection.title}
           desc={t.referencesSection.desc}
         />
-        <ReferencesSection
-          onRequestQuote={(ctx) => {
-            openQuoteModal({ system: ctx });
-          }}
-        />
-        <div className="max-w-7xl mx-auto px-6 pb-16 -mt-4">
-          <button
-            type="button"
-            onClick={() => openQuoteModal({ system: t.referencesSection.requestCta })}
-            className="inline-flex items-center gap-1.5 font-label text-[14px] font-bold text-light-secondary hover:underline cursor-pointer"
-          >
-            {t.referencesSection.requestCta}
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
+        <ReferencesSection showAll />
       </main>
       <Footer />
       <WhatsAppButton />

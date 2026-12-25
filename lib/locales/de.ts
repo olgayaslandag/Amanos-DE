@@ -128,11 +128,11 @@ export const de = {
       heroKicker: 'SEIT 2012 · SYSTEMHAUS-VISION',
       heroTitle: 'Aluminiumsysteme & Ingenieurkraft für moderne Architektur',
       heroDesc:
-        'Amanos System fertigt mit integrierten Strangpresswerken und moderner Automatisierung architektonische Aluminiumsysteme und innovative Outdoor-Lösungen nach internationalen Qualitätsstandards.',
+        'Amanos System fertigt in modernen Produktionswerken mit hochpräziser Automatisierung architektonische Aluminiumsysteme und innovative Outdoor-Lösungen nach internationalen Qualitätsstandards.',
       stats: [
-        { value: '100%', unit: '', label: 'Eigene Fertigung & Design', desc: 'Integrierte Werke mit eigener Entwicklung und unabhängiger Werkzeugtechnik' },
+        { value: '100%', unit: '', label: 'Eigene Fertigung & Design', desc: 'Moderne Werke mit eigener Entwicklung und präziser Systemtechnik' },
         { value: '68', unit: '', label: 'Exportländer weltweit', desc: '8.950 Kunden auf 5 Kontinenten und über 23.000 t gelieferte Aluminiumsysteme' },
-        { value: '35.000', unit: 'm²', label: 'Überdachte Produktionsfläche', desc: 'Automatisierte Extrusions- und elektrostatische Pulverbeschichtungslinien' },
+        { value: '35.000', unit: 'm²', label: 'Überdachte Produktionsfläche', desc: 'Automatisierte Profilbearbeitungs- und elektrostatische Pulverbeschichtungslinien' },
         { value: 'ISO / CE', unit: '', label: 'Qualicoat & ift Rosenheim', desc: 'Internationale Dichtheits-, Statik- und Oberflächenzertifizierungen' },
       ],
       visionKicker: 'ARCHITEKTUR-INGENIEURWESEN & VISION',
@@ -143,14 +143,14 @@ export const de = {
         'In jedem Projekt unterstützen wir Architekten, Fassadenplaner und Ausführungsbetriebe mit optimierter Statik, Wärmedämmung und Profilgeometrie. Über ein Vierteljahrhundert Metallurgie-Erfahrung sichert präzise Qualität von der ersten Planung bis zur fertigen Umsetzung.',
       integrationTitle: 'Durchgängige Fertigungstiefe',
       integrationDesc:
-        'Design, F&E, Extrusion, Oberflächenbehandlung (Eloxal & Pulverbeschichtung) und präzise CNC-Bearbeitung erfolgen vollständig unter einem Dach.',
+        'Design, F&E, Oberflächenbehandlung (Eloxal & Pulverbeschichtung) und präzise CNC-Bearbeitung erfolgen vollständig unter einem Dach.',
       quickSeries: [
         { id: 'artos', category: 'Schiebesystem', label: 'ARTOS Serie' },
         { id: 'bromo', category: 'Fassade', label: 'BROMO Serie' },
         { id: 'hekla', category: 'Tür & Fenster', label: 'HEKLA Serie' },
         { id: 'nepal', category: 'Faltsystem', label: 'NEPAL Serie' },
       ],
-      plantKicker: 'Integrierter Extrusionscampus',
+      plantKicker: 'Integrierter Produktionscampus',
       plantTitle: 'Integrierte Produktionsstätten',
       plantDesc: 'Jährlich 25.000 Tonnen Aluminiumprofil-Kapazität mit mikrometergenauen Fertigungstoleranzen.',
       cardArtosTag: 'Villa & Wohnbau',
@@ -204,21 +204,21 @@ export const de = {
         },
       ],
       processKicker: 'FERTIGUNGSKRAFT & METHODIK',
-      processTitle: 'Integrierter Prozess von der Extrusion bis zur Baustelle',
+      processTitle: 'Integrierter Prozess von der Profilplanung bis zur Baustelle',
       processDesc:
-        'Jedes Profil durchläuft in den Amanos-Werken vom Aluminium-Billet bis zur Auslieferung mehrstufige Qualitätsprüfungen.',
+        'Jedes Systembauteil durchläuft in den Amanos-Werken von der Materialprüfung bis zur Auslieferung mehrstufige Qualitätsprüfungen.',
       steps: [
         {
           num: '01',
-          tag: 'Billet & Legierung',
+          tag: 'Legierung & Qualität',
           title: 'Rohstoffkontrolle',
-          desc: 'Spektrometrische Laboranalysen von Primäraluminium-Billets in den Legierungen EN AW-6063 und EN AW-6060.',
+          desc: 'Labor- und Maßprüfungen von Primäraluminiumprofilen in den Legierungen EN AW-6063 und EN AW-6060.',
         },
         {
           num: '02',
-          tag: 'Präzisionsextrusion',
-          title: 'Robotergestützte Presse',
-          desc: 'Hohe Werkzeugpräzision an integrierten Strangpresslinien mit anschließender kontrollierter Warmauslagerung.',
+          tag: 'Systemtechnik',
+          title: 'Präzisionszuschnitt',
+          desc: 'Hohe Fertigungspräzision an modernen Produktionslinien mit exakter Toleranzprüfung und Montagevorbereitung.',
         },
         {
           num: '03',
@@ -242,7 +242,7 @@ export const de = {
       tourKicker: 'DIGITALER WERKSVERLAUF & PROJEKTE',
       tourTitle: 'Unsere Produktionslinien und Prozesse im Detail erleben',
       tourDesc:
-        'Entdecken Sie unsere Strangpresslinien, Beschichtungsanlagen und abgeschlossene internationale Referenzprojekte auf unserem offiziellen YouTube-Kanal.',
+        'Entdecken Sie unsere modernen Profilbearbeitungslinien, Beschichtungsanlagen und abgeschlossene internationale Referenzprojekte auf unserem offiziellen YouTube-Kanal.',
       tourYoutubeCta: 'YouTube-Kanal ansehen',
       tourRefsCta: 'Projekt-Referenzen',
       ctaKicker: 'PROJEKTBERATUNG & AUSSCHREIBUNG',
@@ -425,7 +425,7 @@ export const de = {
     gallery: 'Produktbilder',
     catalogue: 'Zum Produktkatalog',
     downloadCatalogue: 'Katalog (PDF)',
-    cataloguePdfLabel: 'Technischer Katalog (PDF)',
+    cataloguePdfLabel: 'Produktkatalog (PDF)',
     cataloguePdfOpen: 'PDF öffnen',
     cataloguePages: 'Seiten',
     quoteModel: 'Angebot für dieses Modell anfordern',
