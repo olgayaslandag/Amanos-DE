@@ -11,6 +11,7 @@ import Header from './Header';
 import Footer from './Footer';
 import WhatsAppButton from './WhatsAppButton';
 import CookieConsent from './CookieConsent';
+import { openQuoteModal } from './QuoteModal';
 
 export default function ReferenceDetailPage({ referenceId }: { referenceId: string }) {
   return (
@@ -112,13 +113,14 @@ function ReferenceDetailContent({ referenceId }: { referenceId: string }) {
                 {project.fullDesc}
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
-                <Link
-                  href={`${r.contact}?system=${encodeURIComponent(t.referencesSection.requestCta)}`}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-light-secondary text-light-on-secondary font-label text-[14px] font-bold hover:bg-light-secondary-container transition-colors"
+                <button
+                  type="button"
+                  onClick={() => openQuoteModal({ system: t.referencesSection.requestCta })}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-light-secondary text-light-on-secondary font-label text-[14px] font-bold hover:bg-light-secondary-container transition-colors cursor-pointer"
                 >
                   <span>{t.referencesSection.requestCta}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
+                </button>
                 <Link
                   href={r.references}
                   className="inline-flex items-center justify-center px-5 py-3 rounded-sm border border-light-outline-variant font-label text-[14px] font-bold text-light-on-surface hover:bg-light-surface-container-low transition-colors"

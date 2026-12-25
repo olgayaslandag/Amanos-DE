@@ -6,6 +6,7 @@ import { OUTDOOR_SYSTEMS, localizeSystems } from '@/lib/amanos-data';
 import { useI18n } from '@/lib/i18n';
 import SafeImage from './SafeImage';
 import { routesFor } from '@/lib/urls';
+import { openQuoteModal } from './QuoteModal';
 
 interface OutdoorSectionProps {
   onRequestQuote: (categoryLabel: string) => void;
@@ -30,13 +31,14 @@ export default function OutdoorSection({ onRequestQuote }: OutdoorSectionProps) 
             {t.outdoorSection.desc}
           </p>
         </div>
-        <Link
-            href={`${r.contact}?system=${encodeURIComponent(t.consultation.systemGeneral)}`}
+        <button
+          type="button"
+          onClick={() => openQuoteModal({ system: t.consultation.systemGeneral })}
           className="inline-flex items-center gap-1.5 font-label text-[14px] font-bold text-light-secondary hover:underline shrink-0 whitespace-nowrap cursor-pointer"
         >
           <span>{t.outdoorSection.quoteCta}</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </Link>
+        </button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">

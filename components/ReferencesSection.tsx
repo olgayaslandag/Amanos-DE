@@ -7,6 +7,7 @@ import { useI18n } from '@/lib/i18n';
 import { useCarousel } from '@/hooks/use-carousel';
 import SafeImage from './SafeImage';
 import { routesFor } from '@/lib/urls';
+import { openQuoteModal } from './QuoteModal';
 
 interface ReferencesSectionProps {
   onRequestQuote: (projectContext: string) => void;
@@ -47,13 +48,14 @@ export default function ReferencesSection({ onRequestQuote: _onRequestQuote }: R
             </p>
           </div>
           <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
-            <Link
-              href={`${r.contact}?system=${encodeURIComponent(t.referencesSection.requestCta)}`}
+            <button
+              type="button"
+              onClick={() => openQuoteModal({ system: t.referencesSection.requestCta })}
               className="inline-flex items-center gap-1.5 font-label text-[14px] font-bold text-light-secondary hover:underline shrink-0 whitespace-nowrap cursor-pointer"
             >
               <span>{t.referencesSection.requestCta}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
+            </button>
             {pageCount > 1 && (
               <div className="flex items-center gap-2">
                 <button
@@ -119,13 +121,14 @@ export default function ReferencesSection({ onRequestQuote: _onRequestQuote }: R
                     <span className="font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-on-surface-variant">
                       {project.systemsTag}
                     </span>
-                    <Link
-                      href={`${r.contact}?system=${encodeURIComponent(project.systemsTag)}`}
-                      className="inline-flex items-center gap-1 font-label text-[12px] font-bold text-light-secondary hover:underline whitespace-nowrap shrink-0"
+                    <button
+                      type="button"
+                      onClick={() => openQuoteModal({ system: t.referencesSection.requestCta })}
+                      className="inline-flex items-center gap-1 font-label text-[12px] font-bold text-light-secondary hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <span>{t.referencesSection.requestCta}</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </Link>
+                    </button>
                   </div>
                 </div>
               </article>

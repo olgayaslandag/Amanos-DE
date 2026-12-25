@@ -1,14 +1,13 @@
 'use client';
 
-import Link from 'next/link';
 import { I18nProvider, useI18n } from '@/lib/i18n';
-import { routesFor } from '@/lib/urls';
 import Header from './Header';
 import Footer from './Footer';
 import WhatsAppButton from './WhatsAppButton';
 import CookieConsent from './CookieConsent';
 import PageHero from './PageHero';
 import ReferencesSection from './ReferencesSection';
+import { openQuoteModal } from './QuoteModal';
 import heroRefsImg from '@/src/assets/images/amber_veranda_twilight_1797949728683.jpg';
 
 export default function ReferencesPage() {
@@ -20,8 +19,7 @@ export default function ReferencesPage() {
 }
 
 function ReferencesPageContent() {
-  const { t, lang } = useI18n();
-  const r = routesFor(lang);
+  const { t } = useI18n();
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
@@ -35,18 +33,19 @@ function ReferencesPageContent() {
           desc={t.referencesSection.desc}
         />
         <ReferencesSection
-          onRequestQuote={() => {
-            window.location.href = r.contact;
+          onRequestQuote={(ctx) => {
+            openQuoteModal({ system: ctx });
           }}
         />
         <div className="max-w-7xl mx-auto px-6 pb-16 -mt-4">
-          <Link
-            href={r.contact}
-            className="inline-flex items-center gap-1.5 font-label text-[14px] font-bold text-light-secondary hover:underline"
+          <button
+            type="button"
+            onClick={() => openQuoteModal({ system: t.referencesSection.requestCta })}
+            className="inline-flex items-center gap-1.5 font-label text-[14px] font-bold text-light-secondary hover:underline cursor-pointer"
           >
             {t.referencesSection.requestCta}
             <span aria-hidden="true">→</span>
-          </Link>
+          </button>
         </div>
       </main>
       <Footer />

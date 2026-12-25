@@ -2,8 +2,7 @@ import type { StaticImageData } from 'next/image';
 import type { Dict } from './locales/de';
 import AmberVerandaNewImg from '@/src/assets/images/amber_veranda_new_1797936610622.jpg';
 import AmberVerandaTwilightImg from '@/src/assets/images/amber_veranda_twilight_1797949728683.jpg';
-import TornadoPergolaNewImg from '@/src/assets/images/tornado_pergola_new_1797936609404.jpg';
-import TornadoPergolaPoolsideImg from '@/src/assets/images/tornado_pergola_poolside_1797949729898.jpg';
+import TornadoSolarVerandaImg from '@/src/assets/images/tornado_solar_veranda_1798187998583.jpg';
 import TorosFenceVillaImg from '@/src/assets/images/toros_fence_villa_1797949729672.jpg';
 import TorosFencePathwayImg from '@/src/assets/images/toros_fence_pathway_1797949729985.jpg';
 import TorosFenceAppImg from '@/src/assets/images/toros_fence.avif';
@@ -47,10 +46,11 @@ import Wat55Img from '@/src/assets/images/products/wat-55.avif';
 import Wat63Img from '@/src/assets/images/products/wat-63.avif';
 import Wat73PlusImg from '@/src/assets/images/products/wat-73-plus.avif';
 import Wat73Img from '@/src/assets/images/products/wat-73.avif';
-import UralImg from '@/src/assets/images/series/ural.avif';
+import UralSkylightImg from '@/src/assets/images/ural_skylight_system_1798188001629.jpg';
+import UralSa65ExteriorImg from '@/src/assets/images/ural_sa65_exterior_skylight_1798189531789.jpg';
 import Lapis150Img from '@/src/assets/images/systems/lapis-150.avif';
 import ZirconKupImg from '@/src/assets/images/systems/zircon-kup.avif';
-import ZirconCube1796828833323Img from '@/src/assets/images/zircon_cube_1796828833323.avif';
+import ZirconVerandaHeroImg from '@/src/assets/images/zircon_veranda_hero_1798188001034.jpg';
 import refGebzeImg from '@/src/assets/images/references/gebze-buz-pateni.avif';
 import refKocImg from '@/src/assets/images/references/koc-universitesi-hastanesi.avif';
 import refBakuVillaImg from '@/src/assets/images/references/baku-villa-projesi.avif';
@@ -106,7 +106,7 @@ export interface ProductSystem {
 
 export const HERO_SLIDES: HeroSlide[] = [
   { id: 'amber', eyebrow: '', title: '', desc: '', image: AmberVerandaTwilightImg, alt: '', targetSection: '#outdoor', systemId: 'amber' },
-  { id: 'zircon', eyebrow: '', title: '', desc: '', image: ZirconCube1796828833323Img, alt: '', targetSection: '#outdoor', systemId: 'zircon' },
+  { id: 'zircon', eyebrow: '', title: '', desc: '', image: ZirconVerandaHeroImg, alt: '', targetSection: '#outdoor', systemId: 'zircon' },
   { id: 'artos', eyebrow: '', title: '', desc: '', image: ArtosSlidingNewImg, alt: '', targetSection: '#mimari', systemId: 'artos' },
   { id: 'logan', eyebrow: '', title: '', desc: '', image: LoganVerticalNewImg, alt: '', targetSection: '#mimari', systemId: 'logan' },
 ];
@@ -118,24 +118,20 @@ const RAW_OUTDOOR: RawSystem[] = [
     id: 'tornado',
     category: 'outdoor',
     specs: [
-        { label: 'Max. Spannweite', value: '4,5 m × 7,0 m (koppelbar)' },
-        { label: 'Schneelast', value: 'bis 150 kg/m² (EN 1991)' },
-        { label: 'Windwiderstand', value: 'Klasse 6 (bis 120 km/h)' },
-        { label: 'Antrieb & Steuerung', value: 'Somfy Funkmotor + App' },
+        { label: 'Dacheindeckung', value: 'Solar-Glas / PV-Module' },
         { label: 'Entwässerung', value: 'Verdeckt im Pfostenprofil' },
-        { label: 'Beleuchtung', value: 'Dimmbare LED-Spots / RGBW' },
+        { label: 'Beleuchtung', value: 'Integrierte LED-Beleuchtung' },
+        { label: 'Oberfläche', value: 'Alle RAL-Feinstrukturtöne' },
       ],
     highlights: [
-        'Um 90° schwenkbare und vollständig einfahrbare Aluminiumlamellen',
-        'Kombinierbar mit Logan Vertikalverglasung & Zip-Screens',
-        'Wunschfarbe in allen RAL-Feinstruktönen (Pulverbeschichtet)',
+        'Integrierte Solar-PV-Dacheindeckung zur eigenen Stromerzeugung',
+        'Verdeckte Verkabelung und Rinnenentwässerung in den Aluminiumprofilen',
+        'Als Solar Veranda für die Terrasse oder freistehender Solar Carport verfügbar',
       ],
-    image: TornadoPergolaNewImg,
+    image: TornadoSolarVerandaImg,
     subModels: [
       { id: 'tornado-solar-veranda', title: 'SOLAR VERANDA', tag: 'Glas-Solar-Dach · Stromerzeugung' },
       { id: 'tornado-solar-carport', title: 'SOLAR CARPORT', tag: 'Stromerzeugung & Fahrzeugschutz' },
-      { id: 'tornado-t', title: 'TORNADO T', tag: 'TORNADO T' },
-      { id: 'tornado-to', title: 'TORNADO 270 T-O', tag: 'TORNADO 270 T-O' },
     ],
   },
   {
@@ -397,18 +393,23 @@ const RAW_ARCH: RawSystem[] = [
     id: 'ural',
     category: 'architectural',
     specs: [
-        { label: 'Dacheindeckung', value: 'Isolierglas · Laminat · Polycarbonat · Solar' },
-        { label: 'Thermische Trennung', value: 'Ja' },
-        { label: 'Entwässerung', value: 'In die Tragkonstruktion integriert' },
-        { label: 'LED-Beleuchtung', value: 'Ja' },
+        { label: 'Ansichtsbreite', value: '65 mm' },
+        { label: 'Glasstärke', value: '6 – 32 mm' },
+        { label: 'Profilwandstärke', value: '1,6 – 2,5 mm' },
+        { label: 'Ausführung', value: 'Stahlverstärkt · Kappe / Halbkappe / Silikon' },
+        { label: 'Verglasung & Dichtung', value: 'Silikon & EPDM-Dichtungen' },
+        { label: 'Kondenswasserführung', value: 'Integrierte Kondenswasserkanäle' },
         { label: 'Oberfläche', value: 'Alle RAL-Farben' },
       ],
     highlights: [
-        'Thermisch getrennte Dachprofile für ganzjährige Nutzung',
-        'Isolierglas, Laminat, Polycarbonat und Solar-Optionen',
-        'Integrierte Rinne und LED-Beleuchtung',
+        'Innenabdeckungen in verschiedenen Tiefen verbergen die Stahlkonstruktion für eine einheitliche Optik',
+        'Geneigte horizontale Abdeckkappe leitet Regenwasser kontrolliert nach außen ab',
+        'Spezielle Lichtdachprofile mit Kondenswasserkanälen führen Tauwasser zuverlässig ab',
       ],
-    image: UralImg,
+    image: UralSkylightImg,
+    subModels: [
+      { id: 'ural-sa-65', title: 'SA 65', tag: '65' },
+    ],
   },
 ];
 
@@ -427,7 +428,7 @@ const RAW_SUBMODELS: RawSystem[] = [
         'Verborgene Verkabelung für ein ruhiges Fassadenbild',
         'Mit Lamellen-, Glas- und Polycarbonat-Optionen kombinierbar',
       ],
-    image: TornadoPergolaPoolsideImg,
+    image: TornadoSolarVerandaImg,
     parentId: 'tornado',
   },
   {
@@ -445,40 +446,6 @@ const RAW_SUBMODELS: RawSystem[] = [
         'Optional mit Wallbox-Integration',
       ],
     image: SolarCarportNewImg,
-    parentId: 'tornado',
-  },
-  {
-    id: 'tornado-t',
-    category: 'outdoor',
-    specs: [
-        { label: 'Öffnung', value: '6,5 m × 4,5 m' },
-        { label: 'Lamelle', value: '300 mm Aluminium' },
-        { label: 'Drehung', value: '90° an Ort und Stelle' },
-        { label: 'Mullion-Raster', value: '277 mm' },
-      ],
-    highlights: [
-        '300 mm Lamellen drehen sich stufenlos um 90°',
-        'Bis 6,5 m × 4,5 m lichte Weite',
-        'Eloxal- und RAL-Pulverbeschichtung',
-      ],
-    image: TornadoPergolaNewImg,
-    parentId: 'tornado',
-  },
-  {
-    id: 'tornado-to',
-    category: 'outdoor',
-    specs: [
-        { label: 'Öffnung', value: '6,5 m × 4,5 m' },
-        { label: 'Lamelle', value: '300 mm Aluminium' },
-        { label: 'Bewegung', value: '90° + Sammeln' },
-        { label: 'Mullion-Raster', value: '277 mm' },
-      ],
-    highlights: [
-        'Dreh- und Sammelbewegung gleichzeitig',
-        'Vollständig offener Himmel',
-        'Regensensor und Fernbedienung',
-      ],
-    image: TornadoPergolaPoolsideImg,
     parentId: 'tornado',
   },
   {
@@ -1522,6 +1489,26 @@ const RAW_SUBMODELS: RawSystem[] = [
     image: Gsa130Img,
     parentId: 'logan',
   },
+  {
+    id: 'ural-sa-65',
+    category: 'architectural',
+    specs: [
+        { label: 'Ansichtsbreite', value: '65 mm' },
+        { label: 'Glasstärke', value: '6 – 32 mm' },
+        { label: 'Profilwandstärke', value: '1,6 – 2,5 mm' },
+        { label: 'Ausführung', value: 'Stahlverstärkt · Kappe / Halbkappe / Silikon' },
+        { label: 'Verglasung & Dichtung', value: 'Silikon & EPDM-Dichtungen' },
+        { label: 'Kondenswasserführung', value: 'Integrierte Kondenswasserkanäle' },
+        { label: 'Oberfläche', value: 'Alle RAL-Farben' },
+      ],
+    highlights: [
+        'Innenabdeckungen in verschiedenen Tiefen verbergen die Stahlkonstruktion für eine einheitliche Optik',
+        'Geneigte horizontale Abdeckkappe leitet Regenwasser kontrolliert nach außen ab',
+        'Spezielle Lichtdachprofile mit Kondenswasserkanälen führen Tauwasser zuverlässig ab',
+      ],
+    image: UralSa65ExteriorImg,
+    parentId: 'ural',
+  },
 ];
 
 function txtFor(id: string, t: Dict) {
@@ -1586,7 +1573,7 @@ export const SUBMODEL_IDS = RAW_SUBMODELS.map((s) => s.id);
 export const SYSTEM_IDS = [...SERIES_IDS, ...RAW_SUBMODELS.map((s) => s.id)] as unknown as readonly [
   'tornado', 'amber', 'zircon', 'lapis', 'toros',
   'artos', 'bromo', 'ida', 'nepal', 'hekla', 'logan', 'ural',
-  'tornado-solar-veranda', 'tornado-solar-carport', 'tornado-t', 'tornado-to',
+  'tornado-solar-veranda', 'tornado-solar-carport',
   'amber-156', 'amber-200', 'zircon-125', 'zircon-160', 'lapis-151',
   'artos-ssa-110', 'artos-ssa-152', 'artos-slat-83', 'artos-sat-120', 'artos-sat-125',
   'artos-ssa-140', 'artos-sla-76', 'artos-slat-64',
@@ -1597,6 +1584,7 @@ export const SYSTEM_IDS = [...SERIES_IDS, ...RAW_SUBMODELS.map((s) => s.id)] as 
   'toros-zeta-t1', 'toros-zeta-t2', 'toros-zeta-t3', 'toros-zeta-t4', 'toros-zeta-t5',
   'bromo-cwa-50', 'bromo-cwa-50-ep', 'bromo-cwa-50-hv', 'bromo-cwa-50-sg', 'bromo-cwa-50-st', 'bromo-cwa-50-tm',
   'ida-ipa-30', 'ida-ipa-30m', 'ida-ipa-45', 'ida-ipa-101', 'ida-ida-48', 'ida-ipa-80', 'ida-ipa-100',
+  'ural-sa-65',
 ];
 export type SystemId = (typeof SYSTEM_IDS)[number] & keyof Dict['systems'];
 
@@ -1615,13 +1603,13 @@ const RAW_REFERENCES: {
   galleryImages: StaticImageData[];
 }[] = [
   { id: 'baku-devlet-salonu', sectorFilter: 'gewerbe', image: BromoFacadeNewImg, galleryImages: [BromoFacadeNewImg, IdaPartitionNewImg, arch16Img, arch17Img] },
-  { id: 'batum-shareton', sectorFilter: 'gastronomie', image: TornadoPergolaPoolsideImg, galleryImages: [TornadoPergolaPoolsideImg, LoganVerticalNewImg, arch02Img, arch03Img] },
+  { id: 'batum-shareton', sectorFilter: 'gastronomie', image: LoganVerticalNewImg, galleryImages: [LoganVerticalNewImg, arch02Img, arch03Img] },
   { id: 'gebze-buz-pateni', sectorFilter: 'gewerbe', image: refGebzeImg, galleryImages: [refGebzeImg, BromoFacadeNewImg, arch04Img, arch06Img] },
   { id: 'kemerburgaz-him-evleri', sectorFilter: 'privat', image: AmberVerandaNewImg, galleryImages: [AmberVerandaNewImg, AmberVerandaTwilightImg, TorosFenceVillaImg, HeklaWindowNewImg] },
   { id: 'koc-universitesi-hastanesi', sectorFilter: 'gewerbe', image: refKocImg, galleryImages: [refKocImg, IdaPartitionNewImg, arch20Img, arch21Img] },
   { id: 'baku-villa-projesi', sectorFilter: 'privat', image: ArtosSlidingNewImg, galleryImages: [ArtosSlidingNewImg, NepalBifoldNewImg, TorosFencePathwayImg, refBakuVillaImg] },
-  { id: 'urumiye-villa-projesi', sectorFilter: 'privat', image: TornadoPergolaNewImg, galleryImages: [TornadoPergolaNewImg, AmberVerandaTwilightImg, HeklaWindowNewImg, refUrumiyeImg] },
-  { id: 'kakh-lidoma', sectorFilter: 'gastronomie', image: LoganVerticalNewImg, galleryImages: [LoganVerticalNewImg, TornadoPergolaPoolsideImg, NepalBifoldNewImg, refKakhImg] },
+  { id: 'urumiye-villa-projesi', sectorFilter: 'privat', image: refUrumiyeImg, galleryImages: [refUrumiyeImg, AmberVerandaTwilightImg, HeklaWindowNewImg] },
+  { id: 'kakh-lidoma', sectorFilter: 'gastronomie', image: LoganVerticalNewImg, galleryImages: [LoganVerticalNewImg, NepalBifoldNewImg, refKakhImg] },
 ];
 
 export const REFERENCE_IDS = RAW_REFERENCES.map((r) => r.id) as unknown as readonly string[];

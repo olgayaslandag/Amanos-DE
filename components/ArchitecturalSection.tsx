@@ -7,6 +7,7 @@ import { useI18n } from '@/lib/i18n';
 import { useCarousel } from '@/hooks/use-carousel';
 import SafeImage from './SafeImage';
 import { routesFor } from '@/lib/urls';
+import { openQuoteModal } from './QuoteModal';
 
 interface ArchitecturalSectionProps {
   onRequestQuote: (categoryLabel: string) => void;
@@ -47,13 +48,14 @@ export default function ArchitecturalSection({ onRequestQuote: _onRequestQuote }
             </p>
           </div>
           <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
-            <Link
-              href={`${r.contact}?system=${encodeURIComponent(t.consultation.systemCatalog)}`}
+            <button
+              type="button"
+              onClick={() => openQuoteModal({ system: t.consultation.systemCatalog })}
               className="inline-flex items-center gap-1.5 font-label text-[14px] font-bold text-light-secondary hover:underline shrink-0 whitespace-nowrap cursor-pointer"
             >
               <span>{t.archSection.quoteCta}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
+            </button>
             {pageCount > 1 && (
               <div className="flex items-center gap-2">
                 <button

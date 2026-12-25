@@ -16,7 +16,7 @@ import { type StaticImageData } from 'next/image';
 
 import heroAboutImg from '@/src/assets/images/hekla_bromo_facade_1797936611665.jpg';
 import aboutHospitalImg from '@/src/assets/images/references/iletisim-hero.avif';
-import aboutForestImg from '@/src/assets/images/series/ural.avif';
+import aboutSkylightImg from '@/src/assets/images/ural_skylight_system_1798188001629.jpg';
 
 export default function AboutPage() {
   return (
@@ -43,9 +43,33 @@ function AboutCarousel() {
   const items = t.about.carousel.items as CarouselSlide[];
 
   const slides: { item: CarouselSlide; image: StaticImageData }[] = [
-    { item: items[0], image: heroAboutImg },
-    { item: items[1], image: aboutHospitalImg },
-    { item: items[2], image: aboutForestImg },
+    {
+      item: {
+        id: 'about-intro',
+        eyebrow: t.about.eyebrow,
+        title: t.about.title,
+        desc: t.about.intro,
+      },
+      image: heroAboutImg,
+    },
+    {
+      item: {
+        id: items[0].id,
+        eyebrow: t.about.carousel.eyebrow,
+        title: items[0].title,
+        desc: items[0].desc,
+      },
+      image: aboutHospitalImg,
+    },
+    {
+      item: {
+        id: items[1].id,
+        eyebrow: t.about.carousel.eyebrow,
+        title: items[1].title,
+        desc: items[1].desc,
+      },
+      image: aboutSkylightImg,
+    },
   ];
 
   const totalSlides = slides.length;

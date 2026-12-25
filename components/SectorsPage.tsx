@@ -10,6 +10,7 @@ import WhatsAppButton from './WhatsAppButton';
 import CookieConsent from './CookieConsent';
 import PageHero from './PageHero';
 import SafeImage from './SafeImage';
+import { openQuoteModal } from './QuoteModal';
 import type { StaticImageData } from 'next/image';
 import heroSectorsImg from '@/src/assets/images/hekla_bromo_facade_1797936611665.jpg';
 import residentialImg from '@/src/assets/images/amber_veranda_new_1797936610622.jpg';
@@ -79,13 +80,14 @@ function SectorsPageContent() {
           </div>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link
-              href={r.contact}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-light-secondary text-light-on-secondary font-label text-[14px] font-bold hover:bg-light-secondary-container transition-colors"
+            <button
+              type="button"
+              onClick={() => openQuoteModal()}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-light-secondary text-light-on-secondary font-label text-[14px] font-bold hover:bg-light-secondary-container transition-colors cursor-pointer"
             >
               <span>{t.consultation.form.submit}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
+            </button>
             <Link
               href={r.references}
               className="inline-flex items-center justify-center px-5 py-3 rounded-sm border border-light-outline-variant font-label text-[14px] font-bold text-light-on-surface hover:bg-light-surface-container-low transition-colors"

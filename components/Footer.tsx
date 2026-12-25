@@ -12,6 +12,7 @@ import { routesFor } from '@/lib/urls';
 import { COMPANY } from '@/lib/company';
 import Link from 'next/link';
 import { reopenCookieConsent } from './CookieConsent';
+import QuoteModal from './QuoteModal';
 
 type LegalModalType = 'impressum' | null;
 
@@ -84,12 +85,6 @@ export default function Footer() {
               <br />
               Porschestraße 1, 38465 Brome
             </p>
-            <Link
-              href={`${r.contact}#bayiler`}
-              className="font-body text-[13px] text-light-on-primary-container hover:text-white transition-colors"
-            >
-              {t.dealers.title}
-            </Link>
             <a
               href={`mailto:${COMPANY.email}`}
               className="font-body text-[13px] text-light-on-primary-container hover:text-white transition-colors"
@@ -214,6 +209,7 @@ export default function Footer() {
           </div>
         </div>
       )}
+      <QuoteModal />
     </footer>
   );
 }

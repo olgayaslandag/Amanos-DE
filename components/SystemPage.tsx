@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, FileText } from 'lucide-react';
 import {
   ALL_SYSTEMS,
   getLocalizedSystem,
@@ -17,6 +17,59 @@ import Header from './Header';
 import Footer from './Footer';
 import WhatsAppButton from './WhatsAppButton';
 import CookieConsent from './CookieConsent';
+
+interface SeriesCatalogue {
+  href: string;
+  fileName: string;
+  title: string;
+  pages: number;
+  size: string;
+}
+
+const SYSTEM_CATALOGUES: Partial<Record<string, SeriesCatalogue>> = {
+  artos: {
+    href: '/assets/aistudio/Amanos-Artos-Katalog_81429887.pdf',
+    fileName: 'Amanos-Artos-Katalog.pdf',
+    title: 'ARTOS',
+    pages: 16,
+    size: '9.7 MB',
+  },
+  bromo: {
+    href: '/assets/aistudio/Amanos-Bromo-Katalog_ecda3bf1.pdf',
+    fileName: 'Amanos-Bromo-Katalog.pdf',
+    title: 'BROMO',
+    pages: 20,
+    size: '9.8 MB',
+  },
+  hekla: {
+    href: '/assets/aistudio/Amanos-Hekla-Katalog_93155955.pdf',
+    fileName: 'Amanos-Hekla-Katalog.pdf',
+    title: 'HEKLA',
+    pages: 20,
+    size: '7.8 MB',
+  },
+  ida: {
+    href: '/assets/aistudio/Amanos-Ida-Katalog_1efe5039.pdf',
+    fileName: 'Amanos-Ida-Katalog.pdf',
+    title: 'IDA',
+    pages: 24,
+    size: '12 MB',
+  },
+  nepal: {
+    href: '/assets/aistudio/Amanos-Nepal-Katalog_b708a84a.pdf',
+    fileName: 'Amanos-Nepal-Katalog.pdf',
+    title: 'NEPAL',
+    pages: 12,
+    size: '3.2 MB',
+  },
+  ural: {
+    href: '/assets/aistudio/Amanos-Ural-Katalog_22b6c16f.pdf',
+    fileName: 'Amanos-Ural-Katalog.pdf',
+    title: 'URAL',
+    pages: 8,
+    size: '1.7 MB',
+  },
+};
 
 export default function SystemPage({ systemId }: { systemId: SystemId }) {
   return (
@@ -37,6 +90,7 @@ function SystemPageContent({ systemId }: { systemId: SystemId }) {
   const parent = system?.parentId
     ? localizeSystems(ALL_SYSTEMS.filter((s) => s.id === system.parentId), t)[0]
     : undefined;
+  const catalogue = system ? SYSTEM_CATALOGUES[system.parentId ?? system.id] : undefined;
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
@@ -60,7 +114,9 @@ function SystemPageContent({ systemId }: { systemId: SystemId }) {
               system.parentId === 'tornado';
             const showProductImage = Boolean(system.parentId) && !isToros;
             const showFullBleedProductImage =
-              system.parentId === 'amber' || system.parentId === 'tornado';
+              system.parentId === 'amber' ||
+              system.parentId === 'tornado' ||
+              system.parentId === 'ural';
 
             return (
               <>
@@ -143,24 +199,9 @@ function SystemPageContent({ systemId }: { systemId: SystemId }) {
                   </ul>
                 </div>
               )}
-              <div className="flex flex-wrap gap-3 pt-2">
-                <Link
-                  href={`${r.contact}?system=${encodeURIComponent(system.title)}${system.parentId ? `&model=${encodeURIComponent(system.title)}` : ''}`}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-light-secondary text-light-on-secondary font-label text-[14px] font-bold hover:bg-light-secondary-container transition-colors"
-                >
-                  <span>{system.parentId ? t.systemPage.quoteModel : t.systemPage.quote}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href={system.category === 'outdoor' ? r.outdoor : r.architectural}
-                  className="inline-flex items-center justify-center px-5 py-3 rounded-sm border border-light-outline-variant font-label text-[14px] font-bold text-light-on-surface hover:bg-light-surface-container-low transition-colors"
-                >
-                  {t.systemPage.overview}
-                </Link>
-              </div>
             </div>
 
-            {(showProductImage || system.specs.length > 0) && (
+            {(showProductImage || system.specs.length > 0 || catalogue) && (
               <div className="lg:col-span-5 flex flex-col gap-8">
                 {showProductImage && (
                   <div
@@ -197,19 +238,36 @@ function SystemPageContent({ systemId }: { systemId: SystemId }) {
                 </dl>
               </div>
                 )}
+                {catalogue && (
+                  <a
+                    href={catalogue.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-4 rounded-md border border-light-outline-variant bg-light-surface-container-low p-4 transition-colors hover:border-light-secondary"
+                  >
+                    <div className="flex h-12 w-12 flex-none items-center justify-center rounded-sm bg-light-secondary/10 text-light-secondary">
+                      <FileText className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <span className="block font-label text-[11px] font-bold uppercase tracking-[0.75px] text-light-secondary">
+                        {t.systemPage.cataloguePdfLabel}
+                      </span>
+                      <span className="mt-0.5 block truncate font-headline text-[16px] font-bold text-light-on-surface">
+                        {catalogue.title}
+                      </span>
+                      <span className="block font-body text-[12px] text-light-on-surface-variant">
+                        {catalogue.pages} {t.systemPage.cataloguePages} · {catalogue.size}
+                      </span>
+                    </div>
+                    <span className="inline-flex flex-none items-center gap-1.5 font-label text-[12px] font-bold text-light-on-surface group-hover:text-light-secondary">
+                      {t.systemPage.cataloguePdfOpen}
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    </span>
+                  </a>
+                )}
               </div>
             )}
           </section>
-
-          {(GALLERY[system.id]?.length ?? 0) > 0 && (
-            <ProductGallery
-              images={GALLERY[system.id]}
-              title={system.title}
-              label={t.systemPage.gallery}
-              variant={useCoverGallery ? 'cover' : 'contain'}
-              enhanced={isToros}
-            />
-          )}
 
           {system.subModels && system.subModels.length > 0 && (
             <section id="sistem-katalogu" className="bg-light-surface-container-low border-y border-light-outline-variant scroll-mt-24">
@@ -250,6 +308,16 @@ function SystemPageContent({ systemId }: { systemId: SystemId }) {
                 </div>
               </div>
             </section>
+          )}
+
+          {(GALLERY[system.id]?.length ?? 0) > 0 && (
+            <ProductGallery
+              images={GALLERY[system.id]}
+              title={system.title}
+              label={t.systemPage.gallery}
+              variant={useCoverGallery ? 'cover' : 'contain'}
+              enhanced={isToros}
+            />
           )}
               </>
             );

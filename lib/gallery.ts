@@ -2,8 +2,9 @@
 import type { StaticImageData } from 'next/image';
 import AmberVerandaNewImg from '@/src/assets/images/amber_veranda_new_1797936610622.jpg';
 import AmberVerandaTwilightImg from '@/src/assets/images/amber_veranda_twilight_1797949728683.jpg';
-import TornadoPergolaNewImg from '@/src/assets/images/tornado_pergola_new_1797936609404.jpg';
-import TornadoPergolaPoolsideImg from '@/src/assets/images/tornado_pergola_poolside_1797949729898.jpg';
+import TornadoSolarVerandaImg from '@/src/assets/images/tornado_solar_veranda_1798187998583.jpg';
+import UralSkylightImg from '@/src/assets/images/ural_skylight_system_1798188001629.jpg';
+import ZirconVerandaHeroImg from '@/src/assets/images/zircon_veranda_hero_1798188001034.jpg';
 import TorosFenceVillaImg from '@/src/assets/images/toros_fence_villa_1797949729672.jpg';
 import TorosFencePathwayImg from '@/src/assets/images/toros_fence_pathway_1797949729985.jpg';
 import TorosFenceAppImg from '@/src/assets/images/toros_fence.avif';
@@ -14,17 +15,9 @@ import BromoFacadeNewImg from '@/src/assets/images/hekla_bromo_facade_1797936611
 import HeklaWindowNewImg from '@/src/assets/images/hekla_window_villa_1797949731988.jpg';
 import LoganVerticalNewImg from '@/src/assets/images/logan_vertical_glass_1797936611715.jpg';
 import NepalBifoldNewImg from '@/src/assets/images/nepal_bifold_doors_1797936609806.jpg';
-import gUral1 from '@/src/assets/images/gallery/ural/01.avif';
-import gUral2 from '@/src/assets/images/gallery/ural/02.avif';
-import gUral3 from '@/src/assets/images/gallery/ural/03.avif';
-import gUral4 from '@/src/assets/images/gallery/ural/04.avif';
-import gUral5 from '@/src/assets/images/gallery/ural/05.avif';
-import gUral6 from '@/src/assets/images/gallery/ural/06.avif';
-import gUral7 from '@/src/assets/images/gallery/ural/07.avif';
-import gUral8 from '@/src/assets/images/gallery/ural/08.avif';
-import gUral9 from '@/src/assets/images/gallery/ural/09.avif';
+import UralSa65ExteriorImg from '@/src/assets/images/ural_sa65_exterior_skylight_1798189531789.jpg';
+import UralSa65DetailImg from '@/src/assets/images/ural_sa65_detail_mullion_1798189534544.jpg';
 import gUral10 from '@/src/assets/images/gallery/ural/10.avif';
-import gUral11 from '@/src/assets/images/gallery/ural/11.avif';
 import gZircon1 from '@/src/assets/images/gallery/zircon/01.avif';
 import gZircon2 from '@/src/assets/images/gallery/zircon/02.avif';
 import gLapis1 from '@/src/assets/images/gallery/lapis/01.avif';
@@ -294,20 +287,21 @@ import gLapis1515 from '@/src/assets/images/gallery/lapis-151/05.avif';
 import gLapis1516 from '@/src/assets/images/gallery/lapis-151/06.avif';
 
 export const GALLERY: Record<string, StaticImageData[]> = {
-  'artos': [ArtosSlidingNewImg, NepalBifoldNewImg, AmberVerandaTwilightImg, HeklaWindowNewImg],
-  'bromo': [BromoFacadeNewImg, HeklaWindowNewImg, IdaPartitionNewImg, ArtosSlidingNewImg],
-  'ida': [IdaPartitionNewImg, BromoFacadeNewImg, ArtosSlidingNewImg, NepalBifoldNewImg],
-  'nepal': [NepalBifoldNewImg, ArtosSlidingNewImg, AmberVerandaNewImg, TornadoPergolaNewImg],
-  'hekla': [HeklaWindowNewImg, BromoFacadeNewImg, ArtosSlidingNewImg, TorosFenceVillaImg],
-  'logan': [LoganVerticalNewImg, TornadoPergolaPoolsideImg, AmberVerandaTwilightImg, NepalBifoldNewImg],
-  'ural': [gUral1, gUral2, gUral3, gUral4, gUral5, gUral6, gUral7, gUral8, gUral9, gUral10, gUral11],
-  'toros': [TorosFenceVillaImg, TorosFencePathwayImg, TorosFenceAppImg, HeklaWindowNewImg],
-  'tornado': [TornadoPergolaNewImg, TornadoPergolaPoolsideImg, SolarCarportNewImg, AmberVerandaTwilightImg],
-  'amber': [AmberVerandaNewImg, AmberVerandaTwilightImg, TornadoPergolaNewImg, HeklaWindowNewImg],
-  'zircon': [gZircon1, gZircon2],
+  'artos': [ArtosSlidingNewImg],
+  'bromo': [BromoFacadeNewImg],
+  'ida': [IdaPartitionNewImg],
+  'nepal': [NepalBifoldNewImg],
+  'hekla': [HeklaWindowNewImg],
+  'logan': [LoganVerticalNewImg],
+  'ural': [UralSkylightImg, UralSa65ExteriorImg, UralSa65DetailImg],
+  'ural-sa-65': [UralSa65ExteriorImg, UralSkylightImg, UralSa65DetailImg, gUral10],
+  'toros': [TorosFenceVillaImg, TorosFencePathwayImg, TorosFenceAppImg],
+  'tornado': [TornadoSolarVerandaImg, SolarCarportNewImg],
+  'amber': [AmberVerandaNewImg, AmberVerandaTwilightImg],
+  'zircon': [ZirconVerandaHeroImg, gZircon1, gZircon2],
   'lapis': [gLapis1],
-  'tornado-solar-carport': [SolarCarportNewImg, TornadoPergolaNewImg, TornadoPergolaPoolsideImg],
-  'tornado-solar-veranda': [TornadoPergolaPoolsideImg, TornadoPergolaNewImg, SolarCarportNewImg],
+  'tornado-solar-carport': [SolarCarportNewImg],
+  'tornado-solar-veranda': [TornadoSolarVerandaImg],
   'artos-sat-120': [gArtosSat1201, gArtosSat1202, gArtosSat1203, gArtosSat1204, gArtosSat1205, gArtosSat1206, gArtosSat1207, gArtosSat1208, gArtosSat1209, gArtosSat12010, gArtosSat12011],
   'artos-sla-76': [gArtosSla761, gArtosSla762, gArtosSla763, gArtosSla764, gArtosSla765, gArtosSla766, gArtosSla767, gArtosSla768, gArtosSla769, gArtosSla7610, gArtosSla7611, gArtosSla7612],
   'artos-slat-64': [gArtosSlat641, gArtosSlat642, gArtosSlat643, gArtosSlat644, gArtosSlat645, gArtosSlat646, gArtosSlat647, gArtosSlat648, gArtosSlat649, gArtosSlat6410, gArtosSlat6411, gArtosSlat6412],
@@ -338,10 +332,8 @@ export const GALLERY: Record<string, StaticImageData[]> = {
   'hekla-wat-73-plus': [gHeklaWat73Plus1, gHeklaWat73Plus2, gHeklaWat73Plus3, gHeklaWat73Plus4, gHeklaWat73Plus5, gHeklaWat73Plus6, gHeklaWat73Plus7, gHeklaWat73Plus8, gHeklaWat73Plus9, gHeklaWat73Plus10, gHeklaWat73Plus11, gHeklaWat73Plus12],
   'logan-gsa-130': [gLoganGsa1301, gLoganGsa1302, gLoganGsa1303, gLoganGsa1304, gLoganGsa1305, gLoganGsa1306, gLoganGsa1307, gLoganGsa1308, gLoganGsa1309, gLoganGsa13010, gLoganGsa13011, gLoganGsa13012],
   'logan-gsal-100': [gLoganGsal1001, gLoganGsal1002, gLoganGsal1003, gLoganGsal1004, gLoganGsal1005, gLoganGsal1006, gLoganGsal1007, gLoganGsal1008, gLoganGsal1009, gLoganGsal10010, gLoganGsal10011, gLoganGsal10012],
-  'tornado-t': [TornadoPergolaNewImg, TornadoPergolaPoolsideImg, SolarCarportNewImg],
-  'tornado-to': [TornadoPergolaPoolsideImg, TornadoPergolaNewImg, SolarCarportNewImg],
-  'amber-156': [AmberVerandaNewImg, AmberVerandaTwilightImg, TornadoPergolaNewImg],
-  'amber-200': [AmberVerandaTwilightImg, AmberVerandaNewImg, HeklaWindowNewImg],
+  'amber-156': [AmberVerandaNewImg, AmberVerandaTwilightImg],
+  'amber-200': [AmberVerandaTwilightImg, AmberVerandaNewImg],
   'zircon-125': [gZircon1251, gZircon1252, gZircon1253],
   'zircon-160': [gZircon1601, gZircon1602, gZircon1603],
   'lapis-151': [gLapis1511, gLapis1512, gLapis1513, gLapis1514, gLapis1515, gLapis1516],

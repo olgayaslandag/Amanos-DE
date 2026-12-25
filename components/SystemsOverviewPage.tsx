@@ -16,7 +16,8 @@ import WhatsAppButton from './WhatsAppButton';
 import CookieConsent from './CookieConsent';
 import PageHero from './PageHero';
 import SafeImage from './SafeImage';
-import heroOutdoorImg from '@/src/assets/images/tornado_pergola_new_1797936609404.jpg';
+import { openQuoteModal } from './QuoteModal';
+import heroOutdoorImg from '@/src/assets/images/tornado_solar_veranda_1798187998583.jpg';
 import heroArchImg from '@/src/assets/images/artos_ida_sliding_1797936608873.jpg';
 
 export default function OutdoorPage() {
@@ -57,13 +58,18 @@ function SystemsOverviewContent({ category }: { category: 'outdoor' | 'architect
 
         <section className="max-w-7xl mx-auto px-6 py-16">
           <div className="flex items-center justify-end mb-8">
-            <Link
-              href={`${r.contact}?system=${encodeURIComponent(section.quoteCta)}`}
-              className="inline-flex items-center gap-1.5 font-label text-[14px] font-bold text-light-secondary hover:underline shrink-0 whitespace-nowrap"
+            <button
+              type="button"
+              onClick={() =>
+                openQuoteModal({
+                  system: isOutdoor ? t.consultation.systemGeneral : t.consultation.systemCatalog,
+                })
+              }
+              className="inline-flex items-center gap-1.5 font-label text-[14px] font-bold text-light-secondary hover:underline shrink-0 whitespace-nowrap cursor-pointer"
             >
               <span>{section.quoteCta}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
+            </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">

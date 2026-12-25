@@ -6,6 +6,7 @@ import { ChevronDown, Menu, X, Globe, Check } from 'lucide-react';
 import { useI18n, LANGS, type Lang } from '@/lib/i18n';
 import { localizeSystems, OUTDOOR_SYSTEMS, ARCHITECTURAL_SYSTEMS } from '@/lib/amanos-data';
 import { routesFor } from '@/lib/urls';
+import { openQuoteModal } from './QuoteModal';
 
 type DropdownKey = 'outdoor' | 'architectural' | 'company' | 'language' | null;
 
@@ -276,10 +277,13 @@ export default function Header({
                     </span>
                   </Link>
                 ))}
-                <Link
-                  href={r.contact}
-                  onClick={() => setOpenDropdown(null)}
-                  className="px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpenDropdown(null);
+                    openQuoteModal();
+                  }}
+                  className="text-left px-3 py-2.5 rounded-sm hover:bg-light-surface-container-low transition-colors flex flex-col gap-0.5 group/item cursor-pointer"
                 >
                   <span className="font-label text-[14px] font-bold text-light-on-surface group-hover/item:text-light-secondary">
                     {t.nav.companyItems.consultation.title}
@@ -287,7 +291,7 @@ export default function Header({
                   <span className="font-body text-[13px] leading-[18px] text-light-on-surface-variant line-clamp-2">
                     {t.nav.companyItems.consultation.desc}
                   </span>
-                </Link>
+                </button>
               </div>
             </div>
           </div>
