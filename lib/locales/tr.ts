@@ -123,6 +123,137 @@ export const tr: Dict = {
         },
       ],
     },
+    page: {
+      breadcrumbHome: 'Anasayfa',
+      breadcrumbGroup: 'Kurumsal',
+      breadcrumbCurrent: 'Hakkımızda',
+      heroKicker: "2012'DEN GÜNÜMÜZE · SİSTEM EVİ VİZYONU",
+      heroTitle: 'Modern Mimariyi Şekillendiren Alüminyum Sistemleri & Mühendislik Gücü',
+      heroDesc:
+        'Amanos Sistem, entegre ekstrüzyon tesisleri ve yüksek teknolojili altyapısıyla mimari alüminyum ve inovatif outdoor çözümlerinde dünya standartlarında üretim yapmaktadır.',
+      stats: [
+        { value: '100%', unit: '', label: 'Yerli Üretim & Tasarım', desc: 'Entegre tesislerde yerli sermaye gücü ve bağımsız kalıp teknolojisi' },
+        { value: '68', unit: '', label: 'Ülkeye Küresel İhracat', desc: '5 kıtada 8.950 müşteri ve 23.000+ ton alüminyum sistem sevkiyatı' },
+        { value: '35.000', unit: 'm²', label: 'Kapalı Üretim Alanı', desc: 'Robotik otomasyonlu ekstrüzyon ve elektrostatik toz boya hatları' },
+        { value: 'ISO / CE', unit: '', label: 'Qualicoat & ift Rosenheim', desc: 'Uluslararası sızdırmazlık, statik ve kaplama sertifikasyonları' },
+      ],
+      visionKicker: 'MİMARİ MÜHENDİSLİK & VİZYON',
+      visionTitle: 'Yalnızca Bir Üretici Değil, Projelerin Çözüm Ortağı ve Sistem Destekçisi',
+      visionP1:
+        '2012 yılında geliştirdiği Amanos System markası ile mimari sistemler sektöründe öncü bir yer kazanan firmamız, çözüm odaklı üretim anlayışını “Sistem Evi” vizyonuyla taçlandırmıştır. Uzman kadromuzla modern teknolojinin getirdiği karmaşık mimari ihtiyaçlara pratik, rasyonel ve doğru çözümler sunuyoruz.',
+      visionP2:
+        'Her projede mimarların, cephe mühendislerinin ve taahhüt gruplarının ihtiyaçlarını derinlemesine anlayarak onlara özel statik mukavemet, ısıl yalıtım ve kesit optimizasyonu üretiyoruz. Çeyrek asrı aşan metalurji deneyimimizle şekillenen altyapımız, tasarım aşamasından sahadaki uygulamaya dek kesintisiz mühendislik güvencesi sağlar.',
+      integrationTitle: 'Uçtan Uca Entegrasyon',
+      integrationDesc:
+        'Tasarım, Ar-Ge, Ekstrüzyon, Yüzey İşlem (Eloksal & Elektrostatik Toz Boya) ve Hassas Mekanik İşleme süreçlerinin tamamı tek çatı altında gerçekleştirilir.',
+      quickSeries: [
+        { id: 'artos', category: 'Sürme', label: 'ARTOS Serisi' },
+        { id: 'bromo', category: 'Cephe', label: 'BROMO Serisi' },
+        { id: 'hekla', category: 'Kapı & Pencere', label: 'HEKLA Serisi' },
+        { id: 'nepal', category: 'Katlanır', label: 'NEPAL Serisi' },
+      ],
+      plantKicker: 'Entegre Ekstrüzyon Kampüsü',
+      plantTitle: 'Entegre Üretim Tesisleri',
+      plantDesc: 'Yıllık 25.000 ton alüminyum profil işleme kapasitesi ve mikron düzeyinde robotik tolerans.',
+      cardArtosTag: 'Villa & Rezidans',
+      cardArtosTitle: 'Artos Isı Yalıtımlı Sürme',
+      cardBromoTag: 'Ticari & Karma Projeler',
+      cardBromoTitle: 'Bromo Strüktürel Silikon Cephe',
+      valuesKicker: 'İLKELERİMİZ & YAKLAŞIMIMIZ',
+      valuesTitle: 'Geleceği İnşa Eden Kurumsal Değerler',
+      valuesDesc:
+        'Uluslararası yapı sektöründe güvenin simgesi olmayı, teknolojik inovasyon ile sürdürülebilir alüminyum döngüsünü buluşturarak başarıyoruz.',
+      values: [
+        {
+          kicker: 'DÜRÜSTLÜK & TAAHHÜT',
+          title: 'Güvenilirlik',
+          desc: 'Tüm iş süreçlerimizde şeffaf, etik ve güvenilir bir yaklaşım benimsiyoruz. Müşterilerimizle ve iş ortaklarımızla uzun vadeli karşılıklı güven ilişkisi kurmak kurumsal kültürümüzün temelidir.',
+        },
+        {
+          kicker: 'MUKAVEMET & TASARIM',
+          title: 'Dayanıklılık & Estetik',
+          desc: 'Alüminyumun strüktürel mukavemetini estetik tasarımlarla birleştirerek, mimari sistemlerde üstün işlevselliği ve minimalist zarafeti kusursuz bir mimari dengede buluşturuyoruz.',
+        },
+        {
+          kicker: 'STANDARTLAR & AKREDİTASYON',
+          title: 'Kalite & Sertifikasyon',
+          desc: 'İnce detayların büyük farklar yarattığı anlayışıyla 5 kıtada 68 farklı ülkede uluslararası kalite standartlarına uygun güvenilir ürünler sunuyoruz.',
+        },
+        {
+          kicker: 'İNOVASYON & AR-GE',
+          title: 'Ar-Ge ve Ür-Ge',
+          desc: 'Teknolojiyi ve global mimari trendleri yakından takip ederek, yeni nesil sürme rayları, yüksek termal bariyerli doğrama profilleri ve solar outdoor sistemler geliştiriyoruz.',
+        },
+        {
+          kicker: 'SÜRDÜRÜLEBİLİRLİK & ENERJİ',
+          title: 'Çevreye Duyarlılık',
+          desc: 'Geri dönüştürülebilir alüminyum ve güneş enerjisi üreten Solar Veranda / Solar Carport sistemleriyle karbon ayak izini azaltan sürdürülebilir çözümler sunuyoruz.',
+        },
+        {
+          kicker: 'PROJE YÖNETİMİ',
+          title: 'Uçtan Uca Destek',
+          desc: 'Yerinde keşif, statik hesaplamalar, üretim koordinasyonu, sahada teknik rehberlik ve teslimat sonrası bakım planlamasıyla projenin her aşamasındayız.',
+        },
+        {
+          kicker: 'KÜRESEL OPERASYON',
+          title: '68 Ülkeye İhracat',
+          desc: '5 kıtada 68 farklı ülkede 8.950 müşterimize toplamda 23 bin tonun üzerinde alüminyum sistem ürünü ulaştırarak global arenada tercih edilen çözüm ortağı konumundayız.',
+        },
+        {
+          kicker: 'UZMANLIK & SİNERJİ',
+          title: 'Güçlü Mühendislik Ekibi',
+          desc: '2012 yılından bu yana uzman mühendis ve teknik kadromuzla her ölçekteki konut ve ticari projede hızlı ve doğru sonuçlar üretiyoruz.',
+        },
+      ],
+      processKicker: 'ÜRETİM GÜCÜ & METODOLOJİ',
+      processTitle: 'Hammadde Ekstrüzyonundan Şantiye Montajına Entegre Akış',
+      processDesc:
+        'Amanos tesislerinde her profil parçası, billet dökümünden nihai teslimat aşamasına kadar sıkı kalite kontrol çemberinden geçer.',
+      steps: [
+        {
+          num: '01',
+          tag: 'Billet & Alaşım',
+          title: 'Ham Madde Kontrolü',
+          desc: 'Birincil kalite EN AW-6063 ve EN AW-6060 alaşımlı alüminyum billetlerin spektrometrik laboratuvar analizleri.',
+        },
+        {
+          num: '02',
+          tag: 'Hassas Ekstrüzyon',
+          title: 'Robotik Pres',
+          desc: 'Entegre ekstrüzyon pres hatlarında yüksek kalıp hassasiyetiyle profil çekimi ve termik yaşlandırma.',
+        },
+        {
+          num: '03',
+          tag: 'Yüzey İşlem',
+          title: 'RAL & Ahşap Transfer',
+          desc: 'Tüm RAL renklerinde elektrostatik toz boya, eloksal kaplama ve Ahşap Transfer Atölyesi ile özel yüzeyler.',
+        },
+        {
+          num: '04',
+          tag: 'Mekanik İşleme',
+          title: '5-Eksen CNC',
+          desc: '5 eksenli CNC profil işleme merkezlerinde milimetrik delik, kanal açma ve köşe takoz montaj hazırlığı.',
+        },
+        {
+          num: '05',
+          tag: 'Statik & Süpervizörlük',
+          title: 'Sistem Evi Güvencesi',
+          desc: 'Yerinde keşif, statik hesaplamalar, detay çizimleri ve sahada teknik süpervizör desteği.',
+        },
+      ],
+      tourKicker: 'DİJİTAL FABRİKA TURU & PROJELER',
+      tourTitle: 'Üretim Hattımızı ve Robotik Süreçlerimizi Yakından İnceleyin',
+      tourDesc:
+        'Kırklareli Lüleburgaz kampüsümüzdeki son teknoloji ekstrüzyon presleri, elektrostatik boyama tesisleri ve tamamlanan uluslararası referans projelerimizin videolarını resmi kanalımızda keşfedin.',
+      tourYoutubeCta: 'YouTube Kanalını İzle',
+      tourRefsCta: 'Proje Referansları',
+      ctaKicker: 'MİMARİ DANIŞMANLIK & TEKNİK ŞARTNAME',
+      ctaTitle: 'Mimari projeniz için statik kesit analizi veya sistem şartnamesi mi gerekiyor?',
+      ctaDesc:
+        'Amanos System teknik ofisi; projenizin rüzgar yükü hesapları, cam kombinasyonları ve profil detay çizimleri için mimarlara teknik destek sunar.',
+      ctaPrimary: 'Teknik Ekibimizle Görüşün',
+      ctaSecondary: 'Sistem Kataloglarını İnceleyin',
+    },
   },
   referencesSection: {
     eyebrow: 'ALMANYA PROJE PORTFÖYÜ',

@@ -121,6 +121,137 @@ export const de = {
         },
       ],
     },
+    page: {
+      breadcrumbHome: 'Startseite',
+      breadcrumbGroup: 'Unternehmen',
+      breadcrumbCurrent: 'Über uns',
+      heroKicker: 'SEIT 2012 · SYSTEMHAUS-VISION',
+      heroTitle: 'Aluminiumsysteme & Ingenieurkraft für moderne Architektur',
+      heroDesc:
+        'Amanos System fertigt mit integrierten Strangpresswerken und moderner Automatisierung architektonische Aluminiumsysteme und innovative Outdoor-Lösungen nach internationalen Qualitätsstandards.',
+      stats: [
+        { value: '100%', unit: '', label: 'Eigene Fertigung & Design', desc: 'Integrierte Werke mit eigener Entwicklung und unabhängiger Werkzeugtechnik' },
+        { value: '68', unit: '', label: 'Exportländer weltweit', desc: '8.950 Kunden auf 5 Kontinenten und über 23.000 t gelieferte Aluminiumsysteme' },
+        { value: '35.000', unit: 'm²', label: 'Überdachte Produktionsfläche', desc: 'Automatisierte Extrusions- und elektrostatische Pulverbeschichtungslinien' },
+        { value: 'ISO / CE', unit: '', label: 'Qualicoat & ift Rosenheim', desc: 'Internationale Dichtheits-, Statik- und Oberflächenzertifizierungen' },
+      ],
+      visionKicker: 'ARCHITEKTUR-INGENIEURWESEN & VISION',
+      visionTitle: 'Nicht nur Hersteller, sondern Projektpartner und Systemhaus',
+      visionP1:
+        'Mit der 2012 gegründeten Marke Amanos System hat sich unser Unternehmen im Bereich architektonischer Aluminiumsysteme etabliert und eine lösungsorientierte Fertigung unter der Vision eines „Systemhauses“ aufgebaut.',
+      visionP2:
+        'In jedem Projekt unterstützen wir Architekten, Fassadenplaner und Ausführungsbetriebe mit optimierter Statik, Wärmedämmung und Profilgeometrie. Über ein Vierteljahrhundert Metallurgie-Erfahrung sichert präzise Qualität von der ersten Planung bis zur fertigen Umsetzung.',
+      integrationTitle: 'Durchgängige Fertigungstiefe',
+      integrationDesc:
+        'Design, F&E, Extrusion, Oberflächenbehandlung (Eloxal & Pulverbeschichtung) und präzise CNC-Bearbeitung erfolgen vollständig unter einem Dach.',
+      quickSeries: [
+        { id: 'artos', category: 'Schiebesystem', label: 'ARTOS Serie' },
+        { id: 'bromo', category: 'Fassade', label: 'BROMO Serie' },
+        { id: 'hekla', category: 'Tür & Fenster', label: 'HEKLA Serie' },
+        { id: 'nepal', category: 'Faltsystem', label: 'NEPAL Serie' },
+      ],
+      plantKicker: 'Integrierter Extrusionscampus',
+      plantTitle: 'Integrierte Produktionsstätten',
+      plantDesc: 'Jährlich 25.000 Tonnen Aluminiumprofil-Kapazität mit mikrometergenauen Fertigungstoleranzen.',
+      cardArtosTag: 'Villa & Wohnbau',
+      cardArtosTitle: 'Artos Wärmegedämmte Schiebesysteme',
+      cardBromoTag: 'Gewerbe- & Objektbau',
+      cardBromoTitle: 'Bromo Strukturelle Silikonfassade',
+      valuesKicker: 'UNSERE GRUNDSÄTZE & HALTUNG',
+      valuesTitle: 'Unternehmenswerte, die Zukunft bauen',
+      valuesDesc:
+        'Im internationalen Bausektor verbinden wir technologische Innovation mit nachhaltigen Aluminiumkreisläufen zu verlässlicher Qualität.',
+      values: [
+        {
+          kicker: 'INTEGRITÄT & VERANTWORTUNG',
+          title: 'Zuverlässigkeit',
+          desc: 'In sämtlichen Prozessen handeln wir transparent, ethisch und verlässlich. Langfristiges Vertrauen mit Kunden und Partnern bildet das Fundament unserer Unternehmenskultur.',
+        },
+        {
+          kicker: 'STATIK & GESTALTUNG',
+          title: 'Langlebigkeit & Ästhetik',
+          desc: 'Wir verbinden die strukturelle Festigkeit von Aluminium mit minimalistischem Design zu Systemen, die Funktion und zeitlose Architektur in Einklang bringen.',
+        },
+        {
+          kicker: 'STANDARDS & PRÜFUNG',
+          title: 'Qualität & Zertifizierung',
+          desc: 'Mit dem Anspruch, dass feine Details den Unterschied machen, liefern wir in 68 Ländern Produkte gemäß internationalen Qualitäts- und Sicherheitsstandards.',
+        },
+        {
+          kicker: 'INNOVATION & ENTWICKLUNG',
+          title: 'F&E und Produktentwicklung',
+          desc: 'Auf Basis globaler Architekturtrends entwickeln wir laufend neue Schiebesysteme, hochgedämmte Fensterprofile und solare Outdoor-Lösungen weiter.',
+        },
+        {
+          kicker: 'NACHHALTIGKEIT & ENERGIE',
+          title: 'Umweltbewusstsein',
+          desc: 'Recycelbares Aluminium sowie stromerzeugende Solar-Veranda- und Solar-Carport-Systeme senken den CO₂-Fußabdruck langfristig.',
+        },
+        {
+          kicker: 'PROJEKTBEGLEITUNG',
+          title: 'Ganzheitliche Unterstützung',
+          desc: 'Vom ersten Aufmaß über statische Auslegung und Fertigungskoordination bis zur technischen Betreuung nach der Lieferung begleiten wir jedes Projekt.',
+        },
+        {
+          kicker: 'WELTWEITE PRÄSENZ',
+          title: 'Export in 68 Länder',
+          desc: 'Mit über 23.000 Tonnen gelieferten Aluminiumsystemen für 8.950 Kunden auf 5 Kontinenten sind wir ein etablierter Partner internationaler Bauvorhaben.',
+        },
+        {
+          kicker: 'KOMPETENZ & ZUSAMMENARBEIT',
+          title: 'Starkes Ingenieurteam',
+          desc: 'Seit 2012 liefert unser erfahrenes Team aus Planern und Technikern präzise, termingerechte Ergebnisse für Projekte jeder Größenordnung.',
+        },
+      ],
+      processKicker: 'FERTIGUNGSKRAFT & METHODIK',
+      processTitle: 'Integrierter Prozess von der Extrusion bis zur Baustelle',
+      processDesc:
+        'Jedes Profil durchläuft in den Amanos-Werken vom Aluminium-Billet bis zur Auslieferung mehrstufige Qualitätsprüfungen.',
+      steps: [
+        {
+          num: '01',
+          tag: 'Billet & Legierung',
+          title: 'Rohstoffkontrolle',
+          desc: 'Spektrometrische Laboranalysen von Primäraluminium-Billets in den Legierungen EN AW-6063 und EN AW-6060.',
+        },
+        {
+          num: '02',
+          tag: 'Präzisionsextrusion',
+          title: 'Robotergestützte Presse',
+          desc: 'Hohe Werkzeugpräzision an integrierten Strangpresslinien mit anschließender kontrollierter Warmauslagerung.',
+        },
+        {
+          num: '03',
+          tag: 'Oberflächenbehandlung',
+          title: 'RAL & Holzdekor',
+          desc: 'Elektrostatische Pulverbeschichtung in allen RAL-Tönen, Eloxal sowie spezielle Holztransfer-Oberflächen.',
+        },
+        {
+          num: '04',
+          tag: 'Mechanische Bearbeitung',
+          title: '5-Achs-CNC-Fertigung',
+          desc: 'Millimetergenaue Bohrungen, Ausfräsungen und Eckverbinder-Vorbereitung in modernen 5-Achs-Bearbeitungszentren.',
+        },
+        {
+          num: '05',
+          tag: 'Statik & Begleitung',
+          title: 'Systemhaus-Sicherheit',
+          desc: 'Technische Projektprüfung, statische Berechnungen, Detailzeichnungen und fachliche Unterstützung vor Ort.',
+        },
+      ],
+      tourKicker: 'DIGITALER WERKSVERLAUF & PROJEKTE',
+      tourTitle: 'Unsere Produktionslinien und Prozesse im Detail erleben',
+      tourDesc:
+        'Entdecken Sie unsere Strangpresslinien, Beschichtungsanlagen und abgeschlossene internationale Referenzprojekte auf unserem offiziellen YouTube-Kanal.',
+      tourYoutubeCta: 'YouTube-Kanal ansehen',
+      tourRefsCta: 'Projekt-Referenzen',
+      ctaKicker: 'PROJEKTBERATUNG & AUSSCHREIBUNG',
+      ctaTitle: 'Benötigen Sie statische Profilanalysen oder Systemdaten für Ihr Projekt?',
+      ctaDesc:
+        'Unser technisches Team unterstützt Architekten und Bauherren bei Windlastberechnungen, Glaskombinationen und detaillierten Profilzeichnungen.',
+      ctaPrimary: 'Technisches Team kontaktieren',
+      ctaSecondary: 'Architektursysteme entdecken',
+    },
   },
   referencesSection: {
     eyebrow: 'PROJEKTPORTFOLIO DEUTSCHLAND',

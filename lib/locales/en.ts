@@ -123,6 +123,137 @@ export const en: Dict = {
         },
       ],
     },
+    page: {
+      breadcrumbHome: 'Home',
+      breadcrumbGroup: 'Company',
+      breadcrumbCurrent: 'About us',
+      heroKicker: 'SINCE 2012 · SYSTEM HOUSE VISION',
+      heroTitle: 'Aluminium Systems & Engineering Power Shaping Modern Architecture',
+      heroDesc:
+        'With integrated extrusion facilities and high-precision automation, Amanos System manufactures architectural aluminium and innovative outdoor solutions to international quality standards.',
+      stats: [
+        { value: '100%', unit: '', label: 'In-House Design & Production', desc: 'Integrated plants with proprietary tooling technology and full quality control' },
+        { value: '68', unit: '', label: 'Export Countries Worldwide', desc: '8,950 customers across 5 continents and 23,000+ tonnes of aluminium systems delivered' },
+        { value: '35,000', unit: 'm²', label: 'Covered Production Area', desc: 'Automated extrusion and electrostatic powder-coating lines' },
+        { value: 'ISO / CE', unit: '', label: 'Qualicoat & ift Rosenheim', desc: 'International sealing, structural and coating certifications' },
+      ],
+      visionKicker: 'ARCHITECTURAL ENGINEERING & VISION',
+      visionTitle: 'Not Just a Manufacturer, a Project Partner & System House',
+      visionP1:
+        'Established in 2012, Amanos System built its reputation in architectural aluminium systems by pairing solution-oriented manufacturing with a comprehensive “System House” vision.',
+      visionP2:
+        'For every project, we work alongside architects, facade engineers and contractors to deliver optimised structural strength, thermal insulation and profile geometry backed by over a quarter century of metallurgy experience.',
+      integrationTitle: 'End-to-End Integration',
+      integrationDesc:
+        'Design, R&D, extrusion, surface finishing (anodising & powder coating) and precision CNC machining are all completed under one roof.',
+      quickSeries: [
+        { id: 'artos', category: 'Sliding', label: 'ARTOS Series' },
+        { id: 'bromo', category: 'Facade', label: 'BROMO Series' },
+        { id: 'hekla', category: 'Door & Window', label: 'HEKLA Series' },
+        { id: 'nepal', category: 'Folding', label: 'NEPAL Series' },
+      ],
+      plantKicker: 'Integrated Extrusion Campus',
+      plantTitle: 'Integrated Production Facilities',
+      plantDesc: 'Annual capacity of 25,000 tonnes of aluminium profiles with micron-level robotic tolerances.',
+      cardArtosTag: 'Villas & Residences',
+      cardArtosTitle: 'Artos Thermally Broken Sliding',
+      cardBromoTag: 'Commercial & Mixed-Use',
+      cardBromoTitle: 'Bromo Structural Silicone Facade',
+      valuesKicker: 'PRINCIPLES & APPROACH',
+      valuesTitle: 'Corporate Values Building the Future',
+      valuesDesc:
+        'We earn long-term trust in the global construction sector by bringing together technological innovation and sustainable aluminium cycles.',
+      values: [
+        {
+          kicker: 'INTEGRITY & COMMITMENT',
+          title: 'Reliability',
+          desc: 'We follow a transparent, ethical and dependable approach across every process. Building lasting mutual trust with clients and partners defines our culture.',
+        },
+        {
+          kicker: 'STRENGTH & DESIGN',
+          title: 'Durability & Aesthetics',
+          desc: 'We combine the structural strength of aluminium with clean architectural detailing to deliver lasting functionality and minimalist clarity.',
+        },
+        {
+          kicker: 'STANDARDS & ACCREDITATION',
+          title: 'Quality & Certification',
+          desc: 'Driven by the belief that fine details make the difference, we supply certified systems to 68 countries in compliance with international quality benchmarks.',
+        },
+        {
+          kicker: 'INNOVATION & R&D',
+          title: 'Research & Development',
+          desc: 'Tracking global architectural trends, we continuously develop next-generation sliding tracks, high-insulation frames and solar outdoor systems.',
+        },
+        {
+          kicker: 'SUSTAINABILITY & ENERGY',
+          title: 'Environmental Responsibility',
+          desc: 'Recyclable aluminium profiles alongside power-generating Solar Veranda and Solar Carport systems reduce the carbon footprint over the building lifecycle.',
+        },
+        {
+          kicker: 'PROJECT MANAGEMENT',
+          title: 'End-to-End Support',
+          desc: 'From on-site measurement and static calculations to production coordination and technical after-sales support, we stand beside every project stage.',
+        },
+        {
+          kicker: 'GLOBAL OPERATIONS',
+          title: 'Export to 68 Countries',
+          desc: 'With over 23,000 tonnes of aluminium systems delivered to 8,950 customers across 5 continents, we serve as a trusted international solution partner.',
+        },
+        {
+          kicker: 'EXPERTISE & COLLABORATION',
+          title: 'Strong Engineering Team',
+          desc: 'Since 2012, our experienced engineers and technical specialists deliver accurate, dependable outcomes for residential and commercial projects of every scale.',
+        },
+      ],
+      processKicker: 'PRODUCTION POWER & METHODOLOGY',
+      processTitle: 'Integrated Flow from Raw Extrusion to Site Installation',
+      processDesc:
+        'At Amanos facilities, every profile passes strict quality checks from billet casting through final dispatch.',
+      steps: [
+        {
+          num: '01',
+          tag: 'Billet & Alloy',
+          title: 'Raw Material Control',
+          desc: 'Spectrometric laboratory analysis of primary EN AW-6063 and EN AW-6060 aluminium billets.',
+        },
+        {
+          num: '02',
+          tag: 'Precision Extrusion',
+          title: 'Robotic Press Lines',
+          desc: 'High-precision die extrusion on integrated press lines followed by controlled thermal ageing.',
+        },
+        {
+          num: '03',
+          tag: 'Surface Finishing',
+          title: 'RAL & Wood Transfer',
+          desc: 'Electrostatic powder coating across all RAL shades, anodising and custom wood-transfer finishes.',
+        },
+        {
+          num: '04',
+          tag: 'Mechanical Processing',
+          title: '5-Axis CNC Machining',
+          desc: 'Millimetre-accurate drilling, slotting and corner-cleat preparation on 5-axis CNC centres.',
+        },
+        {
+          num: '05',
+          tag: 'Statics & Supervision',
+          title: 'System House Assurance',
+          desc: 'Site survey, structural calculations, technical detail drawings and on-site engineering guidance.',
+        },
+      ],
+      tourKicker: 'DIGITAL FACTORY TOUR & PROJECTS',
+      tourTitle: 'Explore Our Production Lines & Robotic Processes',
+      tourDesc:
+        'Discover our extrusion presses, electrostatic coating lines and completed international reference projects on our official YouTube channel.',
+      tourYoutubeCta: 'Watch YouTube Channel',
+      tourRefsCta: 'Project References',
+      ctaKicker: 'ARCHITECTURAL CONSULTATION & SPECS',
+      ctaTitle: 'Need static section analysis or system specifications for your project?',
+      ctaDesc:
+        'Our technical office supports architects and contractors with wind-load calculations, glass combinations and detailed profile drawings.',
+      ctaPrimary: 'Speak with Our Technical Team',
+      ctaSecondary: 'Explore Architectural Systems',
+    },
   },
   referencesSection: {
     eyebrow: 'PROJECT PORTFOLIO GERMANY',
